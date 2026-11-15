@@ -1,8 +1,4 @@
-"use client"
-
-import { useEffect, useRef, useState } from "react"
 import { Star, Quote } from "lucide-react"
-import { cn } from "@/lib/utils"
 
 const testimonials = [
   {
@@ -56,38 +52,14 @@ const testimonials = [
 ]
 
 export function TestimonialsSection() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const scrollRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1 }
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section id="testimonials" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="testimonials" className="relative py-24 lg:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
       
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className={cn(
-          "max-w-3xl mx-auto text-center mb-16 lg:mb-20 transition-all duration-700",
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        )}>
+        <div className="max-w-3xl mx-auto text-center mb-16 lg:mb-20">
           <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-brand-green text-sm font-medium mb-4">
             Testimonials
           </span>
@@ -100,18 +72,11 @@ export function TestimonialsSection() {
         </div>
 
         {/* Testimonials Grid */}
-        <div 
-          ref={scrollRef}
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
-        >
-          {testimonials.map((testimonial, index) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {testimonials.map((testimonial) => (
             <div
               key={testimonial.name}
-              className={cn(
-                "group relative overflow-hidden p-6 lg:p-8 rounded-2xl bg-card border border-border/50 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-accent/50 hover:shadow-xl hover:shadow-primary/10",
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              )}
-              style={{ transitionDelay: `${index * 100}ms` }}
+              className="group relative overflow-hidden p-6 lg:p-8 rounded-2xl bg-card border border-border/50 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-accent/50 hover:shadow-xl hover:shadow-primary/10"
             >
               {/* Quote Icon */}
               <div className="absolute top-6 right-6 text-brand-green/20 transition-all duration-500 group-hover:scale-110 group-hover:text-brand-green/50">

@@ -16,5 +16,13 @@ export default defineConfig([
       "react/no-unescaped-entities": "off",
     },
   },
-  globalIgnores([".next/**", "node_modules/**", "public/**"]),
+  globalIgnores([
+    ".next/**",
+    "node_modules/**",
+    "public/**",
+    "tmp/**",
+    ".docx-homepage/**",
+    ".consolidated-seo/**",
+    ".customer-keyword-review/**",
+  ]),
 ])

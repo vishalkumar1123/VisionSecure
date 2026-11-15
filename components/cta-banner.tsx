@@ -1,33 +1,9 @@
-"use client"
-
-import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Phone, Shield } from "lucide-react"
-import { cn } from "@/lib/utils"
 
 export function CTABanner() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.2 }
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
+    <section className="relative py-24 lg:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/90 to-accent/80" />
       
@@ -44,10 +20,7 @@ export function CTABanner() {
       <div className="absolute bottom-1/4 right-10 w-32 h-32 bg-accent/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '-2s' }} />
       
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        <div className={cn(
-          "max-w-4xl mx-auto text-center transition-all duration-700",
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        )}>
+        <div className="max-w-4xl mx-auto text-center">
           {/* Icon */}
           <div className="inline-flex p-4 rounded-full bg-card/10 backdrop-blur-sm mb-8">
             <Shield className="h-10 w-10 text-foreground" />
@@ -58,7 +31,7 @@ export function CTABanner() {
             Ready to Secure Your Property?
           </h2>
           <p className="text-lg lg:text-xl text-foreground/80 mb-10 max-w-2xl mx-auto">
-            Get a free site visit and customized security plan from our experts. No obligations, just solutions.
+            Tell us about your home, shop or office in Lucknow and the equipment you already use. Site layout, cabling and compatibility help determine the quotation.
           </p>
           
           {/* CTAs */}
@@ -69,7 +42,7 @@ export function CTABanner() {
               asChild
             >
               <a href="/contact">
-                Get Free Site Visit
+                Request a Quote
                 <ArrowRight className="ml-2 h-5 w-5" />
               </a>
             </Button>
@@ -90,7 +63,7 @@ export function CTABanner() {
           <div className="flex flex-wrap items-center justify-center gap-6 mt-12 text-foreground/60 text-sm">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-accent" />
-              <span>Free Consultation</span>
+              <span>Requirement-based Planning</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-accent" />
@@ -98,7 +71,7 @@ export function CTABanner() {
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-accent" />
-              <span>Warranty Included</span>
+              <span>Applicable Warranty Terms</span>
             </div>
           </div>
         </div>

@@ -262,32 +262,16 @@
   to { transform: scaleX(1); }
 }
 
-/* Shared premium motion language for the public website. */
-:root {
-  --vs-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --vs-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+@keyframes brand-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
-.vs-reveal {
-  opacity: 0;
-  transform: translate3d(0, 26px, 0);
-  transition: opacity 700ms var(--vs-ease-out), transform 800ms var(--vs-ease-out);
-}
+.animate-brand-marquee { animation: brand-marquee 30s linear infinite; }
+.animate-brand-marquee:hover { animation-play-state: paused; }
 
-.vs-reveal.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-.vs-motion-card {
-  transition: transform 420ms var(--vs-ease-spring), border-color 300ms ease,
-    box-shadow 420ms var(--vs-ease-out), background-color 300ms ease;
-}
-
-.vs-motion-card:hover {
-  transform: translate3d(0, -5px, 0);
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  box-shadow: 0 18px 45px rgba(11, 47, 99, 0.12);
+@media (prefers-reduced-motion: reduce) {
+  .animate-brand-marquee { animation: none; }
 }
 
 .vs-card {
@@ -295,49 +279,6 @@
   border-radius: 18px;
   background: var(--card);
   box-shadow: 0 8px 30px rgba(11, 47, 99, 0.06);
-}
-
-.vs-motion-media {
-  isolation: isolate;
-}
-
-.vs-motion-media img {
-  transition: transform 700ms var(--vs-ease-out), filter 500ms ease;
-}
-
-.vs-motion-media:hover img {
-  transform: scale(1.055);
-  filter: saturate(1.08) contrast(1.025);
-}
-
-.vs-motion-pressable {
-  transition-property: transform, box-shadow, border-color, background-color, color;
-  transition-duration: 260ms;
-  transition-timing-function: var(--vs-ease-out);
-}
-
-.vs-motion-pressable:hover {
-  transform: translate3d(0, -2px, 0);
-}
-
-.vs-motion-pressable:active {
-  transform: translate3d(0, 0, 0) scale(0.975);
-  transition-duration: 100ms;
-}
-
-@media (hover: none) {
-  .vs-motion-card:hover,
-  .vs-motion-pressable:hover { transform: none; }
-  .vs-motion-media:hover img { transform: none; filter: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vs-reveal,
-  .vs-reveal.is-visible { opacity: 1; transform: none; }
-  .vs-motion-card:hover,
-  .vs-motion-pressable:hover,
-  .vs-motion-pressable:active { transform: none; }
-  .vs-motion-media:hover img { transform: none; filter: none; }
 }
 
 /* Grid and notification surfaces use the same palette as the surrounding UI. */
@@ -371,6 +312,3 @@
 .swal2-container { z-index: 10000; }
 .swal2-confirm { background: var(--primary) !important; color: var(--primary-foreground) !important; }
 .swal2-cancel { background: var(--muted) !important; color: var(--foreground) !important; }
-@keyframes ambient-glow { 0%, 100% { opacity: .25; } 50% { opacity: .65; } }
-.vs-reveal.is-visible { position: relative; }
-.vs-reveal.is-visible::after { content: ""; position: absolute; pointer-events: none; right: 5%; top: 1rem; width: 5rem; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: ambient-glow 7s ease-in-out infinite; }

@@ -9,7 +9,6 @@ import ClarityProvider from "@/components/clarity"
 import Schema from "@/components/schema"
 import { FloatingSupport } from "@/components/floating-support"
 import { SiteLanguage } from "@/components/site-language"
-import { SiteMotionEffects } from "@/components/site-motion-effects"
 
 import "./globals.css"
 
@@ -83,13 +82,14 @@ export default function RootLayout({
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >
+      {/* Grammarly and similar writing extensions may add body attributes before React hydrates. */}
       <body
         className={`${inter.variable} ${manrope.variable} font-sans antialiased`}
+        suppressHydrationWarning
       >
       <ClarityProvider />
        <Schema />
          <Providers>
-          <SiteMotionEffects />
           <SiteLanguage />
           {children}
           <FloatingSupport />

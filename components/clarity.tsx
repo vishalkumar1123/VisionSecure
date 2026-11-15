@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import Clarity from "@microsoft/clarity";
 
 export default function ClarityProvider() {
   const pathname = usePathname();
@@ -10,9 +9,12 @@ export default function ClarityProvider() {
     if (/^\/(admin|profile|register)(\/|$)/.test(pathname)) return;
     const projectId = process.env.NEXT_PUBLIC_CLARITY_ID;
 
-    if (projectId) {
-      Clarity.init(projectId);
-    }
+    if (!projectId) return;
+    let cancelled = false;
+    void import("@microsoft/clarity").then(({ default: Clarity }) => {
+      if (!cancelled) Clarity.init(projectId);
+    });
+    return () => { cancelled = true; };
   }, [pathname]);
 
   return null;

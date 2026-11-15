@@ -1,154 +1,24 @@
-"use client"
-
-import { useEffect, useRef, useState } from "react"
-import { Award, Users, Building2, Wrench } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { Award, Building2, Users, Wrench } from "lucide-react"
 
 const stats = [
-  {
-    icon: Award,
-    value: 5,
-    suffix: "+",
-    label: "Years Experience",
-    description: "Trusted expertise in Lucknow"
-  },
-  {
-    icon: Building2,
-    value: 150,
-    suffix: "+",
-    label: "Installations",
-    description: "Across Lucknow & UP"
-  },
-  {
-    icon: Users,
-    value: 200,
-    suffix: "+",
-    label: "Happy Clients",
-    description: "Homes & businesses secured"
-  },
- {
-  icon: Wrench,
-  value: 100,
-  suffix: "%",
-  label: "Support",
-  description: "Customer Assistance"
-}
+  { icon: Award, value: "5+", label: "Years Experience", description: "Trusted expertise in Lucknow" },
+  { icon: Building2, value: "150+", label: "Installations", description: "Across Lucknow & UP" },
+  { icon: Users, value: "200+", label: "Happy Clients", description: "Homes & businesses secured" },
+  { icon: Wrench, value: "100%", label: "Support", description: "Customer Assistance" },
 ]
 
-function AnimatedCounter({ value, suffix, duration = 2000 }: { value: number; suffix: string; duration?: number }) {
-  const [count, setCount] = useState(0)
-  const [isVisible, setIsVisible] = useState(false)
-  const ref = useRef<HTMLSpanElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !isVisible) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.5 }
-    )
-
-    if (ref.current) {
-      observer.observe(ref.current)
-    }
-
-    return () => observer.disconnect()
-  }, [isVisible])
-
-  useEffect(() => {
-    if (!isVisible) return
-
-    const steps = 60
-    const increment = value / steps
-    const stepDuration = duration / steps
-    let current = 0
-
-    const timer = setInterval(() => {
-      current += increment
-      if (current >= value) {
-        setCount(value)
-        clearInterval(timer)
-      } else {
-        setCount(Math.floor(current))
-      }
-    }, stepDuration)
-
-    return () => clearInterval(timer)
-  }, [isVisible, value, duration])
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {count}{suffix}
-    </span>
-  )
-}
-
 export function TrustSection() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.2 }
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <section ref={sectionRef} className="relative py-20 lg:py-24 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/30 to-background" />
-      
-      <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {stats.map((stat, index) => {
-            const Icon = stat.icon
-            return (
-              <div
-                key={stat.label}
-                className={cn(
-                  "group relative p-6 lg:p-8 rounded-2xl bg-card border border-border/50 hover:border-accent/50 transition-all duration-500 hover:-translate-y-1",
-                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                )}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                {/* Hover Glow */}
-                <div className="absolute inset-0 rounded-2xl bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                <div className="relative space-y-4">
-                  <div className="inline-flex p-3 rounded-xl bg-accent/10 text-brand-green group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  
-                  <div>
-                    <div className="font-display text-3xl lg:text-4xl xl:text-5xl font-bold text-foreground">
-                      <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                    </div>
-                    <div className="text-sm lg:text-base font-semibold text-foreground mt-1">
-                      {stat.label}
-                    </div>
-                    <div className="text-xs lg:text-sm text-muted-foreground mt-1">
-                      {stat.description}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
-        </div>
+  return <section className="relative overflow-hidden py-20 lg:py-24">
+    <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/30 to-background" />
+    <div className="container relative z-10 mx-auto px-4 lg:px-8">
+      <div className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
+        {stats.map(stat => { const Icon = stat.icon; return <article key={stat.label} className="group relative rounded-2xl border border-border/50 bg-card p-6 text-center shadow-sm transition hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg lg:p-8">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-brand-green"><Icon className="h-6 w-6" aria-hidden="true" /></div>
+          <p className="font-display text-3xl font-bold text-foreground lg:text-4xl">{stat.value}</p>
+          <h2 className="mt-2 font-semibold text-foreground">{stat.label}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{stat.description}</p>
+        </article> })}
       </div>
-    </section>
-  )
+    </div>
+  </section>
 }

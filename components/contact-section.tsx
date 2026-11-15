@@ -135,10 +135,6 @@ const contactInfo: ContactInfo[] = [
    SOCIAL LINKS
    ========================================================= */
 
-const whatsappMessage = encodeURIComponent(
-  "Hello VisionSecure Smart Technologies,\n\nI would like to discuss a security or IT requirement.\n\nPlease let me know how you can help me."
-)
-
 const socialLinks = [
   {
     label: "Facebook",
@@ -628,10 +624,10 @@ export function ContactSection() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Visit VisionSecure  on ${social.label}`}
+                      aria-label={`Visit VisionSecure on ${social.label}`}
                       title={social.label}
                       className={cn(
-                        "group/social relative flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-xl border bg-card px-3.5 transition-all duration-300 hover:-translate-y-1.5 hover:text-foreground hover:shadow-xl focus:outline-none focus:ring-4 dark:bg-card/[0.03]",
+                        "group/social relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border bg-card p-0 transition-all duration-300 hover:-translate-y-1.5 hover:text-white hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 dark:bg-card/[0.03]",
 
                         /* Facebook */
 
@@ -657,8 +653,8 @@ export function ContactSection() {
                       <Icon
                         className="relative z-10 h-5 w-5 transition-transform duration-300 group-hover/social:scale-110"
                         strokeWidth={2}
+                        aria-hidden="true"
                       />
-                      <span className="relative z-10 text-sm font-semibold">{social.label}</span>
 
                       {/* Shine effect */}
 

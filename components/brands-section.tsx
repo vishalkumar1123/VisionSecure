@@ -1,8 +1,4 @@
-"use client"
-
-import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { cn } from "@/lib/utils"
 
 // Sahi kiya hua unique brands array
 const brands = [
@@ -19,37 +15,14 @@ const brands = [
 ]
 
 export function BrandsSection() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.2 }
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section ref={sectionRef} className="relative py-16 lg:py-24 overflow-hidden">
+    <section className="relative py-16 lg:py-24 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-background to-secondary/30" />
       
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className={cn(
-          "text-center mb-12 lg:mb-16 transition-all duration-700",
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        )}>
+        <div className="text-center mb-12 lg:mb-16">
           <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-brand-green text-sm font-medium mb-4">
             Trusted Partners
           </span>
@@ -65,7 +38,7 @@ export function BrandsSection() {
           <div className="absolute right-0 top-0 bottom-0 w-20 lg:w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
           
           {/* Scrolling Container */}
-          <div className="flex animate-marquee">
+          <div className="flex animate-brand-marquee">
             {/* Duplicating the array for infinite scroll effect */}
             {[...brands, ...brands].map((brand, index) => (
               <div
@@ -81,7 +54,6 @@ export function BrandsSection() {
                       fill
                       className="object-contain"
                       sizes="(max-width: 1024px) 144px, 176px"
-                      priority={index < 6} // First few images load immediately for performance
                     />
                   </div>
                 </div>
@@ -91,18 +63,6 @@ export function BrandsSection() {
         </div>
       </div>
       
-      <style jsx>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-          animation: marquee 30s linear infinite;
-        }
-        .animate-marquee:hover {
-          animation-play-state: paused;
-        }
-      `}</style>
     </section>
   )
 }

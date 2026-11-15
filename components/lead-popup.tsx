@@ -31,7 +31,6 @@ import { cn } from "@/lib/utils"
 
 
 export function LeadPopup() {
-  const [mounted, setMounted] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -50,15 +49,8 @@ export function LeadPopup() {
     address: "",
   })
 
-  // Hydration Safe
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
   // Popup Open
   useEffect(() => {
-    if (!mounted) return
-
     const popupShown = sessionStorage.getItem("leadPopupShown")
 
     if (!popupShown) {
@@ -74,7 +66,7 @@ export function LeadPopup() {
 
       return () => clearTimeout(timer)
     }
-  }, [mounted])
+  }, [])
 
   const handleClose = () => {
     setIsVisible(false)
@@ -175,7 +167,7 @@ export function LeadPopup() {
   }
 
   // Prevent hydration mismatch
-  if (!mounted || !isOpen) return null
+  if (!isOpen) return null
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => { if (!open) handleClose() }}>
@@ -210,7 +202,6 @@ export function LeadPopup() {
                 width={50}
                 height={50}
                 className="h-14 w-14 rounded-xl bg-white object-contain p-1"
-                priority
               />
             </Link>
 
