@@ -20,7 +20,7 @@ export function Footer() {
 
         </div>
         <div className="space-y-3 text-sm leading-7">
-          <p>VisionSecure Smart Technologies offers CCTV surveillance, security systems, IT infrastructure, networking and smart technology solutions in Lucknow, Uttar Pradesh.</p>
+          <p>VisionSecure Smart Technologies offers <Link href="/services/cctv-surveillance" className="underline underline-offset-4 hover:text-brand-ink">CCTV surveillance</Link>, security systems, <Link href="/services/server-networking-infrastructure" className="underline underline-offset-4 hover:text-brand-ink">IT infrastructure</Link>, <Link href="/services/networking-solutions" className="underline underline-offset-4 hover:text-brand-ink">networking</Link> and <Link href="/services/home-automation" className="underline underline-offset-4 hover:text-brand-ink">smart technology solutions</Link> in Lucknow, Uttar Pradesh.</p>
           <p>Our services include CCTV camera installation and maintenance, biometric attendance systems, access control, video door phones, LAN networking, Wi-Fi and mesh Wi-Fi solutions, IT support, AMC services, server infrastructure, smart door locks, home automation, speaker systems, glass-break sensors and emergency alarm systems.</p>
           <p>We provide reliable and cost-effective technology solutions for homes, shops, offices, schools, colleges, hospitals, commercial establishments and other institutions.</p>
           <p>From consultation and system planning to installation, configuration, troubleshooting and ongoing technical support, we focus on delivering efficient, future-ready solutions tailored to each customer&apos;s needs.</p>
