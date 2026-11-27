@@ -1,13 +1,13 @@
 export const homeSlides = [
   {
-    label: "CCTV", slug: "cctv-surveillance", image: "/images/CCTV_Camera.png",
+    label: "CCTV", slug: "cctv-surveillance", image: "/images/cctv-cameras-and-recorder.webp",
     alt: "CCTV cameras and recording equipment illustration",
     accent: "CCTV Surveillance", headline: "CCTV Camera Installation in Lucknow",
     description: "Want to keep an eye on your home, workplace or commercial premises? Tell us which areas you want to monitor and how long recordings need to be kept, so camera locations, cabling and storage can be planned for your property.",
     enquiry: "Request a CCTV Quote", explore: "Explore CCTV Installation",
   },
   {
-    label: "Networking", slug: "networking-solutions", image: "/images/Networking_blog.png",
+    label: "Networking", slug: "networking-solutions", image: "/images/network-rack-and-lan-cabling.webp",
     alt: "Network equipment and structured cabling illustration",
     accent: "Networking & IT", headline: "Office Networking & Wi-Fi Solutions in Lucknow",
     description: "A reliable office network keeps computers, printers and other connected devices working together. For a new workspace or a connectivity problem, we can assess your requirements and plan LAN connections, structured cabling and wireless coverage.",

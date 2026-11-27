@@ -33,7 +33,7 @@ const slides = [
     title: "Professional CCTV Installations",
     subtitle:
       "Advanced surveillance systems with HD cameras, AI analytics, night vision, and remote monitoring solutions.",
-    image: "/images/service-cctv.png",
+    image: "/images/cctv-camera-system.webp",
   },
 
   {
@@ -47,7 +47,7 @@ const slides = [
     title: "Networking & Server Infrastructure",
     subtitle:
       "Reliable structured cabling, WiFi networking, server rooms, and enterprise-grade infrastructure setup.",
-    image: "/images/Networking_blog.png",
+    image: "/images/network-rack-and-lan-cabling.webp",
   },
 
   {

@@ -20,7 +20,7 @@ const slides = [
     title: "Advanced CCTV Surveillance Solutions",
     subtitle:
       "Protect your home, office, warehouse, school, and commercial property with smart AI-powered CCTV surveillance systems and remote monitoring solutions.",
-    image: "/images/service-cctv.png",
+    image: "/images/cctv-camera-system.webp",
   },
 
   {
@@ -41,7 +41,7 @@ const slides = [
     title: "Professional Networking Solutions",
     subtitle:
       "Enterprise-grade WiFi setup, structured cabling, server configuration, and secure networking infrastructure.",
-    image: "/images/Networking_blog.png",
+    image: "/images/network-rack-and-lan-cabling.webp",
   },
 
   {

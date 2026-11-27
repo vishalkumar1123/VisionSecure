@@ -5,5 +5,6 @@ export function resolveEnquiryService(value: string | null): string {
   const matched = services.find(service => service.slug === value || service.title === value)
   if (matched) return matched.title
   const aliases: Record<string, string> = { "Biometric Systems": "Biometric Attendance", "Access Control": "Access Control System", "Access Control Systems": "Access Control System", "Video Door Phones": "Video Door Phone", "AMC / Maintenance": "IT Support & AMC", "PA Systems": "Speaker Solutions", "Smart Locks": "Smart Door Locks" }
-  return aliases[value] || (enquiryServices.includes(value) ? value : "")
+  if (Object.hasOwn(aliases, value)) return aliases[value]
+  return enquiryServices.includes(value) ? value : ""
 }

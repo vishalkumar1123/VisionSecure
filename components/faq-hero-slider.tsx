@@ -34,7 +34,7 @@ const slides = [
     subtitle:
       "Learn about CCTV camera storage, mobile viewing, night vision, recording backup, and surveillance solutions.",
 
-    image: "/images/service-cctv.png",
+    image: "/images/cctv-camera-system.webp",
   },
 
   {
@@ -50,7 +50,7 @@ const slides = [
     subtitle:
       "Explore networking infrastructure, WiFi setup, home automation, smart security integration, and AMC support services.",
 
-    image: "/images/Networking_blog.png",
+    image: "/images/network-rack-and-lan-cabling.webp",
   },
 ]
 

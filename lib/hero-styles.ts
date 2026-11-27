@@ -1,0 +1,5 @@
+export const heroLabelClass = "inline-flex rounded-full border border-lime-300 px-4 py-2 text-sm font-bold uppercase tracking-wide text-lime-300"
+export const heroHeadingClass = "mt-6 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+export const heroDescriptionClass = "mt-5 max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl"
+export const heroPrimaryLinkClass = "inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 text-center font-bold text-accent-foreground transition hover:bg-accent/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+export const heroSecondaryLinkClass = "inline-flex min-h-12 items-center justify-center rounded-full border-2 border-white/80 bg-black/20 px-6 py-3 text-center font-bold text-white transition hover:bg-black/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"

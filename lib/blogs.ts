@@ -19,7 +19,7 @@ export const blogPosts: BlogPost[] = [
     slug: "how-to-choose-the-right-cctv-camera",
     title: "How to Choose the Right CCTV Camera for Your Home",
     excerpt: "Choose CCTV cameras around coverage, lighting, recording storage, power and secure remote access for your home or office.",
-    image: "/images/CCTV_Camera.png",
+    image: "/images/cctv-cameras-and-recorder.webp",
     category: "CCTV",
     date: "March 15, 2024",
     readTime: "7 min read",
@@ -221,6 +221,8 @@ IP Cameras operate as individual smart computers on your local network network g
 ✔ Cat6/Cat5e Ethernet Lines Required for Network IP Setups
 ✔ Analog Feeds Require Centralized Physical Hub Line Connections
 ✔ IP Systems Can Be Linked via Decentralized PoE Network Switches
+
+For an upgrade, list your existing cameras, recorder model and cable types. Our [CCTV installation and planning service](/services/cctv-surveillance) can help assess which equipment may be reused and what needs to be quoted separately.
 `
   },
   {
@@ -324,8 +326,6 @@ A useful server or comms-room plan starts with the equipment, workloads and conn
 Plan routes around the building, equipment positions and access constraints. Confirm the selected cable category, termination hardware and relevant installation requirements before work begins. Existing cable condition, route length and the intended application influence whether a link can be retained or needs replacement.
 
 Label both ends of each agreed point and match them to patch-panel and switch records. Document exceptions and spare capacity. Fibre, wireless coverage, internet-provider work and server migration require their own stated scope; they are not automatically included with every LAN installation.
-
-Review the [LAN and structured cabling service](/services/networking-solutions) for point planning, or the [server and rack infrastructure service](/services/server-networking-infrastructure) for core equipment requirements.
 
 ## Rack, clearance, power and cooling checks
 Choose rack height, depth, load capacity and mounting arrangements for the actual equipment. Leave installation and maintenance space according to the selected rack, server and UPS instructions and the site assessment. There is no universal rack size or front/rear clearance suitable for every office.

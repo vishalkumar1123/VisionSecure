@@ -42,7 +42,8 @@ async function main(){
  window.location.pathname='/contact';window.gtag=()=>{throw Error('analytics blocked')};assert.doesNotThrow(()=>tracking.trackPublicEvent('enquiry_saved','contact'));delete global.window
  const {services}=load('lib/services.ts');const enquiry=load('lib/enquiry-services.ts',{'./services':{services}})
  for(const service of services){assert.equal(enquiry.resolveEnquiryService(service.title),service.title);assert.equal(enquiry.resolveEnquiryService(service.slug),service.title)}
- assert.equal(enquiry.resolveEnquiryService('unknown'),'');assert.equal(enquiry.resolveEnquiryService('AMC / Maintenance'),'IT Support & AMC')
+ for(const value of ['unknown','constructor','__proto__'])assert.equal(enquiry.resolveEnquiryService(value),'')
+ assert.equal(enquiry.resolveEnquiryService('AMC / Maintenance'),'IT Support & AMC')
  const pages=require('../lib/seo-pages.json');const blogs=load('lib/blogs.ts').blogPosts
  const sitemap=load('app/sitemap.ts',{'@/lib/seo-pages.json':{__esModule:true,default:pages},'@/lib/blogs':{blogPosts:blogs},'@/lib/seo':{SITE_ORIGIN:'https://visionsecuretech.in'}}).default()
  assert.equal(sitemap.length,pages.length+blogs.length);assert.equal(new Set(sitemap.map(x=>x.url)).size,sitemap.length);assert(sitemap.every(x=>!x.lastModified&&!/admin|api\/|profile|register/.test(x.url)))

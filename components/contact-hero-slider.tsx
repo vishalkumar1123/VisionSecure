@@ -30,7 +30,7 @@ const slides = [
     title: "Free Site Visit & Consultation",
     subtitle:
       "Our experts provide free security assessment and customized solutions for homes, offices, schools, hospitals, and industries.",
-    image: "/images/CCTV_Camera.png",
+    image: "/images/cctv-cameras-and-recorder.webp",
   },
   {
     title: "Same-Day Quick Maintenance Support", // 24/7 की जगह प्रैक्टिकल और अट्रैक्टिव टेक्स्ट

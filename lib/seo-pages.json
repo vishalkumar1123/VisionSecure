@@ -92,7 +92,7 @@
   {
     "path": "/services/access-control-system",
     "title": "Access control system installation in Lucknow | VisionSecure",
-    "description": "Access control system installation in Lucknow for homes and businesses. Discuss site requirements, equipment compatibility, installation and maintenance scope with VisionSecure.",
+    "description": "Plan access control in Lucknow around the doors you manage, who needs entry and how you issue cards, manage permissions and review access logs.",
     "heading": "Access control system installation in Lucknow",
     "type": "service",
     "source": "lib/services.ts",
@@ -110,7 +110,7 @@
   {
     "path": "/services/wifi-mesh-networking",
     "title": "WiFi and mesh network installation in Lucknow | VisionSecure",
-    "description": "WiFi and mesh network installation in Lucknow for homes and businesses. Discuss site requirements, equipment compatibility, installation and maintenance scope with VisionSecure.",
+    "description": "Improve Wi-Fi coverage in your Lucknow home or office. Share weak-signal rooms, floors and existing equipment to plan access point or mesh placement.",
     "heading": "WiFi and mesh network installation in Lucknow",
     "type": "service",
     "source": "lib/services.ts",
@@ -128,7 +128,7 @@
   {
     "path": "/services/server-networking-infrastructure",
     "title": "Server and network infrastructure setup in Lucknow | VisionSecure",
-    "description": "Server and network infrastructure setup in Lucknow for homes and businesses. Discuss site requirements, equipment compatibility, installation and maintenance scope with VisionSecure.",
+    "description": "Plan server and network infrastructure in Lucknow for your equipment, rack space, power backup, ventilation and uplinks. Agree any migration scope up front.",
     "heading": "Server and network infrastructure setup in Lucknow",
     "type": "service",
     "source": "lib/services.ts",
@@ -137,7 +137,7 @@
   {
     "path": "/services/video-door-phone",
     "title": "Video door phone installation in Lucknow | VisionSecure",
-    "description": "Video door phone installation in Lucknow for homes and businesses. Discuss site requirements, equipment compatibility, installation and maintenance scope with VisionSecure.",
+    "description": "Plan a video door phone for your Lucknow property. Discuss the entrance, existing wiring and indoor screen locations for clear visitor communication.",
     "heading": "Video door phone installation in Lucknow",
     "type": "service",
     "source": "lib/services.ts",
@@ -146,7 +146,7 @@
   {
     "path": "/services/smart-door-locks",
     "title": "Smart door lock installation in Lucknow | VisionSecure",
-    "description": "Smart door lock installation in Lucknow for homes and businesses. Discuss site requirements, equipment compatibility, installation and maintenance scope with VisionSecure.",
+    "description": "Choose a smart door lock for your Lucknow property. Check door dimensions, supported keyless entry methods and backup access before selecting a model.",
     "heading": "Smart door lock installation in Lucknow",
     "type": "service",
     "source": "lib/services.ts",
@@ -155,7 +155,7 @@
   {
     "path": "/services/home-automation",
     "title": "Home automation installation in Lucknow | VisionSecure",
-    "description": "Home automation installation in Lucknow for homes and businesses. Discuss site requirements, equipment compatibility, installation and maintenance scope with VisionSecure.",
+    "description": "Plan home automation in Lucknow for the lights and compatible devices you want to control. Check existing wiring, switches and connectivity before choosing controls.",
     "heading": "Home automation installation in Lucknow",
     "type": "service",
     "source": "lib/services.ts",
@@ -164,7 +164,7 @@
   {
     "path": "/services/speaker-solutions",
     "title": "PA system and speaker installation in Lucknow | VisionSecure",
-    "description": "PA system and speaker installation in Lucknow for homes and businesses. Discuss site requirements, equipment compatibility, installation and maintenance scope with VisionSecure.",
+    "description": "Plan a PA system or speaker installation in Lucknow. Share room dimensions, background noise and where speech or music needs to be heard.",
     "heading": "PA system and speaker installation in Lucknow",
     "type": "service",
     "source": "lib/services.ts",
@@ -173,7 +173,7 @@
   {
     "path": "/services/glass-break-alarm-system",
     "title": "Glass break alarm installation in Lucknow | VisionSecure",
-    "description": "Glass break alarm installation in Lucknow for homes and businesses. Discuss site requirements, equipment compatibility, installation and maintenance scope with VisionSecure.",
+    "description": "Assess glass-break detection for your Lucknow property. Check the type of glass, detector placement and compatibility with your existing alarm panel.",
     "heading": "Glass break alarm installation in Lucknow",
     "type": "service",
     "source": "lib/services.ts",
@@ -182,7 +182,7 @@
   {
     "path": "/services/emergency-alarm-system",
     "title": "Emergency alarm installation in Lucknow | VisionSecure",
-    "description": "Emergency alarm installation in Lucknow for homes and businesses. Discuss site requirements, equipment compatibility, installation and maintenance scope with VisionSecure.",
+    "description": "Plan emergency alerts for your Lucknow site. Identify who raises an alarm, where audible or visible alerts are needed and how the system will be tested.",
     "heading": "Emergency alarm installation in Lucknow",
     "type": "service",
     "source": "lib/services.ts",

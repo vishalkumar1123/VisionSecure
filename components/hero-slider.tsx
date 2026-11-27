@@ -4,6 +4,13 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { homeSlides } from "@/lib/home-slides"
+import {
+  heroDescriptionClass,
+  heroHeadingClass,
+  heroLabelClass,
+  heroPrimaryLinkClass,
+  heroSecondaryLinkClass,
+} from "@/lib/hero-styles"
 import { cn } from "@/lib/utils"
 
 export function HeroSlider() {
@@ -42,18 +49,18 @@ export function HeroSlider() {
       <div className="relative min-h-[650px]">
         {homeSlides.map((item, index) => (
           <div key={item.slug} aria-hidden={current !== index} className={cn("absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none", current === index ? "z-[1] opacity-100" : "pointer-events-none opacity-0")}>
-            <Link href={`/services/${item.slug}`} tabIndex={current === index ? 0 : -1} aria-label={`${item.label} service details from banner image`} className="absolute inset-0 block focus-visible:outline focus-visible:outline-4 focus-visible:outline-inset focus-visible:outline-accent">{(index === 0 || loadOthers || current === index) && <Image src={item.image} alt={item.alt} fill sizes="100vw" className="object-cover object-center" fetchPriority={index === 0 ? "high" : "low"} onLoad={index === 0 ? () => setFirstImageReady(true) : undefined} />}</Link>
+            <Link href={`/services/${item.slug}`} tabIndex={current === index ? 0 : -1} aria-label={`${item.label} service details from banner image`} className="absolute inset-0 block focus-visible:outline focus-visible:outline-4 focus-visible:outline-inset focus-visible:outline-accent">{(index === 0 || loadOthers || current === index) && <Image src={item.image} alt={item.alt} fill sizes="100vw" className="object-cover object-center" loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "low"} onLoad={index === 0 ? () => setFirstImageReady(true) : undefined} />}</Link>
           </div>
         ))}
         <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#03182e]/95 via-[#03182e]/85 to-black/30" />
         <div className="page-container pointer-events-none relative z-10 py-12 sm:py-16 lg:py-20">
           <div id="home-service-panel" className="pointer-events-auto max-w-3xl" aria-live="polite" aria-atomic="true">
-            <p className="inline-flex rounded-full border border-lime-300 px-4 py-2 text-sm font-bold uppercase tracking-wide text-lime-300">{slide.accent}</p>
-            <h2 className="mt-6 font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{slide.headline}</h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl">{slide.description}</p>
+            <p className={heroLabelClass}>{slide.accent}</p>
+            <h2 className={heroHeadingClass}>{slide.headline}</h2>
+            <p className={heroDescriptionClass}>{slide.description}</p>
             <div className="mt-7 flex flex-wrap gap-4">
-              <Link href={`/contact?service=${slide.slug}`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 py-3 font-bold text-accent-foreground transition hover:bg-accent/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{slide.enquiry}</Link>
-              <Link href={`/services/${slide.slug}`} className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-white/80 bg-black/20 px-6 py-3 font-bold text-white transition hover:bg-black/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{slide.explore}</Link>
+              <Link href={`/contact?service=${slide.slug}`} className={heroPrimaryLinkClass}>{slide.enquiry}</Link>
+              <Link href={`/services/${slide.slug}`} className={heroSecondaryLinkClass}>{slide.explore}</Link>
             </div>
           </div>
           <div className="pointer-events-auto mt-10 flex flex-wrap gap-3 pr-16 sm:pr-0 lg:mt-14" role="group" aria-label="Choose a service">

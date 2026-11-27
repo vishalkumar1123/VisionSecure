@@ -41,14 +41,14 @@ import { cn } from "@/lib/utils"
 
 const slides = [
   {
-    image: "/images/CCTV_Camera.png",
+    image: "/images/cctv-cameras-and-recorder.webp",
     icon: ShieldCheck,
     eyebrow: "WHO WE ARE",
     title: "Technology That Works Around Your Needs",
     text: "VisionSecure Smart Technologies is a technology solutions company focused on security, networking, IT infrastructure, and smart technology. We help homes, offices, shops, and businesses choose, install, and maintain technology that makes everyday operations safer, more connected, and more reliable.",
   },
   {
-    image: "/images/Networking_Gallery.png",
+    image: "/images/structured-cabling.webp",
     icon: Network,
     eyebrow: "WHAT WE BELIEVE",
     title: "Good Technology Starts With the Right Understanding",

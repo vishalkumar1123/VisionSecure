@@ -4,14 +4,14 @@ import { useState } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 
-const galleryImages = [
+const galleryImages: { src: string; title: string; kind?: string }[] = [
  { src: "/images/IP_Camera_blog.png", title: "CP Plus IP CCTV Camera Installation" },
 { src: "/images/Cp_analog_cctv.mp4", title: "CP Plus Analog CCTV Camera Installation" },
-{ src: "/images/Networking_blog.png", title: "Network Cabling & NVR Installation" },
-{ src: "/images/service-cctv.png", title: "Outdoor Wireless CCTV Surveillance" },
+{ src: "/images/network-rack-and-lan-cabling.webp", title: "Network equipment and cabling illustration", kind: "Illustration" },
+{ src: "/images/cctv-camera-system.webp", title: "CCTV camera equipment illustration", kind: "Illustration" },
 { src: "/images/Wireless_CCTV_Imou.mp4", title: "Advanced Wireless CCTV Installation" },
 { src: "/images/service-biometric.jpg", title: "Biometric Access Control System" },
-{ src: "/images/Networking_Gallery.png", title: "High-Speed Structured Network Cabling" },
+{ src: "/images/structured-cabling.webp", title: "Structured network cabling", kind: "Cabling example" },
 { src: "/images/service-automation.jpg", title: "Smart Home Automation Solutions" },
 { src: "/images/Hikvision_CCTV.mp4", title: "Hikvision IP CCTV Camera Installation with Built-in Microphone" },
 { src: "/images/service-access.jpg", title: "Access Control & Secure Entry Systems" },
@@ -79,7 +79,7 @@ export function GalleryPageContent() {
                     src={item.src}
                     alt={item.title}
                     fill
-                    sizes="(max-w-768px) 100vw, (max-w-1200px) 50vw, 33vw"
+                    sizes="(min-width: 1536px) 475px, (min-width: 1280px) 389px, (min-width: 1024px) 304px, (min-width: 768px) 356px, (min-width: 640px) 292px, calc(100vw - 2rem)"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                   />
                 )}
@@ -96,7 +96,7 @@ export function GalleryPageContent() {
                 
                 {/* Text Details on Hover */}
                 <div className="absolute inset-x-0 bottom-0 p-6 translate-y-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 z-20">
-                  <p className="mb-1 text-sm font-semibold uppercase tracking-wider text-brand-green">Project</p>
+                  <p className="mb-1 text-sm font-semibold uppercase tracking-wider text-brand-green">{item.kind ?? "Project"}</p>
                   <h3 className="text-xl font-bold text-foreground">{item.title}</h3>
                 </div>
               </div>

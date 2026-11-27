@@ -9,7 +9,7 @@ export const servicePlanning: Record<string, string[]> = {
   ],
   "networking-solutions": [
     "Count wired network points, map cable routes and check switch ports, uplinks and PoE requirements. Discuss cable category, termination, labelling and rack space for new or existing LAN installations.",
-    "Request point labelling and connectivity checks at handover. Wireless coverage and server migration need their own scope; explore the WiFi and server services for those requirements."
+    "Request point labelling and connectivity checks at handover. Agree the scope of any wireless coverage or server migration separately from wired LAN work."
   ],
   "wifi-mesh-networking": [
     "Share room layout, wall materials, floors, user count and dead zones. Access point placement, wired backhaul and mesh compatibility affect coverage; a faster internet plan alone may not fix weak WiFi.",
@@ -21,11 +21,11 @@ export const servicePlanning: Record<string, string[]> = {
     "Confirm whether spares, consumables, software licences, data recovery, civil work and third-party faults are included or excluded. Visit frequency and response commitments belong in the written AMC scope. For repair versus replacement, compare the diagnosed fault, equipment condition, supported parts and existing warranty before approving work; an inspection does not guarantee a repair is possible."
   ],
   "server-networking-infrastructure": [
-    "Review workloads, capacity, rack space, cooling, power backup and network uplinks. Confirm operating system and software compatibility, migration responsibilities and backup requirements before server setup.",
+    "For a quote, share the equipment you plan to keep, expected workloads, rack space, cooling, power backup and network uplinks. Confirm operating system and software compatibility, migration responsibilities and backup requirements before server setup.",
     "Agree downtime windows, access ownership, configuration records and restore checks. Server setup does not automatically include ongoing backup monitoring or software subscriptions."
   ],
   "video-door-phone": [
-    "Check entrance-to-display distance, available wiring, outdoor exposure and the number of indoor screens. Ask whether the chosen system needs a network connection or a separate power supply.",
+    "Share the entrance-to-display distance, available wiring, outdoor exposure and the number of indoor screens you need. Include the model of any existing entrance unit or display you want to keep. Ask whether the chosen system needs a network connection or a separate power supply.",
     "A video door phone and a video doorbell may use different displays, apps and wiring. Confirm the exact model and supported visitor communication features before ordering; a doorbell installation is not automatically included."
 ],
   "smart-door-locks": [

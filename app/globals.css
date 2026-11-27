@@ -257,11 +257,6 @@
   100% { background-position: 200% 0; }
 }
 
-@keyframes service-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
 @keyframes brand-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
