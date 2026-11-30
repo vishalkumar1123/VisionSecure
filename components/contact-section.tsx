@@ -417,14 +417,12 @@ export function ContactSection() {
           >
             Let&apos;s Discuss Your{" "}
             <span className="bg-gradient-to-r from-brand-ink to-highlight-ink bg-clip-text text-transparent">
-              Requirement
+              Project
             </span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg dark:text-muted-foreground">
-            Tell us what you need. Our team will understand
-            your requirement and help you choose the right
-            security or IT solution.
+            Contact us about a new installation, an upgrade or support for an existing system.
           </p>
         </div>
 
@@ -709,17 +707,12 @@ export function ContactSection() {
 
                 <div className="mb-7">
 
-                  <span className="text-xs font-bold uppercase tracking-[0.15em] text-brand-ink dark:text-brand-ink">
-                    Send An Enquiry
-                  </span>
-
                   <h3 className="mt-2 text-2xl font-bold tracking-tight text-foreground dark:text-foreground">
-                    Tell Us What You Need
+                    Send an Enquiry
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-muted-foreground dark:text-muted-foreground">
-                    Share a few details and our team will get
-                    back to you.
+                    Choose a service and leave a phone number so our team can follow up.
                   </p>
                 </div>
 
@@ -891,7 +884,7 @@ export function ContactSection() {
                       </>
                     ) : (
                       <>
-                        Send Requirement
+                        Send Enquiry
 
                         <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                       </>

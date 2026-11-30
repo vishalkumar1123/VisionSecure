@@ -3,7 +3,7 @@ import { JsonLd } from "@/components/json-ld"
 import { serviceSchema, breadcrumbSchema } from "@/lib/schema"
 import { serviceBuyerGuides } from "@/lib/service-buyer-guides"
 import { servicePlanning } from "@/lib/service-planning"
-import { pageHeading, pageMetadata } from "@/lib/seo"
+import { pageHeading, pageMetadata, SITE_ORIGIN } from "@/lib/seo"
 import { serviceHeroCopy } from "@/lib/service-hero-copy"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
@@ -17,6 +17,41 @@ import { ServiceDetailHero } from "@/components/service-detail-hero"
 import { ServiceTechnologyVisual } from "@/components/service-technology-visual"
 import { RelatedServices, ServicePlanningLinks } from "@/components/service-links"
 
+const priorityScopes: Partial<Record<string, { heading: string; introduction: string; quoteInputs: string }>> = {
+  "cctv-surveillance": {
+    heading: "What’s included in a CCTV installation?",
+    introduction: "For a Lucknow home, shop or office, the written quote confirms the camera positions, cable routes, recording storage and any supported mobile viewing setup.",
+    quoteInputs: "For a quote, share your locality, property type, areas you want to cover and how long you need recordings kept. Include the model of any recorder you want to keep.",
+  },
+  "networking-solutions": {
+    heading: "What’s included in your office LAN installation?",
+    introduction: "An office LAN and structured cabling quote can cover wired points, route planning, termination, point labels and the agreed tests at handover. Confirm any Wi-Fi coverage or server work separately.",
+    quoteInputs: "For a quote, share your locality, floor plan, the number of points per room and the switches, rack or other equipment you want to keep.",
+  },
+  "it-support-amc": {
+    heading: "What does a CCTV AMC cover?",
+    introduction: "A CCTV annual maintenance contract identifies the cameras and recorders covered, the preventive checks and how often visits are planned. The written agreement sets the support arrangements, exclusions and how parts are billed.",
+    quoteInputs: "For a quote, share the site locality, equipment models and condition, any current faults, and what you need checked or maintained.",
+  },
+  "access-control-system": {
+    heading: "What’s included in door access control installation?",
+    introduction: "For a Lucknow property, the quote can cover the agreed doors, supported entry methods and permissions for staff or visitors. The existing door and lock affect the equipment choice.",
+    quoteInputs: "For a quote, share the number and type of doors, existing locks or readers, who needs access and when, and whether you need entry logs.",
+  },
+  "biometric-attendance": {
+    heading: "What’s Included in Your Biometric Attendance Setup?",
+    introduction: "These steps apply where included in your agreed quotation. The selected device and software determine which options are available.",
+    quoteInputs: "For a quote, share your Lucknow locality, staff count, shift patterns and report formats. Include the model of any device you want to keep and the name and version of the attendance or payroll software you use.",
+  },
+}
+
+const attendanceScope = [
+  { title: "Device setup", description: "Set up the agreed fingerprint or face-recognition terminal and check its power and connection requirements." },
+  { title: "Staff enrolment", description: "Set up the agreed users and test how staff clock in and out." },
+  { title: "Shifts and reporting", description: "Configure the agreed shift rules and check the reports or export formats supported by the selected setup." },
+  { title: "Testing and handover", description: "Review sample attendance records with your team and show the nominated administrator how to run reports and handle missed punches." },
+]
+
 export function generateStaticParams() {
   return services.map(({ slug }) => ({ slug }))
 }
@@ -24,7 +59,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const service = serviceBySlug((await params).slug)
 
-  return service ? pageMetadata(`/services/${service.slug}`) : {}
+  if (!service) return {}
+
+  const metadata = pageMetadata(`/services/${service.slug}`)
+  return { ...metadata, alternates: { ...metadata.alternates, canonical: null } }
 }
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,17 +72,25 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const servicePath = `/services/${service.slug}`
   const quoteHref = `/contact?service=${service.slug}`
   const hero = serviceHeroCopy[service.slug]
+  const attendance = service.slug === "biometric-attendance"
+  const details = serviceContent[service.slug]
+  const scope = priorityScopes[service.slug]
+  const componentsInScope = !!scope && !attendance
+  const scopeItems = attendance
+    ? attendanceScope
+    : componentsInScope ? details.components : service.solutions.map(title => ({ title, description: "" }))
   const maintenance = service.slug === "it-support-amc"
   const process = maintenance
     ? ["Equipment inventory", "Existing fault review", "Covered tasks and exclusions", "Visit and access arrangements", "Agreed preventive checks", "Fault findings and approval", "Service records", "Scope review and renewal"]
     : ["Requirement discussion", "Site assessment", "Solution design", "Technology selection", "Installation", "Configuration and testing", "Handover", "Support and AMC"]
-  const details = serviceContent[service.slug]
 
   return (
     <main className="min-h-screen bg-background">
+      {/* Keep the canonical in the same hydration boundary as the service links. React hoists it to the head. */}
+      <link rel="canonical" href={SITE_ORIGIN + servicePath} />
       <JsonLd data={serviceSchema(service)} />
       <JsonLd data={breadcrumbSchema(`/services/${service.slug}`, [{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: service.title, path: `/services/${service.slug}` }])} />
-      <Navbar />
+      <Navbar quoteHref={quoteHref} />
       <ServiceDetailHero
         label={service.title}
         heading={pageHeading(servicePath) ?? service.title}
@@ -70,15 +116,17 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       <section id="service-scope" tabIndex={-1} aria-labelledby="service-scope-heading" className="page-container scroll-mt-24 section-space grid gap-8 lg:grid-cols-[.75fr_1.25fr] lg:gap-12">
         <div>
-          <h2 id="service-scope-heading" className="font-display text-3xl font-bold">What’s included</h2>
-          <p className="mt-4 leading-7 text-muted-foreground">{service.summary}</p>
-          <p className="mt-3 leading-7 text-muted-foreground">Typical sites: {service.applications.join(", ").toLowerCase()}.</p>
+          <h2 id="service-scope-heading" className="font-display text-3xl font-bold">{scope?.heading ?? "What’s included"}</h2>
+          <p className="mt-4 leading-7 text-muted-foreground">{scope?.introduction ?? service.summary}</p>
+          <p className="mt-3 leading-7 text-muted-foreground">{scope?.quoteInputs ?? `Typical sites: ${service.applications.join(", ").toLowerCase()}.`}</p>
+          {attendance && <ServicePlanningLinks slug={service.slug} />}
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          {service.solutions.map((item) => (
-            <div key={item} className="rounded-xl border border-border bg-card p-5">
-              <CheckCircle2 className="h-5 w-5 text-brand-green" />
-              <h3 className="mt-3 font-semibold">{item}</h3>
+          {scopeItems.map(({ title, description }) => (
+            <div key={title} className="rounded-xl border border-border bg-card p-5">
+              <CheckCircle2 className="h-5 w-5 text-brand-green" aria-hidden="true" />
+              <h3 className="mt-3 font-semibold">{title}</h3>
+              {description && <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>}
             </div>
           ))}
         </div>
@@ -86,7 +134,29 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       <section className="bg-background text-foreground"><div className="page-container section-space"><p className="text-sm font-semibold uppercase tracking-[.18em] text-brand-green">How it works</p><h2 className="mt-3 font-display text-3xl font-bold">{maintenance ? "From equipment review to agreed maintenance." : "From requirement to reliable handover."}</h2><div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{process.map((step, index) => <article key={step} className="relative rounded-2xl border border-border bg-card/[.04] p-5"><span className="text-xs font-bold tracking-[.18em] text-brand-green">{String(index + 1).padStart(2, "0")}</span><h3 className="mt-3 font-semibold">{step}</h3>{index < process.length - 1 && <ArrowRight className="absolute -right-3 top-1/2 hidden h-5 w-5 text-highlight-ink/70 lg:block" aria-hidden="true" />}</article>)}</div></div></section>
 
-      <section className="page-container section-space"><div className="grid gap-12 lg:grid-cols-[.75fr_1.25fr]"><div><p className="text-sm font-semibold uppercase tracking-[.18em] text-brand-green">{maintenance ? "Maintenance scope" : "System components"}</p><h2 className="mt-3 font-display text-3xl font-bold">{maintenance ? "What your maintenance plan needs to define." : "The building blocks behind the solution."}</h2><p className="mt-4 leading-7 text-muted-foreground">{maintenance ? "Coverage and tasks are defined around supported assets and written terms." : "Final components are selected after site assessment and compatibility checks."}</p></div><div className="grid gap-4 sm:grid-cols-2">{details.components.map((item, index) => { const Icon = [Cable, Settings2, ClipboardCheck, CheckCircle2][index]; return <article key={item.title} className="group rounded-xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-accent/60"><Icon className="h-6 w-6 text-brand-green" aria-hidden="true" /><h3 className="mt-4 font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p></article> })}</div></div></section>
+      {!componentsInScope && (
+        <section className="page-container section-space">
+          <div className="grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[.18em] text-brand-green">System components</p>
+              <h2 className="mt-3 font-display text-3xl font-bold">The building blocks behind the solution.</h2>
+              <p className="mt-4 leading-7 text-muted-foreground">Final components are selected after site assessment and compatibility checks.</p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {details.components.map((item, index) => {
+                const Icon = [Cable, Settings2, ClipboardCheck, CheckCircle2][index]
+                return (
+                  <article key={item.title} className="group rounded-xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-accent/60">
+                    <Icon className="h-6 w-6 text-brand-green" aria-hidden="true" />
+                    <h3 className="mt-4 font-semibold">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
+                  </article>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="bg-secondary/35">
         <div className="page-container section-space">
@@ -106,10 +176,15 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <section className="page-container section-space" aria-labelledby="selection-heading">
           <h2 id="selection-heading" className="text-3xl font-bold">Selection and handover</h2>
           {servicePlanning[service.slug].map(paragraph => <p key={paragraph} className="mt-4 leading-7 text-muted-foreground">{paragraph}</p>)}
-          <ServicePlanningLinks slug={service.slug} />
+          {!attendance && <ServicePlanningLinks slug={service.slug} />}
         </section>
       )}
-      <section className="page-container section-space"><h2 className="text-3xl font-bold">{maintenance ? "Agreeing your maintenance scope" : `Planning your ${service.title.toLowerCase()} installation`}</h2><p className="mt-4 leading-7 text-muted-foreground">{maintenance ? "Share the supported asset list, equipment condition and known faults. Agree inspection, remote/onsite responsibilities and access arrangements before maintenance cover starts." : <>Start with {service.solutions.join(", ").toLowerCase()}. For {service.applications.join(", ").toLowerCase()}, confirm the number of devices or points, existing equipment and cable routes before selecting a system.</>}</p><p className="mt-4 leading-7 text-muted-foreground">{maintenance ? "Ask for an itemised maintenance plan covering supported assets, preventive checks, agreed visits, fault reporting and service records. Confirm labour, parts, licences, remote/onsite work and exclusions before cover starts." : "Ask for an itemised scope covering equipment, installation, configuration, testing and handover. Cost depends on site size, device capacity, cable lengths, access and compatibility. Confirm civil work, internet subscriptions, software licences, replacement parts and recurring charges separately where applicable."}</p><p className="mt-4 leading-7 text-muted-foreground">Warranty depends on the selected equipment and written quotation. Agree maintenance visits, covered systems, exclusions and support terms before approving an AMC; no response time or replacement cover is assumed.</p></section>
+      <section className="page-container section-space">
+        <h2 className="text-3xl font-bold">{maintenance ? "Agreeing your maintenance scope" : scope ? "What affects your installation quote?" : `Planning your ${service.title.toLowerCase()} installation`}</h2>
+        {!scope && <p className="mt-4 leading-7 text-muted-foreground">Start with {service.solutions.join(", ").toLowerCase()}. For {service.applications.join(", ").toLowerCase()}, confirm the number of devices or points, existing equipment and cable routes before selecting a system.</p>}
+        <p className="mt-4 leading-7 text-muted-foreground">{maintenance ? "Ask for an itemised maintenance plan covering supported assets, preventive checks, agreed visits, fault reporting and service records. Confirm labour, parts, licences, remote or onsite work and exclusions before cover starts." : "Ask for an itemised scope covering equipment, installation, configuration, testing and handover. Cost depends on site size, device capacity, cable lengths, access and compatibility. Confirm civil work, internet subscriptions, software licences, replacement parts and recurring charges separately where applicable."}</p>
+        <p className="mt-4 leading-7 text-muted-foreground">Warranty depends on the selected equipment and written quotation. Agree maintenance visits, covered systems, exclusions and support terms before approving an AMC; no response time or replacement cover is assumed.</p>
+      </section>
       {serviceBuyerGuides[service.slug] && (
         <section className="page-container section-space" aria-labelledby="buyer-guide-heading">
           <h2 id="buyer-guide-heading" className="text-3xl font-bold">Before requesting a quotation in Lucknow</h2>
@@ -160,7 +235,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <Link href={quoteHref} className="mt-7 inline-flex rounded-xl bg-accent px-5 py-3 font-semibold text-accent-foreground shadow-[0_8px_22px_rgba(121,201,20,.25)] transition hover:-translate-y-0.5 hover:bg-brand-hover">Discuss Your Requirements</Link>
         </div>
       </section>
-      <Footer />
+      <Footer quoteHref={quoteHref} />
     </main>
   )
 }

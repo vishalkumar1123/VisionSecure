@@ -61,7 +61,7 @@ async function auditServices(browser, origin, candidate) {
         const crumbs = document.querySelector('nav[aria-label="Breadcrumb"]')
         const links = nodes => [...nodes].map(link => ({ text: link.textContent.trim(), href: link.getAttribute("href") }))
         const bodyLinks = document.querySelectorAll(candidate
-          ? 'section[aria-labelledby="selection-heading"] a[href^="/services/"], section[aria-labelledby="related-service-heading"] a[href^="/services/"]'
+          ? '#service-scope a[href^="/services/"], section[aria-labelledby="selection-heading"] a[href^="/services/"], section[aria-labelledby="related-service-heading"] a[href^="/services/"]'
           : 'main > section a[href^="/services/"]')
         const jsonLd = [...document.querySelectorAll('[type="application/ld+json"]')].flatMap(script => {
           const data = JSON.parse(script.textContent)

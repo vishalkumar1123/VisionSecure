@@ -4,9 +4,7 @@ import { trackPublicEvent } from "@/lib/public-tracking"
 
 import { enquiryServices as services } from "@/lib/enquiry-services"
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
-import Image from "next/image"
+import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -25,14 +23,10 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 
-import { X, Phone, ArrowRight } from "lucide-react"
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog"
-import { cn } from "@/lib/utils"
+import { Phone, ArrowRight } from "lucide-react"
 
 
-export function LeadPopup() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [isVisible, setIsVisible] = useState(false)
+export function ConsultationForm({ onSaved }: { onSaved: () => void }) {
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const [formData, setFormData] = useState({
@@ -48,33 +42,6 @@ export function LeadPopup() {
     service: "",
     address: "",
   })
-
-  // Popup Open
-  useEffect(() => {
-    const popupShown = sessionStorage.getItem("leadPopupShown")
-
-    if (!popupShown) {
-      const timer = setTimeout(() => {
-        setIsOpen(true)
-
-        setTimeout(() => {
-          setIsVisible(true)
-        }, 50)
-
-        sessionStorage.setItem("leadPopupShown", "true")
-      }, 4000)
-
-      return () => clearTimeout(timer)
-    }
-  }, [])
-
-  const handleClose = () => {
-    setIsVisible(false)
-
-    setTimeout(() => {
-      setIsOpen(false)
-    }, 300)
-  }
 
   // Input Change
   const handleChange = (field: string, value: string) => {
@@ -150,15 +117,7 @@ export function LeadPopup() {
       trackPublicEvent("enquiry_saved", "popup")
       alert("Your enquiry has been saved. Our team will review your requirement.")
 
-      // Reset Form
-      setFormData({
-        name: "",
-        phone: "",
-        service: "",
-    address: "",
-      })
-
-      handleClose()
+      onSaved()
     } catch (error) {
       alert(error instanceof Error ? error.message : "Unable to save your enquiry. Please try again.")
     } finally {
@@ -166,60 +125,7 @@ export function LeadPopup() {
     }
   }
 
-  // Prevent hydration mismatch
-  if (!isOpen) return null
-
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) handleClose() }}>
-      <DialogContent showCloseButton={false} className="z-[100] max-h-[90dvh] overflow-y-auto border-0 bg-transparent p-0 sm:max-w-md">
-      <DialogTitle className="sr-only">Free security consultation</DialogTitle>
-      <DialogDescription className="sr-only">Share your requirements with VisionSecure.</DialogDescription>
-      {/* Popup */}
-      <div
-        className={cn(
-          "relative w-full max-w-md overflow-visible rounded-3xl border border-border bg-background shadow-2xl transition-all duration-300",
-          isVisible
-            ? "translate-y-0 scale-100"
-            : "translate-y-4 scale-95"
-        )}
-      >
-        {/* Close Button */}
-        <button
-          onClick={handleClose}
-          aria-label="Close consultation"
-          className="absolute right-4 top-4 z-20 rounded-full p-2 text-white hover:bg-white/15"
-        >
-          <X className="h-5 w-5" />
-        </button>
-
-        {/* Header */}
-        <div className="rounded-t-3xl bg-gradient-to-br from-[#273a2c] to-[#17241b] px-6 pb-6 pt-8 text-white">
-          <div className="mb-4 flex items-center gap-3">
-            <Link href="/">
-              <Image
-                src="/images/Vision.png"
-                alt="VisionSecure"
-                width={50}
-                height={50}
-                className="h-14 w-14 rounded-xl bg-white object-contain p-1"
-              />
-            </Link>
-
-            <h2 className="text-2xl font-bold leading-tight">
-              VisionSecure Smart Technologies
-            </h2>
-          </div>
-
-          <h3 className="text-3xl font-bold">
-            Get Free Security Consultation
-          </h3>
-
-          <p className="mt-2 text-white/80">
-            Share your details with our team on WhatsApp.
-          </p>
-        </div>
-
-        {/* Form */}
         <form
           onSubmit={handleSubmit}
           noValidate
@@ -336,8 +242,5 @@ export function LeadPopup() {
             We respect your privacy. No spam calls.
           </p>
         </form>
-      </div>
-      </DialogContent>
-    </Dialog>
   )
 }

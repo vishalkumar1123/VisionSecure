@@ -19,7 +19,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         "title": "Accounts and playback",
-        "description": "Agree user permissions, secure access ownership and playback/export checks at handover."
+        "description": "Check playback, exports and account permissions at handover. Set up mobile viewing where the recorder and connection support it and the quote includes it."
       }
     ],
     "benefits": [
@@ -141,7 +141,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         "title": "Preventive checks",
-        "description": "Agree the applicable inspections, functional checks and maintenance visit arrangements."
+        "description": "Agree which checks are covered, such as camera condition, cabling, recording and playback. Specify visit frequency in the contract."
       },
       {
         "title": "Fault reporting and access",
@@ -149,7 +149,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         "title": "Records and exclusions",
-        "description": "Keep service findings and agreed actions; confirm spares, labour, licences and excluded work."
+        "description": "Keep a record of findings and agreed actions. Specify which spares, labour and licences are included, billed separately or excluded."
       }
     ],
     "benefits": [

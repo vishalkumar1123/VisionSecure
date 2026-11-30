@@ -167,7 +167,7 @@ export const hindi: Record<string, string> = {
   "Why Choose Us?": "हमें क्यों चुनें?",
   "Why Choose VisionSecure": "VisionSecure क्यों चुनें",
   "Projects Completed": "पूरे किए गए प्रोजेक्ट",
-  "Years Experience": "वर्षों का अनुभव",
+  "Years of Experience": "वर्षों का अनुभव",
   "Expert Support": "विशेषज्ञ सहायता",
   "Client Satisfaction": "ग्राहक संतुष्टि",
   "Reliable": "भरोसेमंद",

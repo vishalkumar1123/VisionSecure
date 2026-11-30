@@ -7,14 +7,14 @@ import { SectionHeading } from "@/components/section-heading"
 const groups = ["Security & Surveillance", "Networking & IT", "Smart Technology", "Alarm & Safety"]
 const copy: Record<string, [string, string]> = {
   "cctv-surveillance": ["Plan camera coverage, recording storage or an upgrade to the equipment already at your property.", "Explore CCTV Installation"],
-  "biometric-attendance": ["Choose attendance tools around employee numbers, shift patterns and the reports your team needs.", "Explore Attendance Systems"],
+  "biometric-attendance": ["Choose an attendance system based on staff numbers, shift patterns and the reports your team needs.", "Explore Attendance Systems"],
   "access-control-system": ["Plan who can enter each door or area, the access methods they need and how permissions will be managed.", "Explore Access Control"],
-  "video-door-phone": ["Discuss entrance monitoring, two-way visitor communication and where you need an indoor display.", "Explore Video Door Phones"],
+  "video-door-phone": ["Decide which entrance to monitor, where you need an indoor display and how you want to speak with visitors.", "Explore Video Door Phones"],
   "networking-solutions": ["Connect computers, printers and other fixed devices with planned LAN points and organised cable routes.", "Explore Office Networking"],
-  "wifi-mesh-networking": ["Identify weak-signal rooms and floors so access-point or mesh placement can be assessed for your layout.", "Explore Wi-Fi and Mesh"],
-  "it-support-amc": ["Describe the issue with your existing security or IT equipment, or discuss a defined maintenance scope.", "Explore Support and AMC"],
+  "wifi-mesh-networking": ["Identify rooms or floors with a weak signal so we can plan where to place access points or mesh units.", "Explore Wi-Fi & Mesh Networking"],
+  "it-support-amc": ["Get help troubleshooting existing security or IT equipment, or discuss what a maintenance plan could cover.", "Explore IT Support & AMC"],
   "server-networking-infrastructure": ["Plan rack space, patch panels, switching and power requirements around your existing infrastructure.", "Explore Network Infrastructure"],
-  "smart-door-locks": ["Review door fit, access methods, battery requirements and a suitable backup way to enter.", "Explore Smart Door Locks"],
+  "smart-door-locks": ["Check whether the lock fits your door, how it is powered and how you can get in if the battery runs out.", "Explore Smart Door Locks"],
   "home-automation": ["Choose the lighting or compatible devices you want to control and assess the wiring and integration needed.", "Explore Home Automation"],
   "speaker-solutions": ["Share which areas need music or announcements so speaker placement, zones and coverage can be planned.", "Explore Speaker Solutions"],
   "glass-break-alarm-system": ["Assess glass doors, windows or display areas and discuss detector placement with a compatible alarm system.", "Explore Glass Break Alarms"],
@@ -24,8 +24,7 @@ const copy: Record<string, [string, string]> = {
 export function ServicesSection() {
   return <section id="services" className="bg-background py-16 lg:py-24">
     <div className="page-container">
-      <SectionHeading align="center" eyebrow="Explore our services" title="CCTV, Networking and Smart Technology Services in Lucknow" description="Plan security, connectivity and everyday technology around your property and the people using it." />
-      <p className="mx-auto mt-6 max-w-3xl text-center leading-7 text-muted-foreground">For a home, shop, office or institution, start with the problem you want to solve. Choose a service below to review the scope and the details that help us assess your requirement.</p>
+      <SectionHeading align="center" eyebrow="Explore our services" title="CCTV, Networking and Smart Technology Services in Lucknow" description="Browse by category to see what each service covers and what to share when you enquire." />
       <div className="mt-12 space-y-12">
         {groups.map(category => <section key={category} aria-label={category}>
           <div className="mb-5 flex items-center gap-4"><h3 className="font-display text-xl font-bold text-foreground sm:text-2xl">{category}</h3><span className="h-px flex-1 bg-border" /></div>

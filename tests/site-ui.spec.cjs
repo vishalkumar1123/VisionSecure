@@ -22,11 +22,15 @@ test("Hindi works locally, switches back, survives navigation; full-width hero",
   await expect(page.getByText("\u0938\u093e\u092e\u093e\u0928\u094d\u092f \u0938\u0935\u093e\u0932",{exact:true}).first()).toBeVisible()
   expect(errors).toEqual([])
 })
-test("mobile hero and navbar fit viewport; startup dialog usable", async ({ page }) => {
+test("mobile hero and navbar fit viewport; requested consultation closes", async ({ page }) => {
+  await page.route("**/*", route => new URL(route.request().url()).origin === base && route.request().method() === "GET" ? route.continue() : route.abort())
   await page.setViewportSize({ width:375,height:812 }); await page.goto(base)
-  await expect(page.getByRole("dialog")).toBeVisible({ timeout:15000 })
+  const trigger = page.getByRole("button", { name: "Open Consultation Form" })
+  await trigger.click()
+  await expect(page.getByRole("dialog")).toBeVisible()
   await page.getByRole("button",{name:"Close consultation"}).click()
   await expect(page.getByRole("dialog")).not.toBeVisible()
+  await expect(trigger).toBeFocused()
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
   await page.screenshot({path:"test-results/home-mobile.png",fullPage:false})
 })

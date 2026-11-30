@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test')
 test.use({launchOptions:{executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--no-sandbox']}})
 const base=process.env.SEO_TEST_BASE_URL||'http://localhost:3013'
 test.beforeEach(async({page})=>{
- await page.addInitScript(()=>{sessionStorage.setItem('leadPopupShown','true');window.__events=[];window.gtag=(...args)=>window.__events.push(args)})
+ await page.addInitScript(()=>{window.__events=[];window.gtag=(...args)=>window.__events.push(args)})
  await page.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort())
 })
 test('service handoff, optional email, full address, failure retention, saved event only after success',async({page})=>{
@@ -34,11 +34,10 @@ test('home callback succeeds without email or popup, analytics failure isolated'
  const dialog=page.waitForEvent('dialog').then(async dialog=>{expect(dialog.message()).toContain('successfully');await dialog.accept()})
  await page.locator('form').filter({has:page.locator('#requirement')}).locator('button[type="submit"]').click();await dialog;await expect(page.locator('#name')).toHaveValue('')
 })
-test('popup saves enquiry and preserves inputs on failure',async({page})=>{
- await page.addInitScript(()=>sessionStorage.removeItem('leadPopupShown'))
+test('CTA-triggered popup saves enquiry and preserves inputs on failure',async({page})=>{
  let fail=true;await page.route('**/api/leads',route=>route.fulfill({status:fail?409:200,contentType:'application/json',body:JSON.stringify(fail?{success:false,error:'Duplicate fixture'}:{success:true,leadId:'fixture'})}))
- await page.goto(base+'/');const popup=page.getByRole('dialog');await expect(popup).toBeVisible({timeout:15000})
+ await page.goto(base+'/');const trigger=page.getByRole('button',{name:'Open Consultation Form'});await trigger.click();const popup=page.getByRole('dialog');await expect(popup).toBeVisible()
  await popup.locator('input').first().fill('Browser fixture');await popup.locator('input[type="tel"]').fill('9876543210');await page.locator('#popup-service').click();await page.getByRole('option',{name:'CCTV Surveillance',exact:true}).click()
  let dialog=page.waitForEvent('dialog').then(d=>d.accept());await popup.getByRole('button',{name:'Submit enquiry'}).click();await dialog;await expect(popup.locator('input').first()).toHaveValue('Browser fixture')
- fail=false;dialog=page.waitForEvent('dialog').then(d=>d.accept());await popup.getByRole('button',{name:'Submit enquiry'}).click();await dialog;await expect(popup).not.toBeVisible()
+ fail=false;dialog=page.waitForEvent('dialog').then(d=>d.accept());await popup.getByRole('button',{name:'Submit enquiry'}).click();await dialog;await expect(popup).not.toBeVisible();await expect(trigger).toBeFocused()
 })

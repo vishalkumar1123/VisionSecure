@@ -23,11 +23,8 @@ export function BrandsSection() {
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-12 lg:mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-brand-green text-sm font-medium mb-4">
-            Trusted Partners
-          </span>
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground text-balance">
-            We Work With The Best Brands
+            Brands We Work With
           </h2>
         </div>
 
@@ -43,6 +40,7 @@ export function BrandsSection() {
             {[...brands, ...brands].map((brand, index) => (
               <div
                 key={`${brand.name}-${index}`}
+                aria-hidden={index >= brands.length || undefined}
                 className="flex-shrink-0 mx-4 lg:mx-8"
               >
                 {/* Logo Card with Hover Effects */}
@@ -50,7 +48,7 @@ export function BrandsSection() {
                   <div className="relative w-full h-full opacity-60 group-hover:opacity-100 grayscale group-hover:grayscale-0 transition-all duration-300">
                     <Image
                       src={brand.logoPath}
-                      alt={`${brand.name} Logo`}
+                      alt={index < brands.length ? `${brand.name} logo` : ""}
                       fill
                       className="object-contain"
                       sizes="(max-width: 1024px) 144px, 176px"

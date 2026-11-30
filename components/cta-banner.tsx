@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Phone, Shield } from "lucide-react"
+import { ConsultationDialog } from "@/components/consultation-dialog"
 
 export function CTABanner() {
   return (
@@ -31,21 +32,22 @@ export function CTABanner() {
             Ready to Secure Your Property?
           </h2>
           <p className="text-lg lg:text-xl text-foreground/80 mb-10 max-w-2xl mx-auto">
-            Tell us about your home, shop or office in Lucknow and the equipment you already use. Site layout, cabling and compatibility help determine the quotation.
+            Tell us what you want to install or improve, and we can discuss the next step.
           </p>
           
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
             <Button
               size="lg"
               className="w-full sm:w-auto bg-card text-brand-ink hover:bg-card/90 rounded-full px-8 h-14 text-base font-semibold shadow-lg shadow-black/20 hover:scale-105 transition-all duration-300"
               asChild
             >
               <a href="/contact">
-                Request a Quote
+                Discuss Your Requirements
                 <ArrowRight className="ml-2 h-5 w-5" />
               </a>
             </Button>
+            <ConsultationDialog />
             <Button
               size="lg"
               variant="outline"
@@ -63,7 +65,7 @@ export function CTABanner() {
           <div className="flex flex-wrap items-center justify-center gap-6 mt-12 text-foreground/60 text-sm">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-accent" />
-              <span>Requirement-based Planning</span>
+              <span>Site Planning</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-accent" />

@@ -3,7 +3,7 @@ import { Star, Quote } from "lucide-react"
 const testimonials = [
   {
     name: "Naman Kumar",
-    role: "Home Owner",
+    role: "Homeowner",
     company: "Lucknow",
     content: "VisionSecure Smart Technologies changed our home security in a way. They put in a good CCTV system. This system is very good. It makes my family feel safe all the time. We feel safe because of the CCTV system, from VisionSecure Smart Technologies.",
     rating: 5,
@@ -11,7 +11,7 @@ const testimonials = [
   },
   {
     name: "Abhishek Kumar",
-    role: "Home owner",
+    role: "Homeowner",
     company: "Lucknow",
     content: "I got good service from the people who came to my house. They helped me pick out a lock. Then they put it in. The biometric smart lock, on our door is really great. It works perfectly. Our home is a lot safer now and we do not need to use keys. The biometric smart lock is very convenient.",
     rating: 5,
@@ -64,11 +64,8 @@ export function TestimonialsSection() {
             Testimonials
           </span>
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-6 text-balance">
-            What Our Clients Say About VisionSecure Smart Technologies.
+            What Our Clients Say
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Trusted by homeowners, businesses, schools, and retail stores across Lucknow and India for reliable security solutions, professional installation, and dependable support.
-          </p>
         </div>
 
         {/* Testimonials Grid */}

@@ -18,9 +18,10 @@ export function HeroSlider() {
   const [ready, setReady] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
   const [keyboardFocused, setKeyboardFocused] = useState(false)
-  const [firstImageReady, setFirstImageReady] = useState(false)
-  const [loadOthers, setLoadOthers] = useState(false)
+  const [previousBackground, setPreviousBackground] = useState(0)
+  const [loadedBackgrounds, setLoadedBackgrounds] = useState<number[]>([])
   const slide = homeSlides[current]
+  const background = loadedBackgrounds.includes(current) ? current : previousBackground
 
   useEffect(() => {
     setReady(true)
@@ -34,22 +35,29 @@ export function HeroSlider() {
   }, [ready, reducedMotion, keyboardFocused, current])
 
   useEffect(() => {
-    if (!firstImageReady) return
-    if ("requestIdleCallback" in window) {
-      const task = window.requestIdleCallback(() => setLoadOthers(true), { timeout: 1500 })
-      return () => window.cancelIdleCallback(task)
-    }
-    const task = setTimeout(() => setLoadOthers(true), 150)
-    return () => clearTimeout(task)
-  }, [firstImageReady])
+    if (loadedBackgrounds.includes(current)) setPreviousBackground(current)
+  }, [current, loadedBackgrounds])
 
   return (
     <section id="home" onPointerDownCapture={() => setKeyboardFocused(false)} onFocusCapture={event => setKeyboardFocused((event.target as HTMLElement).matches(":focus-visible"))} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setKeyboardFocused(false) }} tabIndex={-1} aria-labelledby="home-heading" className="relative isolate overflow-hidden bg-[#061b32] pt-[72px] text-white">
       <h1 id="home-heading" className="relative z-10 border-y border-white/20 bg-[#061b32] px-4 py-4 text-center font-display text-lg font-bold sm:text-xl lg:text-2xl">Security, Networking &amp; Smart Solutions in Lucknow</h1>
       <div className="relative min-h-[650px]">
         {homeSlides.map((item, index) => (
-          <div key={item.slug} aria-hidden={current !== index} className={cn("absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none", current === index ? "z-[1] opacity-100" : "pointer-events-none opacity-0")}>
-            <Link href={`/services/${item.slug}`} tabIndex={current === index ? 0 : -1} aria-label={`${item.label} service details from banner image`} className="absolute inset-0 block focus-visible:outline focus-visible:outline-4 focus-visible:outline-inset focus-visible:outline-accent">{(index === 0 || loadOthers || current === index) && <Image src={item.image} alt={item.alt} fill sizes="100vw" className="object-cover object-center" loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "low"} onLoad={index === 0 ? () => setFirstImageReady(true) : undefined} />}</Link>
+          <div key={item.slug} aria-hidden={background !== index} className={cn("absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none", background === index ? "z-[1] opacity-100" : "pointer-events-none opacity-0")}>
+            <Link href={`/services/${item.slug}`} tabIndex={background === index ? 0 : -1} aria-label={`${item.label} service details from banner image`} className="absolute inset-0 block focus-visible:outline focus-visible:outline-4 focus-visible:outline-inset focus-visible:outline-accent">
+              {(index === 0 || current === index || loadedBackgrounds.includes(index)) && (
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  sizes="100vw"
+                  className="object-cover object-center"
+                  loading="eager"
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  onLoad={() => setLoadedBackgrounds(previous => previous.includes(index) ? previous : [...previous, index])}
+                />
+              )}
+            </Link>
           </div>
         ))}
         <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#03182e]/95 via-[#03182e]/85 to-black/30" />

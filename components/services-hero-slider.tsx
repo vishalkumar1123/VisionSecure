@@ -180,7 +180,7 @@ export function ServicesHeroSlider() {
               >
                 <Link href="/contact">
 
-                  Get Free Consultation
+                  Discuss Your Requirements
 
                 </Link>
               </Button>
