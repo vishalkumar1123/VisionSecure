@@ -29,16 +29,6 @@ export const metadata: Metadata = {
   description:
     "Protect your home and business with advanced CCTV surveillance, biometric attendance, access control systems, and smart home automation solutions.",
 
-  keywords: [
-    "CCTV camera",
-    "Security systems",
-    "Biometric attendance",
-    "Access control",
-    "Home automation",
-    "Surveillance",
-    "India",
-  ],
-
   icons: {
     icon: [
       {

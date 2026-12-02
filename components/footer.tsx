@@ -3,7 +3,7 @@ import Link from "next/link"
 import { Mail, MapPin, Phone } from "lucide-react"
 import { services } from "@/lib/services"
 
-const companyLinks = [["Home", "/"], ["About VisionSecure", "/about"], ["Services", "/services"], ["Gallery", "/gallery"], ["Blogs", "/blog"], ["Contact Us", "/contact"]]
+const companyLinks = [["Home", "/"], ["About VisionSecure", "/about"], ["Services", "/services"], ["Projects", "/projects"], ["Gallery", "/gallery"], ["Blogs", "/blog"], ["Contact Us", "/contact"]]
 const serviceGroups = [
   { title: "Security & Surveillance", categories: ["Security & Surveillance"] },
   { title: "Networking & IT", categories: ["Networking & IT"] },
