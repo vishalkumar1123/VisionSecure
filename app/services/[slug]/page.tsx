@@ -24,13 +24,13 @@ const priorityScopes: Partial<Record<string, { heading: string; introduction: st
     quoteInputs: "For a quote, share your locality, property type, areas you want to cover and how long you need recordings kept. Include the model of any recorder you want to keep.",
   },
   "networking-solutions": {
-    heading: "What’s included in your office LAN installation?",
-    introduction: "An office LAN and structured cabling quote can cover wired points, route planning, termination, point labels and the agreed tests at handover. Confirm any Wi-Fi coverage or server work separately.",
+    heading: "What You Get With an Office LAN Installation",
+    introduction: "Agree which wired points will be installed and what records you’ll receive at handover. Confirm any Wi-Fi coverage or server work separately.",
     quoteInputs: "For a quote, share your locality, floor plan, the number of points per room and the switches, rack or other equipment you want to keep.",
   },
   "it-support-amc": {
-    heading: "What does a CCTV AMC cover?",
-    introduction: "A CCTV annual maintenance contract identifies the cameras and recorders covered, the preventive checks and how often visits are planned. The written agreement sets the support arrangements, exclusions and how parts are billed.",
+    heading: "CCTV AMC in Lucknow",
+    introduction: "List the cameras and DVRs or NVRs your CCTV annual maintenance contract will cover. Ask for a separate scope for computers or office networks so you can see the work included for each system.",
     quoteInputs: "For a quote, share the site locality, equipment models and condition, any current faults, and what you need checked or maintained.",
   },
   "access-control-system": {
@@ -42,6 +42,32 @@ const priorityScopes: Partial<Record<string, { heading: string; introduction: st
     heading: "What’s Included in Your Biometric Attendance Setup?",
     introduction: "These steps apply where included in your agreed quotation. The selected device and software determine which options are available.",
     quoteInputs: "For a quote, share your Lucknow locality, staff count, shift patterns and report formats. Include the model of any device you want to keep and the name and version of the attendance or payroll software you use.",
+  },
+}
+
+const selectionHeadings: Partial<Record<string, string>> = {
+  "biometric-attendance": "Fingerprint vs Face Recognition Attendance",
+  "access-control-system": "Single-Door vs Multi-Door Access Control",
+  "wifi-mesh-networking": "Mesh Wi-Fi vs Wired Access Points",
+  "server-networking-infrastructure": "What’s Included in a Server Room Setup?",
+  "video-door-phone": "Wired vs Wi-Fi Video Door Phones",
+  "smart-door-locks": "Will a Smart Lock Fit My Existing Door?",
+  "home-automation": "Existing Flat Retrofit vs New-Home Wiring",
+  "speaker-solutions": "PA Announcements vs Background Music",
+  "glass-break-alarm-system": "Can a Glass Break Detector Work With My Alarm Panel?",
+  "emergency-alarm-system": "How Will an Emergency Alert Reach Your Team?",
+}
+
+const quoteGuides: Partial<Record<string, { heading: string; factors: string; checks: string }>> = {
+  "cctv-surveillance": {
+    heading: "What Affects CCTV Installation Cost in Lucknow?",
+    factors: "The quote depends on the number and type of cameras, the length and route of each cable, and how long you need to keep recordings. Outdoor mounting or working at height can add installation work. Ask whether you can reuse an existing recorder and whether compatible remote viewing setup is included.",
+    checks: "For example, a shop covering its entrance and till may need shorter cable runs and less storage than a site monitoring a yard and several entrances. Ask for an itemised quote so you can compare equipment, installation, recording storage and app setup.",
+  },
+  "it-support-amc": {
+    heading: "Agreeing your maintenance scope",
+    factors: "Ask for an itemised quote based on the number and condition of supported devices, site access and the time needed for the agreed visits. Confirm which tasks need an onsite visit and which can be handled remotely.",
+    checks: "Agree how to report a fault and record any response terms in the written contract. Confirm what needs separate approval before the technician carries out extra work.",
   },
 }
 
@@ -75,6 +101,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const attendance = service.slug === "biometric-attendance"
   const details = serviceContent[service.slug]
   const scope = priorityScopes[service.slug]
+  const quoteGuide = quoteGuides[service.slug]
   const componentsInScope = !!scope && !attendance
   const scopeItems = attendance
     ? attendanceScope
@@ -174,16 +201,16 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       {servicePlanning[service.slug] && (
         <section className="page-container section-space" aria-labelledby="selection-heading">
-          <h2 id="selection-heading" className="text-3xl font-bold">Selection and handover</h2>
+          <h2 id="selection-heading" className="text-3xl font-bold">{selectionHeadings[service.slug] ?? "Selection and handover"}</h2>
           {servicePlanning[service.slug].map(paragraph => <p key={paragraph} className="mt-4 leading-7 text-muted-foreground">{paragraph}</p>)}
           {!attendance && <ServicePlanningLinks slug={service.slug} />}
         </section>
       )}
       <section className="page-container section-space">
-        <h2 className="text-3xl font-bold">{maintenance ? "Agreeing your maintenance scope" : scope ? "What affects your installation quote?" : `Planning your ${service.title.toLowerCase()} installation`}</h2>
+        <h2 className="text-3xl font-bold">{quoteGuide?.heading ?? (scope ? "What affects your installation quote?" : `Planning your ${service.title.toLowerCase()} installation`)}</h2>
         {!scope && <p className="mt-4 leading-7 text-muted-foreground">Start with {service.solutions.join(", ").toLowerCase()}. For {service.applications.join(", ").toLowerCase()}, confirm the number of devices or points, existing equipment and cable routes before selecting a system.</p>}
-        <p className="mt-4 leading-7 text-muted-foreground">{maintenance ? "Ask for an itemised maintenance plan covering supported assets, preventive checks, agreed visits, fault reporting and service records. Confirm labour, parts, licences, remote or onsite work and exclusions before cover starts." : "Ask for an itemised scope covering equipment, installation, configuration, testing and handover. Cost depends on site size, device capacity, cable lengths, access and compatibility. Confirm civil work, internet subscriptions, software licences, replacement parts and recurring charges separately where applicable."}</p>
-        <p className="mt-4 leading-7 text-muted-foreground">Warranty depends on the selected equipment and written quotation. Agree maintenance visits, covered systems, exclusions and support terms before approving an AMC; no response time or replacement cover is assumed.</p>
+        <p className="mt-4 leading-7 text-muted-foreground">{quoteGuide?.factors ?? "Ask for an itemised scope covering equipment, installation, configuration, testing and handover. Cost depends on site size, device capacity, cable lengths, access and compatibility. Confirm civil work, internet subscriptions, software licences, replacement parts and recurring charges separately where applicable."}</p>
+        <p className="mt-4 leading-7 text-muted-foreground">{quoteGuide?.checks ?? "Warranty depends on the selected equipment and written quotation. Agree maintenance visits, covered systems, exclusions and support terms before approving an AMC; no response time or replacement cover is assumed."}</p>
       </section>
       {serviceBuyerGuides[service.slug] && (
         <section className="page-container section-space" aria-labelledby="buyer-guide-heading">

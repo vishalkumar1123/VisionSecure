@@ -85,7 +85,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     "components": [
       {
         "title": "Points and cable routes",
-        "description": "Count desks, printers and other wired devices, then agree routes and labelled termination points."
+        "description": "Count desks, printers and other wired devices, then agree cable routes and where each end will terminate."
       },
       {
         "title": "Router and uplinks",
@@ -97,7 +97,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         "title": "Tests and port records",
-        "description": "Agree the required test level and hand over point labels, port maps and the specified results."
+        "description": "At handover, ask for point labels, a port map linking outlets to the rack and results from the agreed connectivity checks."
       }
     ],
     "benefits": [
@@ -141,7 +141,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       },
       {
         "title": "Preventive checks",
-        "description": "Agree which checks are covered, such as camera condition, cabling, recording and playback. Specify visit frequency in the contract."
+        "description": "Agree how often visits take place and whether they include camera and cable condition checks. Ask how the technician will verify that you can play back recorded footage from the covered cameras."
       },
       {
         "title": "Fault reporting and access",
