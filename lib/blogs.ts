@@ -70,7 +70,7 @@ Remote viewing requires supported equipment, connectivity and appropriate user p
 
 A site assessment should determine camera count and placement. CCTV can support monitoring and later investigation, but it cannot promise that an incident will be prevented or every event recorded.
 
-Review our [CCTV installation and planning service](/services/cctv-surveillance), then [discuss your CCTV requirements](/contact?service=CCTV%20Surveillance). For an existing system, confirm supported equipment and exclusions in the [maintenance scope](/services/it-support-amc).
+Review our [CCTV installation and planning service](/services/cctv-surveillance), then [discuss your CCTV requirements](/contact?service=cctv-surveillance). For an existing system, confirm supported equipment and exclusions in the [maintenance scope](/services/it-support-amc).
 
 ## Technical references
 The [Axis image-usability guidance](https://whitepapers.axis.com/en-us/quality-with-a-purpose), [Axis storage guidance](https://www.axis.com/insights/topics/video-surveillance-storage) and the selected manufacturer's product manual help frame these checks. References explain technical considerations; they do not imply a dealership, partnership or availability of a particular model.
@@ -348,7 +348,7 @@ If formal certification is required, confirm the selected standard and limits, s
 
 Migration, restore testing, ongoing monitoring, licences and provider subscriptions need explicit inclusion. Agree any outage window and rollback responsibilities before changes to live systems. Planned maintenance can help identify faults, but a network installation does not guarantee uninterrupted connectivity or zero packet loss.
 
-For a quotation, describe the property, full site address, point count, existing equipment and the work you want to retain. [Discuss networking requirements](/contact?service=Networking%20Solutions) or review the [AMC scope and exclusions](/services/it-support-amc) for ongoing support.
+For a quotation, describe the property, full site address, point count, existing equipment and the work you want to retain. [Discuss networking requirements](/contact?service=networking-solutions) or review the [AMC scope and exclusions](/services/it-support-amc) for ongoing support.
 
 ## Technical references
 See [Fluke Networks on certification and qualification](https://www.flukenetworks.com/blog/cabling-chronicles/certification-vs-qualification-closer-look) and [Cisco's rack site-planning example](https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/hw/rack_power/installation/guide/Rack_PDU/prep.html). Model-specific instructions are examples, not universal specifications or evidence of a VisionSecure certification or partnership.

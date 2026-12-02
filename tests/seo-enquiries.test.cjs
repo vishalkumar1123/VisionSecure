@@ -13,12 +13,15 @@ function load(file, mocks = {}) {
  return loadedModule.exports
 }
 async function main(){
- let allowed=true, duplicate=false, created=[], failLog=false
+ let allowed=true, duplicate=false, created=[], notified=[], failLog=false, failNotification=false
  const {NextResponse}=require('next/server')
  const mocks={
  '@/lib/mongodb':{connectDB:async()=>{}},
  '@/models/Lead':{__esModule:true,default:{findOne:async()=>duplicate?{}:null,create:async value=>{created.push(value);return {...value,get:key=>value[key],_id:{toString:()=> 'mock-id'}}}}},
- '@/notification/services/notification.service':{NotificationService:{notifyNewLead:async()=>{throw Error('mock provider unavailable')}}},
+ '@/notification/services/notification.service':{NotificationService:{notifyNewLead:async(id,payload)=>{
+  notified.push({id,payload})
+  if(failNotification)throw Error('mock provider unavailable')
+ }}},
  '@/notification/services/activity-log.service':{NotificationActivityLogService:{record:async()=>{if(failLog)throw Error('mock log unavailable')}}},
  '@/notification/utils/rate-limit':{allowRateLimitedRequest:()=>allowed},
  '@/lib/admin-auth':{requireAdmin:async()=>({response:NextResponse.json({error:'Unauthorized'},{status:401})})},
@@ -29,7 +32,14 @@ async function main(){
  const request=data=>new Request('http://localhost/api/leads',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)})
  const original=console.error;console.error=()=>{}
  let result=await POST(request(input));assert.equal(result.status,200);assert.equal((await result.json()).success,true);assert.equal(created[0].address,input.address);assert.equal(created[0].status,'New')
- failLog=true;result=await POST(request({...input,address:undefined,email:''}));assert.equal(result.status,200);assert.equal(created[1].address,'')
+ assert.equal(created[0].service,'CCTV Surveillance')
+ assert.equal(notified.length,1)
+ assert.equal(notified[0].id,'mock-id')
+ assert.equal(notified[0].payload.service,created[0].service)
+ assert.equal(notified[0].payload.status,'New')
+ failLog=true;failNotification=true
+ result=await POST(request({...input,address:undefined,email:''}));assert.equal(result.status,200);assert.equal(created[1].address,'')
+ assert.equal(notified.length,2)
  for(const changes of [{phone:'1234567890'},{email:'invalid'},{address:'x'.repeat(601)},{address:'short'},{name:'x'}]) assert.equal((await POST(request({...input,...changes}))).status,400)
  duplicate=true;assert.equal((await POST(request(input))).status,409);duplicate=false
  allowed=false;assert.equal((await POST(request(input))).status,429)

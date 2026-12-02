@@ -1,7 +1,16 @@
 const {test,expect}=require('@playwright/test')
 test.use({launchOptions:{executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--no-sandbox']}})
 const base=process.env.SEO_TEST_BASE_URL||'http://localhost:3031'
-const articles=['how-to-choose-the-right-cctv-camera','biometric-attendance-vs-manual-attendance','top-5-home-automation-features','understanding-ip-vs-analog-cctv','fire-safety-tips-commercial-buildings','benefits-of-access-control-systems','networking-structured-cabling-and-server-setup-guide']
+const articleQuotes = [
+  ['how-to-choose-the-right-cctv-camera', 'cctv-surveillance', 'CCTV Surveillance', 3],
+  ['biometric-attendance-vs-manual-attendance', 'biometric-attendance', 'Biometric Attendance', 2],
+  ['top-5-home-automation-features', 'home-automation', 'Home Automation', 2],
+  ['understanding-ip-vs-analog-cctv', 'cctv-surveillance', 'CCTV Surveillance', 2],
+  ['fire-safety-tips-commercial-buildings', 'emergency-alarm-system', 'Emergency Alarm System', 2],
+  ['benefits-of-access-control-systems', 'access-control-system', 'Access Control System', 2],
+  ['networking-structured-cabling-and-server-setup-guide', 'networking-solutions', 'Networking Solutions', 4],
+]
+const articles = articleQuotes.map(([slug]) => slug)
 test.beforeEach(async({page})=>{await page.route('**/*',r=>new URL(r.request().url()).origin===base&&r.request().method()==='GET'?r.continue():r.abort())})
 test('all seven articles retain one H1, real links, social metadata and shared schema identity',async({page})=>{
  for(const slug of articles){await page.goto(base+'/blog/'+slug);await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('article.prose p').first()).not.toBeEmpty();const title=await page.title();expect(await page.locator('meta[property="og:title"]').getAttribute('content')).toBe(title);expect(await page.locator('meta[name="twitter:title"]').getAttribute('content')).toBe(title);const entities=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>{const d=JSON.parse(n.textContent);return d['@graph']||[d]}));expect(entities.filter(e=>e['@type']==='LocalBusiness')).toHaveLength(1);const article=entities.find(e=>e['@type']==='BlogPosting');expect(article.headline).toBe(await page.locator('h1').textContent());expect(article.publisher['@id']).toBe('https://visionsecuretech.in/#business');expect(entities.filter(e=>e['@type']==='BreadcrumbList')).toHaveLength(1);expect(await page.getByRole('link',{name:'Discuss related requirements',exact:true}).getAttribute('href')).toMatch(/^\/contact\?service=/)}
@@ -12,7 +21,34 @@ for(const width of [320,390,1440])test(`priority content and scrollable comparis
  await page.goto(base+'/services/access-control-system');await expect(page.getByRole('heading',{name:'Readers and credentials',exact:true})).toHaveCount(1);await expect(page.getByRole('heading',{name:'Permissions, logs and exit',exact:true})).toHaveCount(1);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
  await page.goto(base+'/services/it-support-amc');await expect(page.getByRole('heading',{name:'From equipment review to agreed maintenance.',exact:true})).toHaveCount(1);await expect(page.getByRole('heading',{name:'Agreeing your maintenance scope',exact:true})).toHaveCount(1);await expect(page.getByRole('heading',{name:'Agreeing your maintenance scope',exact:true}).locator('..')).not.toContainText('installation');await expect(page.getByText('Maintenance records',{exact:true})).toHaveCount(1)
 })
-test('CCTV comparison and networking enquiry links preselect actual service options',async({page})=>{for(const [slug,name] of [[articles[0],'CCTV Surveillance'],[articles[6],'Networking Solutions']]){await page.goto(base+'/blog/'+slug);await page.getByRole('link',{name:'Discuss related requirements',exact:true}).click();await expect(page.locator('#contact-service')).toContainText(name);expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe('https://visionsecuretech.in/contact');expect(page.url()).toContain('?service=')}})
+for (const [article, service, label, quoteLinks] of articleQuotes) {
+  test(`blog quote links preselect ${service} from ${article}`, async ({ page, request }) => {
+    const destination = `/contact?service=${service}`
+    const legacyDestination = `/contact?service=${encodeURIComponent(label)}`
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(`${base}/blog/${article}`, { waitUntil: 'domcontentloaded' })
+      const links = page.locator('a[href^="/contact?service="]')
+      await expect(links).toHaveCount(quoteLinks)
+      expect(await links.evaluateAll(nodes => nodes.map(link => link.getAttribute('href')))).toEqual(
+        Array(quoteLinks).fill(destination)
+      )
+      await page.getByRole('link', { name: 'Discuss related requirements', exact: true }).click()
+      await expect(page).toHaveURL(base + destination)
+      await expect(page.locator('#contact-service')).toHaveText(label)
+    }
+    await page.goto(base + legacyDestination, { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('#contact-service')).toHaveText(label)
+
+    for (const path of [destination, legacyDestination]) {
+      const response = await request.get(base + path)
+      expect(response.status()).toBe(200)
+      const html = await response.text()
+      const canonicals = [...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]+)"/g)]
+      expect(canonicals.map(([, href]) => href)).toEqual(['https://visionsecuretech.in/contact'])
+    }
+  })
+}
 test('consultation opens on request and keeps keyboard focus inside until close', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(base)
