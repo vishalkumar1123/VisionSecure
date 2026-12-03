@@ -32,7 +32,10 @@ const serviceLinks: Record<string, ServiceLinks> = {
     planning: <>If access points need a wired connection back to the network, include those points in your <ServiceLink slug="networking-solutions">LAN and cabling plan</ServiceLink>. If smart devices lose their connection in certain rooms, include those rooms when discussing <ServiceLink slug="home-automation">connected home controls</ServiceLink>.</>,
   },
   "server-networking-infrastructure": {
-    planning: <>Use <ServiceLink slug="networking-solutions">office LAN and structured cabling</ServiceLink> planning to map the device connections that will run back to the rack, including desks, printers and access points.</>,
+    planning: <>
+      Use <ServiceLink slug="networking-solutions">office LAN and structured cabling</ServiceLink> planning to map the device connections that will run back to the rack, including desks, printers and access points.
+      The <Link href="/blog/networking-structured-cabling-and-server-setup-guide" className="font-semibold text-brand-ink underline underline-offset-4">structured cabling and server room guide</Link> explains which drawings, labels and test reports to agree before work starts.
+    </>,
     related: { slug: "it-support-amc", description: "Discuss ongoing checks separately. Confirm which devices, tasks and faults the written maintenance scope covers." },
   },
   "it-support-amc": {

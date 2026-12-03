@@ -132,13 +132,15 @@ Choose the right management hardware platform based on your direct operational s
 1-2 Facial Recognition Devices
 ### Large Manufacturing Factory (100+ Staff)
 Multiple Heavy-duty Access Gate Terminals
+
+If you are planning an installation, share your staff count, shifts and reporting needs with our [Biometric Attendance service](/services/biometric-attendance). Check the selected device and any required payroll export before ordering.
 `
   },
   {
     id: 3,
     slug: "top-5-home-automation-features",
-    title: "Top 5 Home Automation Features You Need in 2024",
-    excerpt: "Discover the must-have smart home features that can improve your lifestyle, comfort, and save energy.",
+    title: "Practical Home Automation Features for Your Home",
+    excerpt: "Compare smart lighting, door locks and video door phones. Check wiring, device compatibility and backup access before choosing controls.",
     image: "/images/service-automation.jpg",
     category: "Automation",
     date: "March 5, 2024",
@@ -147,40 +149,21 @@ Multiple Heavy-duty Access Gate Terminals
     featured: false,
     tags: ["Smart Home", "Automation", "IoT", "Smart Lighting"],
     content: `
-## Introduction
-Smart living is no longer an expensive futuristic concept—it is a modern comfort reality. Upgrading your property into a smart home optimizes your time, simplifies daily tasks, and dramatically cuts monthly electricity utility bills through automated logic grids.
+Start with one routine you want to simplify, such as turning off lights at night or checking who is at the door. Select a device that suits your wiring and the way you use the property before connecting more rooms.
 
 ---
-## The Core Pillars of Smart Living
-A true automated home combines comfort, energy savings, and real-time remote infrastructure control into a single unified application interface.
+## Smart Lighting
+A compatible switch or dimmer can help you schedule a light or control it from an app. Check the wiring, lamp type and control options for the selected model. Agree which lights should still work manually.
 
-### Feature 1: Intelligent Automated Smart Lighting
-Say goodbye to manual physical wall toggle boards forever.
-✔ Complete Mobile App & Voice Assistant Control Interface
-✔ Dynamic Custom Ambiance Dimming Schedules
-✔ Automatic Energy-saving Motion Detection Sensor Automation
+## Smart Door Locks
+Check the door material, thickness and existing lock before choosing a model. Decide who needs access and confirm how to get in if the battery runs low. Fingerprint, PIN and temporary guest access depend on the model.
 
-### Feature 2: Smart Digital Door Locks
-Secure your entryways with military-grade encrypted keyless technology access pipelines.
-✔ Multiple Entry Modes: Fingerprint, Passcode, OTP, RFID Card
-✔ Real-time Push Notification Logs for Every Door Opening Attempt
-✔ Remote One-time Virtual Guest Pass Generation via Smartphone
-
-### Feature 3: Smart Video Door Phones (VDP)
-Know exactly who is standing outside your villa gate before you unlock the door.
-✔ Live Audio-video Intercom Transmission Directly to Mobile Apps
-✔ Automatic Snapshots of Visitors Who Ring Your Bell
-✔ Seamless Electronic Lock Release Triggers
+## Video Door Phones
+A compatible video door phone lets you see and speak to someone at the entrance. Check the distance to the indoor display, the existing cable route and the signal where equipment will sit. Confirm whether the chosen model works with any lock you want to release remotely.
 
 ---
-## System Infrastructure Recommendations
-Planning the layout correctly ensures uninterrupted coverage without dropping smart network signals:
-### 1 BHK Smart Upgrade
-Smart Lock + 4 Smart Switches Needed
-### 2-3 BHK Premium Setup
-Smart Lock + Full Smart Lighting Panel Integration
-### Luxury Smart Villa
-Smart Lock + Smart VDP + Total Appliance Automation Engine
+## Plan the Installation
+For an existing home, share the switches, wiring and devices you want to keep. For a new build, decide where controls and network connections should go before the wiring is finalised. Review the [Home Automation service](/services/home-automation) for the details to bring to a site assessment.
 `
   },
   {
@@ -256,6 +239,8 @@ A standard commercial safety network requires multiple layers of fast detection 
 ✔ Perform routine quarterly testing cycles on all deployed fire extinguisher bottles.
 ✔ Conduct organized bi-annual safety drill scenarios for all on-site corporate personnel.
 ✔ Connect your fire control grid to emergency backup power grids for 24x7 readiness.
+
+For general workplace notifications, review our [Emergency Alarm Systems](/services/emergency-alarm-system). A general emergency alert system is separate from a building's fire detection, alarm and evacuation arrangements. Ask a qualified fire-safety professional to assess those requirements for your site.
 `
   },
   {
@@ -295,6 +280,8 @@ Heavy-duty magnets that physically anchor doors shut with over 600lbs to 1200lbs
 ✔ Failsafe Design Integrates Automatically with Fire Panel Alarms
 ✔ Near-zero Moving Parts Ensures Long Lifespan Durability
 ✔ Compatible with Glass, Wooden, and Metal Emergency Doors
+
+When comparing an [Access Control System](/services/access-control-system) for your office, list the doors, users and entry records you need. Confirm reader and lock compatibility, and have the applicable exit requirements assessed before choosing equipment.
 `
   },
   {

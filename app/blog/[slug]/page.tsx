@@ -56,6 +56,7 @@ export default async function BlogDetail({ params }: Props) {
   }
   const relatedService = serviceBySlug(serviceSlugs[slug])
   const quoteHref = relatedService ? `/contact?service=${relatedService.slug}` : "/contact"
+  const fireSafetyArticle = slug === "fire-safety-tips-commercial-buildings"
 
   return (
     <main className="min-h-screen bg-background selection:bg-accent/30">
@@ -132,7 +133,7 @@ export default async function BlogDetail({ params }: Props) {
               </p>
               <div className="flex flex-wrap gap-4">
                 <Button className="rounded-full bg-accent hover:bg-accent/90 text-accent-foreground px-6 shadow-sm font-medium" asChild>
-                  <Link href={quoteHref}>Discuss related requirements</Link>
+                  <Link href={quoteHref}>{fireSafetyArticle ? "Discuss emergency alarm requirements" : "Discuss related requirements"}</Link>
                 </Button>
                 <Button variant="outline" className="rounded-full px-6 gap-2 font-medium" asChild>
                   <a href="tel:+91 9872133840">
@@ -180,7 +181,7 @@ export default async function BlogDetail({ params }: Props) {
           <p className="mt-3 leading-7 text-muted-foreground">For an itemised scope, <Link className="font-semibold text-brand-green underline underline-offset-4" href={quoteHref}>send your networking requirements</Link> with your Lucknow locality or PIN. Confirm testing, migration, backup responsibilities and any downtime before approving work.</p>
         </section>
       )}
-      <section className="page-container py-10"><h2 className="text-2xl font-bold">Planning an installation?</h2><p className="mt-3">Explore <Link className="underline" href="/services">security and networking services</Link> or <Link className="underline" href={quoteHref}>discuss your requirements</Link>.</p></section>
+      <section className="page-container py-10"><h2 className="text-2xl font-bold">Planning an installation?</h2><p className="mt-3">Explore <Link className="underline" href="/services">security and networking services</Link> or <Link className="underline" href={quoteHref}>{fireSafetyArticle ? "send an emergency alarm enquiry" : "discuss your requirements"}</Link>.</p></section>
       <Footer />
     </main>
   )

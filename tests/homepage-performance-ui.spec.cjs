@@ -16,7 +16,7 @@ for (const width of [320, 390, 640, 1440]) {
   test(`homepage content remains visible and responsive at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto(base)
-    for (const heading of ["CCTV, Networking and Smart Technology Services in Lucknow", "Plan the right system for your Lucknow property", "Security and Networking Planned Around Your Needs", "What Our Clients Say", "Brands We Work With", "Ready to Secure Your Property?"]) {
+    for (const heading of ["CCTV, Networking and Smart Technology Services in Lucknow", "Plan the Right System for Your Lucknow Property", "Security and Networking Planned Around Your Needs", "What Our Clients Say", "Brands We Work With", "Ready to Secure Your Property?"]) {
       await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible()
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
@@ -32,14 +32,14 @@ for (const width of [320, 390, 640, 1440]) {
 
 test("homepage planning and footer use distinct labels and clean service URLs", async ({ page }) => {
   await page.goto(base)
-  const planning = page.getByRole("region", { name: "Plan the right system for your Lucknow property" })
+  const planning = page.getByRole("region", { name: "Plan the Right System for Your Lucknow Property" })
   const links = [
-    ["planning a CCTV installation", "/services/cctv-surveillance"],
-    ["LAN & structured cabling", "/services/networking-solutions"],
-    ["biometric attendance setup", "/services/biometric-attendance"],
-    ["maintenance scope & AMC options", "/services/it-support-amc"],
-    ["Access control", "/services/access-control-system"],
-    ["Wi-Fi & mesh coverage", "/services/wifi-mesh-networking"],
+    ["CCTV Installation Planning", "/services/cctv-surveillance"],
+    ["LAN & Structured Cabling", "/services/networking-solutions"],
+    ["Biometric Attendance Setup", "/services/biometric-attendance"],
+    ["Maintenance Scope & AMC Options", "/services/it-support-amc"],
+    ["Access Control", "/services/access-control-system"],
+    ["Wi-Fi & Mesh Coverage", "/services/wifi-mesh-networking"],
     ["your enquiry", "/contact"],
   ]
   for (const [label, href] of links) {

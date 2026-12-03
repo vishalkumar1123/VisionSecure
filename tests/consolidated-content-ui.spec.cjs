@@ -11,9 +11,12 @@ const articleQuotes = [
   ['networking-structured-cabling-and-server-setup-guide', 'networking-solutions', 'Networking Solutions', 4],
 ]
 const articles = articleQuotes.map(([slug]) => slug)
+const quoteLabel = article => article === 'fire-safety-tips-commercial-buildings'
+  ? 'Discuss emergency alarm requirements'
+  : 'Discuss related requirements'
 test.beforeEach(async({page})=>{await page.route('**/*',r=>new URL(r.request().url()).origin===base&&r.request().method()==='GET'?r.continue():r.abort())})
 test('all seven articles retain one H1, real links, social metadata and shared schema identity',async({page})=>{
- for(const slug of articles){await page.goto(base+'/blog/'+slug);await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('article.prose p').first()).not.toBeEmpty();const title=await page.title();expect(await page.locator('meta[property="og:title"]').getAttribute('content')).toBe(title);expect(await page.locator('meta[name="twitter:title"]').getAttribute('content')).toBe(title);const entities=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>{const d=JSON.parse(n.textContent);return d['@graph']||[d]}));expect(entities.filter(e=>e['@type']==='LocalBusiness')).toHaveLength(1);const article=entities.find(e=>e['@type']==='BlogPosting');expect(article.headline).toBe(await page.locator('h1').textContent());expect(article.publisher['@id']).toBe('https://visionsecuretech.in/#business');expect(entities.filter(e=>e['@type']==='BreadcrumbList')).toHaveLength(1);expect(await page.getByRole('link',{name:'Discuss related requirements',exact:true}).getAttribute('href')).toMatch(/^\/contact\?service=/)}
+ for(const slug of articles){await page.goto(base+'/blog/'+slug);await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('article.prose p').first()).not.toBeEmpty();const title=await page.title();expect(await page.locator('meta[property="og:title"]').getAttribute('content')).toBe(title);expect(await page.locator('meta[name="twitter:title"]').getAttribute('content')).toBe(title);const entities=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>{const d=JSON.parse(n.textContent);return d['@graph']||[d]}));expect(entities.filter(e=>e['@type']==='LocalBusiness')).toHaveLength(1);const article=entities.find(e=>e['@type']==='BlogPosting');expect(article.headline).toBe(await page.locator('h1').textContent());expect(article.publisher['@id']).toBe('https://visionsecuretech.in/#business');expect(entities.filter(e=>e['@type']==='BreadcrumbList')).toHaveLength(1);expect(await page.getByRole('link',{name:quoteLabel(slug),exact:true}).getAttribute('href')).toMatch(/^\/contact\?service=/)}
 })
 for(const width of [320,390,1440])test(`priority content and scrollable comparisons at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900})
@@ -33,7 +36,7 @@ for (const [article, service, label, quoteLinks] of articleQuotes) {
       expect(await links.evaluateAll(nodes => nodes.map(link => link.getAttribute('href')))).toEqual(
         Array(quoteLinks).fill(destination)
       )
-      await page.getByRole('link', { name: 'Discuss related requirements', exact: true }).click()
+      await page.getByRole('link', { name: quoteLabel(article), exact: true }).click()
       await expect(page).toHaveURL(base + destination)
       await expect(page.locator('#contact-service')).toHaveText(label)
     }
@@ -49,6 +52,25 @@ for (const [article, service, label, quoteLinks] of articleQuotes) {
     }
   })
 }
+test('workbook contextual links appear in the article body and server planning', async ({ page }) => {
+  const bodyLinks = [
+    ['biometric-attendance-vs-manual-attendance', 'biometric-attendance'],
+    ['top-5-home-automation-features', 'home-automation'],
+    ['fire-safety-tips-commercial-buildings', 'emergency-alarm-system'],
+    ['benefits-of-access-control-systems', 'access-control-system'],
+  ]
+  for (const [article, service] of bodyLinks) {
+    await page.goto(`${base}/blog/${article}`, { waitUntil: 'domcontentloaded' })
+    await expect(page.locator(`article a[href="/services/${service}"]`)).toHaveCount(1)
+  }
+  await page.goto(base + '/services/server-networking-infrastructure', { waitUntil: 'domcontentloaded' })
+  const guide = page.locator('section[aria-labelledby="selection-heading"]').getByRole('link', {
+    name: 'structured cabling and server room guide', exact: true,
+  })
+  await expect(guide).toHaveAttribute('href', '/blog/networking-structured-cabling-and-server-setup-guide')
+  await guide.click()
+  await expect(page).toHaveURL(base + '/blog/networking-structured-cabling-and-server-setup-guide')
+})
 test('consultation opens on request and keeps keyboard focus inside until close', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(base)

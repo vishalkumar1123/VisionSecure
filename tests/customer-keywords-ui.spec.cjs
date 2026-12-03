@@ -7,7 +7,7 @@ test.beforeEach(async({page})=>{
 })
 for(const width of [390,1440])test(`buyer guidance and links remain readable at ${width}px`,async({page})=>{
  await page.setViewportSize({width,height:900})
- for(const [path,text] of [['/','Plan the right system for your Lucknow property'],['/services/video-door-phone','doorbell installation is not automatically included'],['/services/speaker-solutions','not a certified emergency voice alarm'],['/services/glass-break-alarm-system','not interchangeable']]){
+ for(const [path,text] of [['/','Plan the Right System for Your Lucknow Property'],['/services/video-door-phone','doorbell installation is not automatically included'],['/services/speaker-solutions','not a certified emergency voice alarm'],['/services/glass-break-alarm-system','not interchangeable']]){
   await page.goto(base+path)
   const block=page.getByText(text,{exact:false}).last();await block.scrollIntoViewIfNeeded();await expect(block).toBeVisible()
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
