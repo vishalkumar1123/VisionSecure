@@ -20,6 +20,9 @@ node_modules
 # Local browser verification output
 test-results/
 playwright-report/
+/.service-hero-baseline/
+/.service-hero-candidate/
+*.tsbuildinfo
 
 # Secrets and runtime logs
 .env*
