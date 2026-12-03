@@ -1,2 +1,5 @@
-// Keep temporary isolated source archives out of browser test discovery.
-module.exports = { testDir: './tests' }
+module.exports = {
+  testDir: './tests',
+  // Playwright clears this directory before each run. Keep audit evidence alongside it.
+  outputDir: './test-results/playwright',
+}

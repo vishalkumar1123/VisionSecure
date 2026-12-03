@@ -1,10 +1,17 @@
+const canonicalOrigin = "https://visionsecuretech.in"
+const wwwHost = [{ type: "host", value: "www.visionsecuretech.in" }]
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
 
   async redirects() {
-    return [{ source: "/:path*", has: [{ type: "host", value: "www.visionsecuretech.in" }], destination: "https://visionsecuretech.in/:path*", permanent: true }]
+    return [
+      { source: "/home", has: wwwHost, destination: `${canonicalOrigin}/`, permanent: true },
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/:path*", has: wwwHost, destination: `${canonicalOrigin}/:path*`, permanent: true },
+    ]
   },
 
   async headers() {

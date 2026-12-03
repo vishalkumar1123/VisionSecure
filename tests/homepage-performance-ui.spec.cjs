@@ -12,6 +12,28 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
+test("Contact and service pages share the Home footer copy and service links", async ({ page }) => {
+  await page.goto(base, { waitUntil: "domcontentloaded" })
+  const paragraphs = page.locator("footer p")
+  await expect(paragraphs).toHaveCount(4)
+  await expect(paragraphs.first()).toContainText("provides security, networking and smart technology services")
+  const homeCopy = await paragraphs.allTextContents()
+  const links = paragraphs.locator('a[href^="/services/"]')
+  const readLinks = () => links.evaluateAll(anchors => anchors.map(anchor => [anchor.textContent, anchor.getAttribute("href")]))
+  await expect(links).toHaveCount(13)
+  const homeLinks = await readLinks()
+
+  for (const path of ["/contact", "/blog/how-to-choose-the-right-cctv-camera", "/services/cctv-surveillance"]) {
+    await page.goto(base + path, { waitUntil: "domcontentloaded" })
+    await expect(paragraphs).toHaveCount(4)
+    expect(await paragraphs.allTextContents()).toEqual(homeCopy)
+    expect(await readLinks()).toEqual(homeLinks)
+  }
+
+  const quote = page.getByRole("navigation", { name: "Footer support" }).getByRole("link", { name: "Request a Quote" })
+  await expect(quote).toHaveAttribute("href", "/contact?service=cctv-surveillance")
+})
+
 for (const width of [320, 390, 640, 1440]) {
   test(`homepage content remains visible and responsive at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })

@@ -53,7 +53,7 @@ export default function Home() {
       <CTABanner />
       <ContactSection />
       <section className="page-container pb-20"><OfficeMap /></section>
-      <Footer home />
+      <Footer />
     </main>
   )
 }

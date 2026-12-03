@@ -15,6 +15,26 @@ const quoteLabel = article => article === 'fire-safety-tips-commercial-buildings
   ? 'Discuss emergency alarm requirements'
   : 'Discuss related requirements'
 test.beforeEach(async({page})=>{await page.route('**/*',r=>new URL(r.request().url()).origin===base&&r.request().method()==='GET'?r.continue():r.abort())})
+test('legacy Home URLs permanently redirect to the canonical homepage', async ({ request }) => {
+  for (const path of ['/home', '/home/']) {
+    const response = await request.get(base + path, { maxRedirects: 0 })
+    expect(response.status()).toBe(308)
+
+    const destination = await request.get(base + path)
+    expect(destination.status()).toBe(200)
+    expect(destination.url()).toBe(base + '/')
+    const html = await destination.text()
+    const canonicals = [...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]+)"/g)]
+    expect(canonicals.map(([, href]) => href.replace(/\/$/, ''))).toEqual(['https://visionsecuretech.in'])
+  }
+
+  const www = await request.get(base + '/home', {
+    headers: { Host: 'www.visionsecuretech.in' },
+    maxRedirects: 0,
+  })
+  expect(www.status()).toBe(308)
+  expect(www.headers().location).toBe('https://visionsecuretech.in/')
+})
 test('all seven articles retain one H1, real links, social metadata and shared schema identity',async({page})=>{
  for(const slug of articles){await page.goto(base+'/blog/'+slug);await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('article.prose p').first()).not.toBeEmpty();const title=await page.title();expect(await page.locator('meta[property="og:title"]').getAttribute('content')).toBe(title);expect(await page.locator('meta[name="twitter:title"]').getAttribute('content')).toBe(title);const entities=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>{const d=JSON.parse(n.textContent);return d['@graph']||[d]}));expect(entities.filter(e=>e['@type']==='LocalBusiness')).toHaveLength(1);const article=entities.find(e=>e['@type']==='BlogPosting');expect(article.headline).toBe(await page.locator('h1').textContent());expect(article.publisher['@id']).toBe('https://visionsecuretech.in/#business');expect(entities.filter(e=>e['@type']==='BreadcrumbList')).toHaveLength(1);expect(await page.getByRole('link',{name:quoteLabel(slug),exact:true}).getAttribute('href')).toMatch(/^\/contact\?service=/)}
 })
