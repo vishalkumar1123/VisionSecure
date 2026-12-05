@@ -22,7 +22,7 @@ function load(filename) {
   cache.set(file, loaded.exports)
   return loaded.exports
 }
-const { BUSINESS_ID, localBusinessSchema: business, websiteSchema, siteSchema, serviceSchema, serializeJsonLd } = load('lib/schema.ts')
+const { BUSINESS_ID, localBusinessSchema: business, websiteSchema, siteSchema, serviceSchema, faqPageSchema, serializeJsonLd } = load('lib/schema.ts')
 const { services } = load('lib/services.ts')
 const { JsonLd } = load('components/json-ld.tsx')
 const { default: Schema } = load('components/schema.tsx')
@@ -76,12 +76,25 @@ test('all 13 real Service entities match their catalogue and reference the same 
 })
 
 test('unverified business claims and coverage are absent from all entities', () => {
-  const disallowed = new Set(['geo', 'latitude', 'longitude', 'aggregateRating', 'review', 'hasCredential', 'award', 'areaServed', 'serviceArea', 'priceRange', 'sameAs'])
+  const disallowed = new Set(['geo', 'latitude', 'longitude', 'hasMap', 'aggregateRating', 'review', 'hasCredential', 'award', 'serviceArea', 'priceRange'])
+  assert.deepEqual(business.areaServed, { '@type': 'City', name: 'Lucknow' })
+  assert.deepEqual(business.sameAs, ['https://www.instagram.com/visionsecure_tech/'])
   function check(value) {
     if (!value || typeof value !== 'object') return
     for (const [key, child] of Object.entries(value)) { assert(!disallowed.has(key), `Unverified property: ${key}`); check(child) }
   }
   check(siteSchema); services.forEach(service => check(serviceSchema(service)))
+})
+
+test('FAQ markup includes the same question and complete answer shown to the reader', () => {
+  const faq = { question: 'How do I plan storage?', answer: 'Size it for the settings you need.', link: { href: '/services/cctv-surveillance', label: 'Review the CCTV installation scope' } }
+  const graph = scripts(renderToStaticMarkup(React.createElement(JsonLd, { data: faqPageSchema([faq]) })))[0]
+  assert.equal(graph['@id'], 'https://visionsecuretech.in/faq#faq')
+  assert.deepEqual(graph.mainEntity, [{
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: 'Size it for the settings you need. Review the CCTV installation scope.' },
+  }])
 })
 
 test('hostile text cannot terminate a JSON-LD script and values survive serialization', () => {

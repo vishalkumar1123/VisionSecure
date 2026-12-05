@@ -125,6 +125,7 @@ export default function BlogPageContent() {
                   src={featuredPost.image || "/placeholder.svg"}
                   alt={featuredPost.title}
                   fill
+                  sizes="(min-width: 96rem) 719px, (min-width: 80rem) 591px, (min-width: 64rem) 463px, (min-width: 48rem) 734px, (min-width: 40rem) 606px, calc(100vw - 34px)"
                   priority
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -182,6 +183,7 @@ export default function BlogPageContent() {
                   src={post.image || "/placeholder.svg"}
                   alt={post.title}
                   fill
+                  sizes="(min-width: 96rem) 468px, (min-width: 80rem) 382px, (min-width: 64rem) 297px, (min-width: 48rem) 350px, (min-width: 40rem) 606px, calc(100vw - 34px)"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-card/90 backdrop-blur-sm text-xs font-medium">

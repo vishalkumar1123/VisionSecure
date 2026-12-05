@@ -33,8 +33,8 @@ const slides = [
   {
     title: "Access Control & Smart Entry Solutions",
     subtitle:
-      "Secure your premises using RFID systems, smart locks, boom barriers, and intelligent access control technologies.",
-    image: "/images/Essl_Biom.png",
+      "Plan door readers, locks and entry permissions around the people who need access.",
+    image: "/images/service-access.jpg",
   },
 
   {
@@ -59,16 +59,16 @@ const slides = [
   },
 
   {
-    title: "Advanced Fire Alarm Systems",
+    title: "Emergency Alarm Systems",
     subtitle:
-      "Reliable fire detection systems with smoke sensors, emergency alerts, and complete fire safety protection.",
-    image: "/images/Smoke Detector.png",
+      "Identify who needs to trigger an alert, where it should be heard or seen, and how it will be tested.",
+    image: "/images/EmergencyAlarm.jpeg",
   },
 
   {
     title: "AMC & Maintenance Services",
     subtitle:
-      "Professional AMC services for CCTV, networking, fire alarm systems, biometric devices, and security infrastructure.",
+      "Discuss the CCTV or IT equipment that needs maintenance and the checks to include in the agreed scope.",
     image: "/images/AMC.png",
   },
 ]
@@ -99,14 +99,14 @@ export function ServicesHeroSlider() {
   }
 
   return (
-    <section className="relative h-[95vh] overflow-hidden bg-background">
+    <section className="public-hero relative isolate overflow-hidden">
 
       {/* Background Slider */}
       <AnimatePresence mode="wait">
 
         <motion.div
           key={currentSlide}
-          initial={{ opacity: 0, scale: 1.1 }}
+          initial={currentSlide === 0 ? false : { opacity: 0, scale: 1.1 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 1 }}
@@ -116,32 +116,25 @@ export function ServicesHeroSlider() {
             src={slides[currentSlide].image}
             alt={slides[currentSlide].title}
             fill
-            priority
+            sizes="100vw"
+            loading="eager"
+            fetchPriority={currentSlide === 0 ? "high" : "auto"}
             className="object-cover"
           />
 
-          {/* Dark Overlay */}
-          <div className="absolute inset-0 bg-background/10" />
-
-          {/* Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-background/10" />
-
-          {/* Glow Effects */}
-          <div className="absolute -top-24 right-0 h-[450px] w-[450px] rounded-full bg-primary/20 blur-3xl animate-pulse" />
-
-          <div className="absolute bottom-0 left-0 h-[350px] w-[350px] rounded-full bg-highlight/10 blur-3xl animate-pulse" />
+          <div aria-hidden="true" className="public-hero-overlay" />
         </motion.div>
 
       </AnimatePresence>
 
       {/* Main Content */}
-      <div className="relative z-20 flex h-full items-center">
+      <div className="relative z-20 flex min-h-[90svh] items-center pb-20 pt-28">
 
         <div className="container mx-auto px-4 lg:px-8">
 
           <motion.div
             key={currentSlide}
-            initial={{ opacity: 0, y: 70 }}
+            initial={currentSlide === 0 ? false : { opacity: 0, y: 70 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="max-w-3xl"

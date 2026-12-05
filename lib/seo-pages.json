@@ -11,9 +11,9 @@
   },
   {
     "path": "/about",
-    "title": "About VisionSecure | Security & IT in Lucknow",
-    "description": "Meet VisionSecure Smart Technologies, a Lucknow business providing security, networking and smart technology solutions.",
-    "heading": "About VisionSecure Smart Technologies",
+    "title": "About VisionSecure Smart Technologies in Lucknow",
+    "description": "Meet VisionSecure Smart Technologies. We plan, install and support CCTV, biometric attendance and office networking systems in Lucknow.",
+    "heading": "About VisionSecure Smart Technologies, Lucknow",
     "type": "public",
     "source": "app/about/page.tsx",
     "intent": "About VisionSecure Smart Technologies"

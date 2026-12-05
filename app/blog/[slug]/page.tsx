@@ -86,7 +86,7 @@ export default async function BlogDetail({ params }: Props) {
               <div className="h-8 w-8 rounded-full bg-accent/10 text-brand-green flex items-center justify-center font-bold text-xs">
                 <User className="h-4 w-4" />
               </div>
-              <span className="font-semibold text-foreground">{blog.author}</span>
+              <Link href="/about" className="font-semibold text-foreground hover:underline">{blog.author}</Link>
             </div>
             <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /> {blog.date}</span>
             <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> {blog.readTime}</span>

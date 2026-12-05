@@ -186,28 +186,6 @@ export function ProjectsPageContent() {
           })}
         </div>
 
-        {/* Stats */}
-        <div className={cn(
-          "grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16 transition-all duration-700",
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        )}>
-          {[
-            { label: "Projects Completed", value: "500+" },
-            { label: "Cameras Installed", value: "10,000+" },
-            { label: "Happy Clients", value: "450+" },
-            { label: "Cities Covered", value: "15+" },
-          ].map((stat, index) => (
-            <div
-              key={stat.label}
-              className="p-6 rounded-2xl bg-card border border-border/50 text-center"
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
-              <div className="text-3xl lg:text-4xl font-bold text-brand-green mb-2">{stat.value}</div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-
         {/* Projects Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {paginatedProjects.map((project, index) => (
@@ -225,6 +203,7 @@ export function ProjectsPageContent() {
                   src={project.image}
                   alt={project.title}
                   fill
+                  sizes="(min-width: 96rem) 468px, (min-width: 80rem) 382px, (min-width: 64rem) 297px, (min-width: 48rem) 350px, (min-width: 40rem) 606px, calc(100vw - 34px)"
                   className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />

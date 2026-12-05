@@ -4,8 +4,39 @@ import { Camera, Fingerprint, Network, Radio, Wrench, Server, Video, KeyRound, H
 export type Service = { slug: string; title: string; category: "Security & Surveillance" | "Networking & IT" | "Smart Technology" | "Alarm & Safety"; summary: string; image: string; icon: LucideIcon; solutions: string[]; benefits: string[]; applications: string[]; faqs: { question: string; answer: string }[] }
 
 export const services: Service[] = [
-  { slug: "cctv-surveillance", title: "CCTV Surveillance", category: "Security & Surveillance", summary: "Professional surveillance solutions for homes, offices and commercial environments.", image: "/images/cctv-camera-system.webp", icon: Camera, solutions: ["IP CCTV systems", "Analog CCTV systems", "Indoor and outdoor cameras", "Recording and remote viewing"], benefits: ["Clear monitoring", "Requirement-based camera placement", "Remote access options", "Professional installation"], applications: ["Homes", "Offices", "Retail spaces", "Warehouses"], faqs: [{ question: "How many cameras do I need?", answer: "The right number depends on entrances, coverage areas and your site layout." }, { question: "Can I view cameras remotely?", answer: "Remote viewing options can be included where supported by the selected system." }] },
-  { slug: "biometric-attendance", title: "Biometric Attendance", category: "Security & Surveillance", summary: "Practical fingerprint and face-attendance solutions for everyday operations.", image: "/images/EsslBio.png", icon: Fingerprint, solutions: ["Fingerprint attendance", "Face-recognition attendance", "Attendance reporting", "Device setup"], benefits: ["Accurate records", "Simpler attendance", "Controlled access options", "Scalable setup"], applications: ["Offices", "Schools", "Retail spaces", "Institutions"], faqs: [{ question: "Can biometric devices manage attendance?", answer: "Yes, suitable devices can be configured for attendance requirements." }, { question: "Do you provide installation?", answer: "We provide requirement-based recommendation and installation support." }] },
+  {
+    slug: "cctv-surveillance",
+    title: "CCTV Surveillance",
+    category: "Security & Surveillance",
+    summary: "Professional surveillance solutions for homes, offices and commercial environments.",
+    image: "/images/cctv-camera-system.webp",
+    icon: Camera,
+    solutions: ["IP CCTV systems", "Analog CCTV systems", "Indoor and outdoor cameras", "Recording and remote viewing"],
+    benefits: ["Clear monitoring", "Requirement-based camera placement", "Remote access options", "Professional installation"],
+    applications: ["Homes", "Offices", "Retail spaces", "Warehouses"],
+    faqs: [
+      { question: "How many cameras do I need?", answer: "The right number depends on entrances, coverage areas and your site layout." },
+      { question: "How much does a 4-camera CCTV setup cost in Lucknow?", answer: "The price depends on the equipment, storage, cabling and mounting conditions. Ask for a quote that lists the four cameras, recorder, storage, cables and installation separately." },
+      { question: "Are Wi-Fi cameras a good option for my home?", answer: "They can suit a small setup with steady Wi-Fi and a suitable power source at each mount. Compare a wired system if you need several cameras or the signal is weak." },
+      { question: "Can I add cameras later to a budget setup?", answer: "Expansion depends on the recorder’s spare channels and storage. Ask which cameras are compatible and what additional cable routes or power will be needed." },
+    ],
+  },
+  {
+    slug: "biometric-attendance",
+    title: "Biometric Attendance",
+    category: "Security & Surveillance",
+    summary: "Practical fingerprint and face-attendance solutions for everyday operations.",
+    image: "/images/EsslBio.png",
+    icon: Fingerprint,
+    solutions: ["Fingerprint attendance", "Face-recognition attendance", "Attendance reporting", "Device setup"],
+    benefits: ["Accurate records", "Simpler attendance", "Controlled access options", "Scalable setup"],
+    applications: ["Offices", "Schools", "Retail spaces", "Institutions"],
+    faqs: [
+      { question: "Should I choose fingerprint or face recognition attendance?", answer: "Fingerprint can suit a staffed office with a practical place for a touch reader. Consider contactless face recognition where wet, dusty or gloved hands make a touch reader difficult to use." },
+      { question: "Can attendance work without controlling a door lock?", answer: "Yes, a suitable attendance terminal can record check-ins without unlocking a door. Confirm readers, locks and entry permissions separately if you also need door access control." },
+      { question: "What if an employee cannot clock in using the selected method?", answer: "Ask which alternative methods the chosen device supports. Agree a manual fallback and who can review or correct a missed entry before rollout." },
+    ],
+  },
   { slug: "access-control-system", title: "Access Control System", category: "Security & Surveillance", summary: "Controlled entry solutions for secure, manageable premises.", image: "/images/EsslDoor_Lock.png", icon: ShieldCheck, solutions: ["Door access control", "RFID access", "Biometric access", "Entry management"], benefits: ["Controlled entry", "Clear access records", "Flexible credentials", "Professional installation"], applications: ["Offices", "Schools", "Retail spaces", "Institutions"], faqs: [{ question: "Can access be managed for multiple users?", answer: "Supported systems can be configured with different credentials and access rules." }, { question: "Can it work with biometrics?", answer: "Suitable access-control systems can include biometric entry options." }] },
   { slug: "networking-solutions", title: "Networking Solutions", category: "Networking & IT", summary: "Reliable LAN, WAN and structured cabling for connected business operations.", image: "/images/network-rack-and-lan-cabling.webp", icon: Network, solutions: ["LAN and WAN setup", "Structured cabling", "Routers and switches", "Network maintenance"], benefits: ["Cleaner connectivity", "Planned infrastructure", "Reliable coverage", "Support options"], applications: ["Offices", "Retail spaces", "Institutions", "Commercial sites"], faqs: [{ question: "Do you handle structured cabling?", answer: "Yes, networking solutions can include structured cabling planned around your site." }, { question: "Can an existing network be improved?", answer: "We can assess the current setup and recommend practical improvements." }] },
   { slug: "wifi-mesh-networking", title: "WiFi & Mesh Networking", category: "Networking & IT", summary: "Coverage-focused WiFi systems for homes, offices and multi-room environments.", image: "/images/Deco_M5.jpeg", icon: Radio, solutions: ["WiFi deployment", "Mesh WiFi", "Coverage optimisation", "Access point placement"], benefits: ["Better coverage", "Practical site planning", "Reduced dead zones", "Scalable expansion"], applications: ["Homes", "Offices", "Showrooms", "Multi-room sites"], faqs: [{ question: "What is mesh WiFi?", answer: "Mesh WiFi uses multiple connected points to extend coverage across a property." }, { question: "Will you check coverage first?", answer: "We recommend assessing the space and usage requirements first." }] },

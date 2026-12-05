@@ -1,9 +1,15 @@
 import { Award, Building2, Users, Wrench } from "lucide-react"
 
+export const trustMetrics = {
+  years: "5+",
+  installations: "150+",
+  clients: "200+",
+}
+
 const stats = [
-  { icon: Award, value: "5+", label: "Years of Experience", description: "Trusted expertise in Lucknow" },
-  { icon: Building2, value: "150+", label: "Installations", description: "Across Lucknow & UP" },
-  { icon: Users, value: "200+", label: "Happy Clients", description: "Homes & businesses secured" },
+  { icon: Award, value: trustMetrics.years, label: "Years of Experience", description: "Trusted expertise in Lucknow" },
+  { icon: Building2, value: trustMetrics.installations, label: "Installations", description: "Across Lucknow & UP" },
+  { icon: Users, value: trustMetrics.clients, label: "Happy Clients", description: "Homes & businesses secured" },
   { icon: Wrench, value: "100%", label: "Support", description: "Customer Assistance" },
 ]
 

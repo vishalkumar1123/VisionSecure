@@ -5,8 +5,8 @@ import { SITE_ORIGIN } from "@/lib/seo"
 // Identity shared by the site graph and each real service's provider reference.
 export const BUSINESS_ID = `${SITE_ORIGIN}/#business`
 
-// Address/contact details agree on Home and Contact; hours were confirmed by
-// the owner in this session. Unconfirmed social identities/coverage are omitted.
+// TODO_OWNER: resolve the PIN, Maps listing and public pin before adding hasMap
+// or geo. Confirm additional service areas and final Facebook and YouTube URLs.
 export const localBusinessSchema = {
   "@type": "LocalBusiness",
   "@id": BUSINESS_ID,
@@ -16,6 +16,8 @@ export const localBusinessSchema = {
   image: `${SITE_ORIGIN}/images/Vision.png`,
   telephone: "+919872133840",
   email: "info@visionsecuretech.in",
+  areaServed: { "@type": "City", name: "Lucknow" },
+  sameAs: ["https://www.instagram.com/visionsecure_tech/"],
   address: {
     "@type": "PostalAddress",
     streetAddress: "153, Pili Market, Near Ram Lal Marriage Lawn, Narouna, Kakori Mod, Mohan Road",
@@ -67,6 +69,28 @@ export function serviceSchema(service: Service) {
     image: `${SITE_ORIGIN}${service.image}`,
     mainEntityOfPage: url,
     provider: { "@id": BUSINESS_ID },
+  }
+}
+
+export function faqPageSchema(faqs: readonly {
+  question: string
+  answer: string
+  link?: { href: string; label: string }
+}[]) {
+  const url = `${SITE_ORIGIN}/faq`
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
+    mainEntity: faqs.map(({ question, answer, link }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: link ? `${answer} ${link.label}.` : answer,
+      },
+    })),
   }
 }
 

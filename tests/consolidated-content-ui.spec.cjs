@@ -15,6 +15,17 @@ const quoteLabel = article => article === 'fire-safety-tips-commercial-buildings
   ? 'Discuss emergency alarm requirements'
   : 'Discuss related requirements'
 test.beforeEach(async({page})=>{await page.route('**/*',r=>new URL(r.request().url()).origin===base&&r.request().method()==='GET'?r.continue():r.abort())})
+test.describe('FAQ without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('all FAQ categories and native answers are available without scripts', async ({ page }) => {
+    await page.goto(base + '/faq', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('#faq-answers > section:visible')).toHaveCount(6)
+    const cameraQuestion = page.locator('#faq-cctv summary').first()
+    await cameraQuestion.press('Enter')
+    await expect(cameraQuestion.locator('..')).toHaveAttribute('open', '')
+  })
+})
 test('legacy Home URLs permanently redirect to the canonical homepage', async ({ request }) => {
   for (const path of ['/home', '/home/']) {
     const response = await request.get(base + path, { maxRedirects: 0 })

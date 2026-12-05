@@ -1,5 +1,9 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
 @import 'tw-animate-css';
+
+@source './';
+@source '../components';
+@source '../lib';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -160,6 +164,37 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+@layer components {
+  .public-hero {
+    --background: #061b32;
+    --foreground: #ffffff;
+    --card: #102d4b;
+    --card-foreground: #ffffff;
+    --muted-foreground: #e3edf7;
+    --primary: var(--vs-green);
+    --primary-foreground: #061b32;
+    --highlight: #9bd952;
+    --highlight-ink: #d9f99d;
+    --brand-ink: #bef264;
+    --brand-green: #bef264;
+    --border: rgb(255 255 255 / 36%);
+    --hero-overlay-end: rgb(3 24 46 / 78%);
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  .public-hero-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgb(3 24 46 / 96%), rgb(3 24 46 / 85%) 58%, var(--hero-overlay-end));
+  }
+
+  @media (min-width: 64rem) {
+    .public-hero { --hero-overlay-end: rgb(3 24 46 / 38%); }
+  }
 }
 
 @layer utilities {

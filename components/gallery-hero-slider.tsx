@@ -82,14 +82,14 @@ export function GalleryHeroSlider() {
   }
 
   return (
-    <section className="relative h-[95vh] overflow-hidden bg-background">
+    <section className="public-hero relative isolate overflow-hidden">
 
       {/* BACKGROUND */}
       <AnimatePresence mode="wait">
 
         <motion.div
           key={currentSlide}
-          initial={{ opacity: 0, scale: 1.1 }}
+          initial={currentSlide === 0 ? false : { opacity: 0, scale: 1.1 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 1 }}
@@ -99,33 +99,26 @@ export function GalleryHeroSlider() {
             src={slides[currentSlide].image}
             alt={slides[currentSlide].title}
             fill
-            priority
+            sizes="100vw"
+            loading="eager"
+            fetchPriority={currentSlide === 0 ? "high" : "auto"}
             className="object-cover"
           />
 
-          {/* OVERLAY */}
-          <div className="absolute inset-0 bg-background/10" />
-
-          {/* GRADIENT */}
-          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-background/10" />
-
-          {/* GLOW EFFECTS */}
-          <div className="absolute -top-20 right-0 h-[450px] w-[450px] rounded-full bg-primary/20 blur-3xl" />
-
-          <div className="absolute bottom-0 left-0 h-[350px] w-[350px] rounded-full bg-highlight/10 blur-3xl" />
+          <div aria-hidden="true" className="public-hero-overlay" />
 
         </motion.div>
 
       </AnimatePresence>
 
       {/* CONTENT */}
-      <div className="relative z-20 flex h-full items-center">
+      <div className="relative z-20 flex min-h-[90svh] items-center pb-20 pt-28">
 
         <div className="container mx-auto px-4 lg:px-8">
 
           <motion.div
             key={currentSlide}
-            initial={{ opacity: 0, y: 80 }}
+            initial={currentSlide === 0 ? false : { opacity: 0, y: 80 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="max-w-3xl"

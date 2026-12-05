@@ -1,7 +1,6 @@
 import Image from "next/image"
 
-// Sahi kiya hua unique brands array
-const brands = [
+export const brands = [
   { name: "CP Plus", logoPath: "/images/brands/cpplus_logo.png" },
   { name: "Hikvision", logoPath: "/images/brands/Hikvision_logo.png" },
   { name: "Dahua", logoPath: "/images/brands/DAHUA_logo.png" },

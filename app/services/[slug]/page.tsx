@@ -201,7 +201,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       {servicePlanning[service.slug] && (
         <section className="page-container section-space" aria-labelledby="selection-heading">
-          <h2 id="selection-heading" className="text-3xl font-bold">{selectionHeadings[service.slug] ?? "Selection and handover"}</h2>
+          <h2 id="selection-heading" className="scroll-mt-24 text-3xl font-bold">{selectionHeadings[service.slug] ?? "Selection and handover"}</h2>
           {servicePlanning[service.slug].map(paragraph => <p key={paragraph} className="mt-4 leading-7 text-muted-foreground">{paragraph}</p>)}
           {!attendance && <ServicePlanningLinks slug={service.slug} />}
         </section>
@@ -238,15 +238,18 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             </div>
           </div>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[.18em] text-brand-green">Frequently asked questions</p>
+            <h2 className="text-sm font-semibold uppercase tracking-[.18em] text-brand-green">Frequently asked questions</h2>
             <div className="mt-5 space-y-3">
               {service.faqs.map((faq) => (
                 <details key={faq.question} className="rounded-xl border border-border bg-card p-5">
-                  <summary className="cursor-pointer font-semibold">{faq.question}</summary>
+                  <summary className="cursor-pointer font-semibold"><h3 className="inline">{faq.question}</h3></summary>
                   <p className="mt-3 leading-7 text-muted-foreground">{faq.answer}</p>
                 </details>
               ))}
             </div>
+            {(attendance || service.slug === "cctv-surveillance") && (
+              <Link href="/faq" className="mt-5 inline-flex font-semibold text-brand-green underline underline-offset-4">Read more security and installation FAQs</Link>
+            )}
           </div>
         </div>
       </section>

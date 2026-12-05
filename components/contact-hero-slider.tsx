@@ -23,25 +23,25 @@ const slides = [
   {
     title: "Get Professional Security Solutions",
     subtitle:
-      "Connect with VisionSecure Smart Technologies for CCTV installation, biometric systems, networking, fire alarm systems, and smart security solutions.",
+      "Contact us about CCTV installation, biometric attendance, networking or the smart security system you need in Lucknow.",
     image: "/images/Essl_Biom.png",
   },
   {
-    title: "Free Site Visit & Consultation",
+    title: "Discuss Your Installation",
     subtitle:
-      "Our experts provide free security assessment and customized solutions for homes, offices, schools, hospitals, and industries.",
+      "Share your property type, site address and what you want to monitor so we can discuss the installation and whether an assessment is needed.",
     image: "/images/cctv-cameras-and-recorder.webp",
   },
   {
-    title: "Same-Day Quick Maintenance Support", // 24/7 की जगह प्रैक्टिकल और अट्रैक्टिव टेक्स्ट
+    title: "Maintenance & Support Enquiries",
     subtitle:
-      "Get reliable on-site technical support, annual maintenance contracts (AMC), rapid troubleshooting, and system upgrades within hours.",
+      "Tell us which equipment needs attention and what problem you’re seeing. We can discuss troubleshooting, upgrades or a maintenance plan.",
     image: "/images/AMC.png",
   },
   {
     title: "Advanced Smart Security Systems",
     subtitle:
-      "Secure your property with modern CCTV surveillance, access control, fire alarms, and home automation technologies.",
+      "Tell us which doors or devices you want to manage and what you already have so we can discuss compatible options.",
     image: "/images/service-automation.jpg",
   },
 ]
@@ -70,13 +70,13 @@ export function ContactHeroSlider() {
   }
 
   return (
-    <section className="relative h-[95vh] w-full overflow-hidden bg-background">
+    <section className="public-hero relative isolate overflow-hidden">
 
       {/* BACKGROUND SLIDER WITH ANIMATION */}
       <AnimatePresence mode="wait">
         <motion.div
           key={currentSlide}
-          initial={{ opacity: 0, scale: 1.15 }}
+          initial={currentSlide === 0 ? false : { opacity: 0, scale: 1.15 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 1.2, ease: "easeInOut" }}
@@ -86,27 +86,23 @@ export function ContactHeroSlider() {
             src={slides[currentSlide].image}
             alt={slides[currentSlide].title}
             fill
-            priority
+            sizes="100vw"
+            loading="eager"
+            fetchPriority={currentSlide === 0 ? "high" : "auto"}
             className="object-cover object-center transform"
           />
 
-          {/* DUAL LAYER CINEMATIC OVERLAY */}
-          <div className="absolute inset-0 bg-background/10" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-transparent" />
-
-          {/* DYNAMIC GLOW ORBS */}
-          <div className="absolute -top-24 right-0 h-[500px] w-[500px] rounded-full bg-highlight/15 blur-[140px] pointer-events-none" />
-          <div className="absolute bottom-0 left-1/4 h-[400px] w-[400px] rounded-full bg-primary/10 blur-[120px] pointer-events-none" />
+          <div aria-hidden="true" className="public-hero-overlay" />
         </motion.div>
       </AnimatePresence>
 
       {/* CONTENT LAYER */}
-      <div className="relative z-20 flex h-full items-center">
+      <div className="relative z-20 flex min-h-[90svh] items-center pb-20 pt-28">
         <div className="container mx-auto px-4 lg:px-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide}
-              initial={{ opacity: 0, y: 40 }}
+              initial={currentSlide === 0 ? false : { opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -40 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
@@ -132,7 +128,7 @@ export function ContactHeroSlider() {
               <div className="mt-10 flex flex-wrap gap-4">
                 <Button
                   size="lg"
-                  className="rounded-full bg-highlight px-8 py-6 text-base font-bold text-accent-foreground shadow-xl shadow-cyan-500/20 transition-all duration-300 hover:scale-105 hover:bg-highlight"
+                  className="rounded-full bg-primary px-8 py-6 text-base font-bold text-primary-foreground transition hover:bg-primary/90"
                   asChild
                 >
                   <a
@@ -148,7 +144,7 @@ export function ContactHeroSlider() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="rounded-full border-border bg-card/5 px-8 py-6 text-base font-bold text-foreground backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-card/10 hover:border-border"
+                  className="rounded-full border-white/80 bg-black/20 px-8 py-6 text-base font-bold text-white transition hover:bg-black/40 hover:text-white"
                   asChild
                 >
                   <a href="tel:+919872133840">
@@ -163,7 +159,7 @@ export function ContactHeroSlider() {
                 <div className="rounded-2xl border border-border bg-card/40 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-highlight/20 hover:bg-card/60">
                   <div className="flex items-center gap-2 font-medium">
                     <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-brand-green" />
-                    <span>Free Consultation</span>
+                    <span>Installation Enquiries</span>
                   </div>
                 </div>
 
@@ -177,7 +173,7 @@ export function ContactHeroSlider() {
                 <div className="rounded-2xl border border-border bg-card/40 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-highlight/20 hover:bg-card/60">
                   <div className="flex items-center gap-2 font-medium">
                     <Wrench className="h-4 w-4 flex-shrink-0 text-highlight-ink" />
-                    <span>Same-Day Support</span>
+                    <span>Maintenance Support</span>
                   </div>
                 </div>
 

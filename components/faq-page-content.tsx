@@ -1,7 +1,8 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useState, useSyncExternalStore } from "react"
 import Link from "next/link"
+import { JsonLd } from "@/components/json-ld"
 import { Button } from "@/components/ui/button"
 import { 
   ChevronDown,
@@ -9,13 +10,28 @@ import {
   Phone,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { FaWhatsapp } from "react-icons/fa";
-const faqCategories = [
+import { faqPageSchema } from "@/lib/schema"
+import { FaWhatsapp } from "react-icons/fa"
+
+type FaqCategory = {
+  id: string
+  title: string
+  faqs: {
+    question: string
+    answer: string
+    link?: { href: string; label: string }
+  }[]
+}
+
+const faqCategories: FaqCategory[] = [
   {
     id: "general",
     title: "General Questions",
     faqs: [
-      {"question": "What should I share to get a quotation?", "answer": "Share the full site address, property type, areas to cover, approximate device or point count and any existing equipment. Describe the problem you want to solve. Keep passwords, recordings and employee records out of the enquiry."},
+      {
+        question: "What should I share to get a quotation?",
+        answer: "Share the full site address, property type, areas to cover, approximate device or point count and any existing equipment. Describe the problem you want to solve. Photos of the proposed mounting points can help, with private details removed. Keep passwords, recordings and employee records out of the enquiry.",
+      },
 
       {
         question: "What types of security systems do you install?",
@@ -23,15 +39,15 @@ const faqCategories = [
       },
       {
         question: "Which areas do you serve?",
-        answer: "Lucknow is our primary market. For a site outside Lucknow, share the city and full address so installation availability, travel and ongoing support can be confirmed before arranging a visit. Do not assume a local office or regular coverage in another city."
+        answer: "We take security and networking enquiries in Lucknow. For a property outside Lucknow, share the site address so we can confirm visit and support availability before you make plans."
       },
       {
         question: "Do you provide free site visits?",
-        answer: "Confirm appointment availability, any assessment or travel charges and what the visit includes before booking. Site conditions and location can affect the arrangements; the written quotation should identify any agreed charges."
+        answer: "Ask us to confirm whether an assessment is needed and whether it has a visit or travel charge before booking. The appointment details and written quote should identify any agreed charges."
       },
       {
         question: "How long does installation typically take?",
-        answer: "Timing depends on device count, cable routes, access, existing equipment and the agreed configuration/testing. Discuss the work sequence and any expected outage before confirming a schedule; a fixed one-day completion should not be assumed for every property."
+        answer: "Installation time depends on device count, cable routes, access and the work needed to configure and test the system. Ask for the expected schedule and any planned downtime before accepting the quote."
       },
     ]
   },
@@ -39,7 +55,14 @@ const faqCategories = [
     id: "cctv",
     title: "CCTV & Surveillance",
     faqs: [
-      {"question": "Will CCTV record without internet?", "answer": "Many DVR and NVR systems can record locally without internet while power is available. Remote mobile viewing needs an internet connection. Cloud-only cameras may behave differently."},
+      {
+        question: "Are Wi-Fi cameras a good option for my home?",
+        answer: "Wi-Fi cameras can suit a small setup with a strong signal and a suitable power source at each mount. Consider a wired system for several cameras or weak coverage. Check whether the model records to a memory card, a recorder or a cloud plan, and whether that plan has a subscription.",
+      },
+      {
+        question: "Does a Wi-Fi camera need internet or a power cable?",
+        answer: "Most plug-in Wi-Fi cameras still need a power cable. DVRs, NVRs and some Wi-Fi camera models can record locally while powered and offline if they have the right storage and settings. Remote viewing and cloud features usually need internet access.",
+      },
       {"question": "What happens during a power cut?", "answer": "Cameras and the recorder need power. A suitable UPS can keep the system running for a limited time; backup duration depends on the equipment and battery size."},
       {"question": "How many cameras will my home need?", "answer": "Start with entrances, parking and important shared areas. The number depends on the layout and blind spots, so a site assessment is more useful than choosing a fixed package."},
 
@@ -48,12 +71,16 @@ const faqCategories = [
         answer: "Analog and IP systems use different video and recording arrangements. Compare the actual cameras, recorder, cabling and required image detail before choosing or upgrading. Features, resolution and cost depend on the selected models, not only the system label."
       },
       {
-        question: "Can I view my cameras on my mobile phone?",
-        answer: "Remote viewing can be configured where the selected cameras or recorder, app and connection support it. Agree account ownership, user permissions and any recurring charges. Keep passwords out of the enquiry and check supported live/playback functions at handover."
+        question: "Can I view CCTV on my phone when I am away?",
+        answer: "Yes, if the camera or recorder supports remote viewing and the site has internet access. Confirm the supported app, who will own the account, which users need access and any recurring charges. Check live view and playback at handover. Keep passwords out of your enquiry.",
       },
       {
-        question: "How much storage do I need for CCTV recordings?",
-        answer: "Specify the camera count, recording schedule and retention period. Resolution, bitrate, frame rate, compression and scene activity affect storage. Request an estimate for the selected settings and test playback/export; one drive size does not guarantee the same retention for all systems."
+        question: "How many days of CCTV recordings can I keep?",
+        answer: "Recording days depend on drive capacity, camera count, resolution and whether recording is continuous or motion-based. Share how many days you need and ask for a storage estimate based on the agreed settings. Verify playback and export before handover."
+      },
+      {
+        question: "Which CCTV brand do you recommend?",
+        answer: "The right choice depends on your site, the required coverage, existing equipment and budget. We discuss suitable models from brands such as CP Plus, Hikvision or Dahua for wired installations, and IMOU, EZVIZ or Tapo where a compatible Wi-Fi camera makes sense. Check the proposed model and warranty terms in your quotation.",
       },
       {
         question: "Do cameras work at night?",
@@ -66,8 +93,14 @@ const faqCategories = [
     title: "Biometric Systems",
     faqs: [
       {
-        question: "Which is better - fingerprint or face recognition?",
-        answer: "Compare staff workflow, lighting, placement, supported enrolment and data handling. Recognition methods differ by device and environment, so test suitability instead of assuming one method is always faster or more accurate. Attendance reporting and door-entry control are separate requirements."
+        question: "Can biometric attendance handle different employee shifts?",
+        answer: "Shift support depends on the device and attendance software. Share your staff count, shift rules and required reports. Ask to see a sample report using dummy data before choosing equipment.",
+        link: { href: "/services/biometric-attendance", label: "See biometric attendance setup" },
+      },
+      {
+        question: "Should I choose fingerprint or face recognition attendance?",
+        answer: "Fingerprint can suit staff who can reliably use a touch reader. Consider contactless face recognition if staff work with wet, dusty or gloved hands. Test the device in the intended lighting and confirm your shift, reporting and data-handling needs before choosing.",
+        link: { href: "/services/biometric-attendance#selection-heading", label: "Compare fingerprint and face recognition attendance" },
       },
       {
         question: "Can biometric systems integrate with payroll software?",
@@ -84,16 +117,21 @@ const faqCategories = [
     title: "Pricing & Payment",
     faqs: [
       {
-        question: "How much does a basic CCTV system cost?",
-        answer: "A quotation depends on coverage, selected cameras/recorder, storage, cable routes, power, access and configuration. Share your site requirements for an itemised scope. Equipment, installation and any subscriptions or extra work should be identified separately; no fixed package price is assumed."
+        question: "How much does a 4-camera CCTV setup cost in Lucknow?",
+        answer: "A 4-camera quote depends on the camera models, recording storage, cable routes and mounting conditions. Ask us to itemise the four cameras, a compatible DVR or NVR, storage, power, cables, connectors and installation. Share your property type, site location and proposed camera positions so we can confirm what the quote covers.",
       },
       {
-        question: "Do you offer EMI options?",
-        answer: "Ask which payment methods and schedules are available before accepting a quotation. Any financing eligibility, fees and provider terms should be confirmed in writing; an EMI option is not part of every order."
+        question: "What is a good budget CCTV setup for a home or shop?",
+        answer: "Cover entrances and the areas you need to see first. Compare quotes for the same image detail, storage, installation and warranty terms to understand the trade-offs. Ask whether existing cables or the recorder can be reused, and check spare recorder channels if you plan to add cameras later.",
       },
       {
-        question: "Is installation included in the price?",
-        answer: "Check the itemised quotation for installation, cable lengths, mounting, power work, configuration, testing and handover. Existing routes and access can affect labour and materials. Agree additional work before it proceeds rather than assuming a standard cable allowance or inclusion."
+        question: "How do I pay, and what could a quotation or visit cost?",
+        answer: "Agree the payment method, schedule and any quotation or assessment charge in writing before booking work. If you need instalments, ask what options and terms apply to your order.",
+      },
+      {
+        question: "What is included in a CCTV quotation?",
+        answer: "Check the written quote for equipment models, recorder, storage, cable lengths, installation, any app setup, testing and handover. Ask which tasks are excluded and how additional cabling, power work or other work will be approved.",
+        link: { href: "/services/cctv-surveillance#service-scope", label: "See the CCTV installation scope" },
       },
     ]
   },
@@ -102,16 +140,9 @@ const faqCategories = [
     title: "Warranty & AMC",
     faqs: [
       {
-        question: "What warranty do you provide?",
-        answer: "Warranty depends on the selected product and written terms. Confirm duration, the claim process, exclusions and any labour or travel charges before ordering. Manufacturer warranty and an AMC are different arrangements; neither automatically covers every fault or replacement."
-      },
-      {
-        question: "What is included in your AMC plans?",
-        answer: "Agree the supported asset list, existing faults, preventive tasks, visit arrangements, fault-reporting process and exclusions. Confirm labour, spares, consumables, licences and third-party responsibilities in writing. Quarterly visits, unlimited support or discounted parts should not be assumed unless agreed."
-      },
-      {
-        question: "How quickly do you respond to service calls?",
-        answer: "Agree the reporting channel, issue priority and any response commitment in the written support terms. Timing depends on the applicable arrangement, location and access; there is no universal response-time guarantee stated here."
+        question: "What warranty and AMC cover will I get?",
+        answer: "Warranty assistance depends on the applicable product and service terms. A CCTV or IT AMC covers the equipment and work listed in the agreement. Check which preventive tasks, fault support, visits, labour and parts are included, and ask how to make a warranty claim.",
+        link: { href: "/services/it-support-amc", label: "See maintenance scope and AMC options" },
       },
     ]
   },
@@ -119,7 +150,6 @@ const faqCategories = [
     id: "support",
     title: "Support & Service",
     faqs: [
-      {"question": "My mobile app shows the camera offline. What should I check?", "answer": "Check power to the camera and recorder, then check your router and internet connection. Avoid a factory reset. If it stays offline, share the device model and error screenshot with our team."},
       {"question": "How do I keep my camera account secure?", "answer": "Use a strong, unique password, enable two-step verification if supported and share access only with trusted people. Never share your password or OTP in chat."},
       {"question": "Can I get help learning to use the system?", "answer": "Ask our team to walk you through live view, playback and saving a recording. Tell us your device model so we can guide you through the correct steps."},
 
@@ -128,75 +158,56 @@ const faqCategories = [
         answer: "Remote troubleshooting may be suitable for supported equipment and software issues when authorised access and connectivity are available. Agree permissions and access ownership first. Physical faults or cabling problems may require a separately arranged onsite assessment."
       },
       {
-        question: "What happens if a camera stops working?",
-        answer: "Report the equipment and symptoms without passwords or private footage. Diagnosis helps distinguish power, cabling, recorder, connection and camera faults. Confirm warranty/AMC applicability and any repair, replacement, labour or travel charges before approving work."
+        question: "How quickly do you respond to service calls?",
+        answer: "Response timing depends on the reported issue, location, site access and support arrangement. Confirm how to report a fault and whether a response time is included in your support terms.",
       },
       {
-        question: "Can you upgrade my existing security system?",
-        answer: "An assessment can identify which equipment may be retained and which changes are practical. Share the camera/recorder models, current cabling and desired functions. Compatibility, migration and recording interruptions need explicit checks before adding devices or changing systems."
+        question: "What should I send if my CCTV goes offline or stops recording?",
+        answer: "Share the recorder and camera models, the symptoms, how many cameras are affected and when the issue started. Check camera and recorder power. If only the app is offline, also check the router and internet connection. Avoid a factory reset. A cropped error screenshot can help. Keep passwords, recordings and customer details out of it.",
+      },
+      {
+        question: "Can you upgrade my old CCTV setup?",
+        answer: "An upgrade may be possible if the cameras, recorder, power supply and cables are compatible and in usable condition. Share the current model numbers, cabling and functions you need. Ask which equipment can stay and whether the change will interrupt recording.",
       },
     ]
   },
 ]
 
+const subscribeToClientRender = () => () => {}
+
 export function FAQPageContent() {
-  const [isVisible, setIsVisible] = useState(false)
   const [activeCategory, setActiveCategory] = useState("general")
-  const [openQuestions, setOpenQuestions] = useState<string[]>([])
-  const sectionRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1 }
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [])
-
-  const toggleQuestion = (questionId: string) => {
-    setOpenQuestions(prev => 
-      prev.includes(questionId) 
-        ? prev.filter(id => id !== questionId)
-        : [...prev, questionId]
-    )
-  }
-
-  const currentCategory = faqCategories.find(c => c.id === activeCategory)
+  const interactive = useSyncExternalStore(subscribeToClientRender, () => true, () => false)
 
   return (
-    <section ref={sectionRef} className="py-24 lg:py-32">
+    <section className="py-16 lg:py-24">
+      <JsonLd data={faqPageSchema(faqCategories.flatMap(category => category.faqs))} />
       <div className="container mx-auto px-4 lg:px-8">
         <div className="grid lg:grid-cols-4 gap-12">
-          {/* Sidebar */}
-          <div className={cn(
-            "lg:col-span-1 transition-all duration-700",
-            isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
-          )}>
+          <div>
             <div className="sticky top-24 space-y-2">
-              <h3 className="font-semibold text-foreground mb-4">Categories</h3>
-              {faqCategories.map((category) => (
-                <button
-                  key={category.id}
-                  onClick={() => setActiveCategory(category.id)}
-                  className={cn(
-                    "w-full text-left px-4 py-3 rounded-lg text-sm transition-all duration-300",
-                    activeCategory === category.id
-                      ? "bg-accent text-accent-foreground font-medium"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-                  )}
-                >
-                  {category.title}
-                </button>
-              ))}
+              <div hidden={!interactive}>
+                <p id="faq-categories" className="font-semibold text-foreground mb-4">Categories</p>
+                <div role="group" aria-labelledby="faq-categories" className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+                  {faqCategories.map((category) => (
+                    <button
+                      key={category.id}
+                      type="button"
+                      onClick={() => setActiveCategory(category.id)}
+                      aria-pressed={activeCategory === category.id}
+                      aria-controls={`faq-${category.id}`}
+                      className={cn(
+                        "w-full text-left px-4 py-3 rounded-lg text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                        activeCategory === category.id
+                          ? "bg-accent text-accent-foreground font-medium"
+                          : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      )}
+                    >
+                      {category.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
               
               {/* Quick Contact */}
               <div className="mt-8 p-4 rounded-xl bg-card border border-border/50">
@@ -232,71 +243,47 @@ export function FAQPageContent() {
             </div>
           </div>
 
-          {/* FAQ Content */}
-          <div className={cn(
-            "lg:col-span-3 transition-all duration-700",
-            isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
-          )}>
-            <h2 className="font-display text-2xl lg:text-3xl font-bold text-foreground mb-8">
-              {currentCategory?.title}
-            </h2>
-            
-            <div className="space-y-4">
-              {currentCategory?.faqs.map((faq, index) => {
-                const questionId = `${activeCategory}-${index}`
-                const isOpen = openQuestions.includes(questionId)
-                
-                return (
-                  <div
-                    key={questionId}
-                    className={cn(
-                      "rounded-2xl bg-card border border-border/50 overflow-hidden transition-all duration-300",
-                      isOpen && "border-accent/50"
-                    )}
-                  >
-                    <button
-                      onClick={() => toggleQuestion(questionId)}
-                      aria-expanded={isOpen}
-                      aria-controls={`answer-${questionId}`}
-                      className="w-full flex items-center justify-between p-6 text-left"
-                    >
-                      <span className="font-medium text-foreground pr-4">{faq.question}</span>
-                      <ChevronDown
-                        className={cn(
-                          "h-5 w-5 text-muted-foreground flex-shrink-0 transition-transform duration-300",
-                          isOpen && "rotate-180 text-brand-green"
-                        )}
-                      />
-                    </button>
-                    <div
-                      id={`answer-${questionId}`}
-                      aria-hidden={!isOpen}
-                      className={cn(
-                        "overflow-hidden transition-all duration-300",
-                        isOpen ? "max-h-96" : "max-h-0"
-                      )}
-                    >
-                      <div className="px-6 pb-6 text-muted-foreground leading-relaxed">
+          <div id="faq-answers" className="min-w-0 space-y-10 lg:col-span-3">
+            {faqCategories.map((category) => (
+              <section
+                key={category.id}
+                id={`faq-${category.id}`}
+                aria-labelledby={`faq-heading-${category.id}`}
+                hidden={interactive && activeCategory !== category.id}
+              >
+                <h2 id={`faq-heading-${category.id}`} className="font-display text-2xl lg:text-3xl font-bold text-foreground mb-8">
+                  {category.title}
+                </h2>
+                <div className="space-y-4">
+                  {category.faqs.map((faq) => (
+                    <details key={faq.question} name={`faq-${category.id}`} className="group rounded-2xl bg-card border border-border/50 open:border-accent/50">
+                      <summary className="cursor-pointer list-none rounded-2xl p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:p-6 [&::-webkit-details-marker]:hidden">
+                        <h3 className="flex items-center justify-between gap-4 font-medium text-foreground">
+                          {faq.question}
+                          <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-muted-foreground group-open:rotate-180 group-open:text-brand-green" />
+                        </h3>
+                      </summary>
+                      <p className="px-5 pb-5 text-muted-foreground leading-relaxed sm:px-6 sm:pb-6">
                         {faq.answer}
-                      </div>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
+                        {faq.link && (
+                          <> <Link href={faq.link.href} className="font-semibold text-brand-green underline underline-offset-4">{faq.link.label}</Link>.</>
+                        )}
+                      </p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ))}
           </div>
         </div>
 
         {/* CTA */}
-        <div className={cn(
-          "mt-20 p-8 lg:p-12 rounded-3xl bg-gradient-to-br from-primary/20 via-accent/10 to-primary/20 border border-border/50 text-center transition-all duration-700",
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        )}>
+        <div className="mt-20 p-8 lg:p-12 rounded-3xl bg-gradient-to-br from-primary/20 via-accent/10 to-primary/20 border border-border/50 text-center">
           <h3 className="font-display text-2xl lg:text-3xl font-bold text-foreground mb-4">
             Ready to Secure Your Property?
           </h3>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-            Get a free consultation and customized security solution for your home or business.
+            Tell us about your property and the problem you want to solve so we can discuss the right setup.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button
