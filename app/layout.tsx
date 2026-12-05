@@ -30,22 +30,8 @@ export const metadata: Metadata = {
     "Protect your home and business with advanced CCTV surveillance, biometric attendance, access control systems, and smart home automation solutions.",
 
   icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-
-    apple: "/apple-icon.png",
+    icon: { url: "/favicon.png", sizes: "96x96", type: "image/png" },
+    apple: { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
   },
 
   openGraph: {
