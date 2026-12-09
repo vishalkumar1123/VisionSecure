@@ -94,19 +94,40 @@ export default function AdminLayout({
   }
 
   return (
-    <div className="admin-shell flex min-h-screen">
-
-      <div className="sticky top-0 hidden h-screen w-64 shrink-0 p-3 pr-0 lg:block"><AdminSidebar /></div>
-
-      <main className="admin-main min-w-0 flex-1 p-3 sm:p-5 lg:p-6">
-        <div className="admin-toolbar mb-5 flex flex-wrap items-center gap-2 p-2 sm:gap-3 sm:p-3">
-          <Sheet open={drawer} onOpenChange={setDrawer}><SheetTrigger asChild><button aria-label="Open admin navigation" className="flex h-11 w-11 items-center justify-center rounded-lg border border-border lg:hidden"><Menu size={20}/></button></SheetTrigger><SheetContent side="left" className="admin-dialog admin-navigation-drawer w-[min(280px,90vw)] gap-0 p-0"><SheetTitle className="sr-only">Admin navigation</SheetTitle><SheetDescription className="sr-only">Navigate VisionSecure management pages</SheetDescription><AdminSidebar onNavigate={()=>setDrawer(false)}/></SheetContent></Sheet>
-          <form role="search" className="order-last flex w-full items-center gap-2 sm:order-none sm:min-w-0 sm:flex-1" onSubmit={event=>{event.preventDefault();router.push(`/admin/leads?q=${encodeURIComponent(search.trim())}`)}}><input ref={searchRef} aria-label="Search leads" value={search} onChange={event=>setSearch(event.target.value)} maxLength={100} placeholder="Search leads by name, phone, email or service" className="h-11 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-sm"/><kbd aria-hidden="true" className="hidden shrink-0 rounded-md border border-border px-1.5 py-1 text-[10px] text-muted-foreground xl:block">Ctrl K</kbd><button aria-label="Submit lead search" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-muted"><Search size={18}/></button></form>
-          <div className="ml-auto flex items-center gap-2"><ThemeToggle/><NotificationBell/><span aria-label="Account avatar" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-bold text-brand-green">{(session?.user?.name || "Admin").trim().split(/\s+/).map(part=>part[0]).slice(0,2).join("")}</span><div className="hidden border-l border-border pl-3 md:block"><p className="max-w-40 truncate text-sm font-semibold">{session?.user?.name || "Admin"}</p><p className="text-xs capitalize text-muted-foreground">{session?.user?.role?.replaceAll("_"," ")}</p></div></div>
-        </div>
-        {children}
-      </main>
-
+    <div className="admin-shell">
+      <div className="mx-auto flex min-h-svh max-w-[1840px] gap-4 px-3 sm:px-5 lg:gap-5">
+        <div className="sticky top-4 mt-4 hidden h-[calc(100svh-2rem)] w-56 shrink-0 lg:block xl:w-60"><AdminSidebar /></div>
+        <main className="admin-main min-w-0 flex-1 py-3 sm:py-4">
+          <div className="admin-toolbar mb-4 flex flex-wrap items-center gap-2 p-2 sm:gap-3 sm:px-3">
+            <Sheet open={drawer} onOpenChange={setDrawer}>
+              <SheetTrigger asChild>
+                <button aria-label="Open admin navigation" className="flex size-11 items-center justify-center rounded-xl border border-border lg:hidden"><Menu size={20} aria-hidden="true" /></button>
+              </SheetTrigger>
+              <SheetContent side="left" className="admin-dialog admin-navigation-drawer w-[min(280px,90vw)] gap-0 p-0">
+                <SheetTitle className="sr-only">Admin navigation</SheetTitle>
+                <SheetDescription className="sr-only">Navigate VisionSecure management pages</SheetDescription>
+                <AdminSidebar onNavigate={() => setDrawer(false)} />
+              </SheetContent>
+            </Sheet>
+            <form role="search" className="order-last flex w-full items-center gap-2 sm:order-none sm:min-w-0 sm:flex-1" onSubmit={event => { event.preventDefault(); router.push(`/admin/leads?q=${encodeURIComponent(search.trim())}`) }}>
+              <div className="relative min-w-0 flex-1 xl:max-w-xl">
+                <input ref={searchRef} aria-label="Search leads" value={search} onChange={event => setSearch(event.target.value)} maxLength={100} placeholder="Search leads by name, phone, email or service" className="admin-search-field h-11 w-full rounded-xl border border-border px-3 text-sm placeholder:text-muted-foreground xl:pr-16" />
+                <kbd aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-2.5 m-auto hidden h-fit rounded-md border border-border px-1.5 py-1 text-[10px] text-muted-foreground xl:block">Ctrl K</kbd>
+              </div>
+              <button aria-label="Submit lead search" className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground transition hover:opacity-90"><Search size={18} aria-hidden="true" /></button>
+            </form>
+            <div className="ml-auto flex items-center gap-2">
+              <ThemeToggle />
+              <NotificationBell />
+              <div className="flex items-center gap-2.5 sm:ml-1 sm:border-l sm:border-border sm:pl-3">
+                <span aria-label="Account avatar" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/12 text-sm font-bold text-brand-ink">{(session?.user?.name || "Admin").trim().split(/\s+/).map(part => part[0]).slice(0, 2).join("")}</span>
+                <div className="hidden md:block"><p className="max-w-40 truncate text-sm font-semibold">{session?.user?.name || "Admin"}</p><p className="text-xs capitalize text-muted-foreground">{session?.user?.role?.replaceAll("_", " ")}</p></div>
+              </div>
+            </div>
+          </div>
+          {children}
+        </main>
+      </div>
     </div>
   )
 }

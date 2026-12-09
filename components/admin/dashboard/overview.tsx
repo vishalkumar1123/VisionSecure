@@ -30,18 +30,36 @@ export default function DashboardOverview(){
  if(!data&&!error)return <AdminLoading/>
 
  const m=data?.metrics
- return <div className="mx-auto max-w-[1600px] space-y-5 pb-6 text-foreground">
-   <header className={`${card} admin-overview-header`}><LiveHeader name={data?.displayName||"Admin"}/><div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3"><p className="text-xs text-muted-foreground">{data?`Last updated ${new Date(data.updatedAt).toLocaleTimeString()} / Business dates: India (IST)` : "Secure business overview"}</p><div className="flex flex-wrap gap-2"><button aria-label={busy?"Refreshing dashboard":"Refresh dashboard"} title="Refresh dashboard" className={`${button} w-11 px-0`} disabled={busy} onClick={()=>void load()}><RefreshCw aria-hidden="true" size={18} className={busy?"animate-spin":""}/></button><Link href="/contact#contact-section" aria-label="Add New Lead" title="Add New Lead" className={`${button} w-11 border-transparent bg-accent px-0 text-accent-foreground hover:bg-brand-hover`}><UserPlus aria-hidden="true" size={18}/></Link></div></div></header>
+ return <div className="space-y-4 pb-6 text-foreground sm:space-y-5">
+   <header className={`${card} admin-overview-header lg:px-7`}>
+     <LiveHeader name={data?.displayName||"Admin"}/>
+     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+       <p className="text-xs text-muted-foreground">{data?`Last updated ${new Date(data.updatedAt).toLocaleTimeString()} · Business dates: India (IST)` : "Secure business overview"}</p>
+       <div className="flex gap-2">
+         <button aria-label={busy?"Refreshing dashboard":"Refresh dashboard"} title="Refresh dashboard" className={`${button} admin-hero-control w-11 px-0`} disabled={busy} onClick={()=>void load()}><RefreshCw aria-hidden="true" size={17} className={busy?"animate-spin":""}/></button>
+         <Link href="/contact#contact-section" aria-label="Add New Lead" title="Add New Lead" className={`${button} w-11 border-transparent bg-accent px-0 text-accent-foreground hover:bg-brand-hover`}><UserPlus aria-hidden="true" size={17}/></Link>
+       </div>
+     </div>
+   </header>
    {error&&<p role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">{error} {data&&"Showing the last loaded data."} <button className="ml-2 underline" onClick={()=>void load()}>Retry</button></p>}
    {data&&<>
-   {m?<section aria-label="Business KPIs" className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">{[
+   {m?<section aria-label="Business KPIs" className="admin-kpi-grid grid grid-cols-2 gap-3 sm:grid-cols-3">{[
     {label:"Total leads",value:m.total,detail:`${m.active} active in pipeline`,href:"/admin/leads",icon:Users},
     {label:"New leads today",value:m.today,detail:m.yesterday?`${m.yesterday} yesterday`:"No previous data",href:"/admin/leads?filter=today",icon:UserPlus},
     {label:"Follow-ups",value:m.followUp??m.pipeline.find(row=>row._id==="Follow-Up")?.total??0,detail:`${m.due} scheduled today / ${m.overdue} overdue`,href:statusHref("Follow-Up"),icon:Clock3},
     {label:"Won / installed",value:m.converted,detail:`${m.conversionRate}% conversion overall`,href:"/admin/leads?filter=won",icon:CheckCircle2},
     {label:"Quotations sent",value:m.quotations,detail:"Review customer responses",href:statusHref("Quotation Sent"),icon:Activity},
     {label:"Installations",value:m.installations,detail:"Scheduled stage / all dates",href:statusHref("Installation Scheduled"),icon:CalendarDays},
-   ].map((item,index)=><motion.div key={item.label} initial={reduced?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:.25,delay:reduced?0:index*.04}}><Link href={item.href} className={`${card} admin-kpi block h-full`}><div className="flex items-start justify-between gap-2"><p className="text-xs font-medium text-muted-foreground sm:text-sm">{item.label}</p><span className="admin-kpi-icon rounded-xl p-2 text-brand-green"><item.icon size={18}/></span></div><p className="mt-2 text-3xl font-bold tabular-nums">{item.value}</p><p className="mt-2 text-xs text-muted-foreground">{item.detail}</p></Link></motion.div>)}</section>:failed("business metrics")}
+   ].map((item,index)=><motion.div key={item.label} className="min-w-0" initial={reduced?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:.25,delay:reduced?0:index*.04}}>
+     <Link href={item.href} className={`admin-glass admin-kpi block h-full p-3 sm:p-4 ${index===0?"admin-kpi-lead":""}`}>
+       <div className="flex items-start justify-between gap-2">
+         <p className="text-xs font-semibold leading-snug text-muted-foreground sm:text-sm">{item.label}</p>
+         <span className="admin-kpi-icon inline-flex shrink-0 rounded-lg p-1.5 text-highlight-ink"><item.icon size={16} aria-hidden="true"/></span>
+       </div>
+       <p className="mt-2 font-display text-3xl font-extrabold tracking-tight tabular-nums sm:text-4xl">{item.value}</p>
+       <p className="mt-2 text-xs leading-snug text-muted-foreground">{item.detail}</p>
+     </Link>
+   </motion.div>)}</section>:failed("business metrics")}
    <section aria-label="Lead analytics" className="grid items-start gap-5 xl:grid-cols-[1.35fr_1fr]"><div className={card}><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-bold">Lead trend</h2><label className="text-xs">Period <select aria-label="Trend period" className="ml-1 min-h-11 rounded-lg border border-border bg-background px-2" value={days} onChange={e=>setDays(Number(e.target.value))}>{[7,30,90].map(day=><option key={day} value={day}>Last {day} days</option>)}</select></label></div>{data.trend?<TrendChart trend={data.trend}/>:failed("lead trend")}</div><div className={card}><h2 className="text-lg font-bold">Service demand</h2><p className="mt-1 text-xs text-muted-foreground">Enquiry volume across all leads</p>{m?<ServiceDemand metrics={m}/>:failed("service demand")}</div></section>
    <section className="grid items-start gap-5 xl:grid-cols-[1.2fr_1fr]">
     <div className={card}><h2 className="text-lg font-bold">Today's Action Center</h2><p className="mt-1 text-xs text-muted-foreground">{m?`${m.attention} distinct leads need attention. Categories may overlap.`:"Action counts unavailable."}</p>{m?<div className="mt-4 grid grid-cols-2 gap-3">{[

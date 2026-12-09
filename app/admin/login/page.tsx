@@ -1,10 +1,12 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useState } from "react"
 import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
-import { Eye, EyeOff, LockKeyhole, UserRound } from "lucide-react"
+import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck } from "lucide-react"
+import styles from "./login.module.css"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -52,75 +54,94 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-10">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(56,199,233,0.2),_transparent_35%),radial-gradient(circle_at_bottom_right,_rgba(37,119,230,0.22),_transparent_40%)]" />
-      <form
-        onSubmit={handleLogin}
-        className="relative w-full max-w-md rounded-[30px] border border-border bg-card/10 p-8 shadow-2xl shadow-black/30 backdrop-blur-2xl sm:p-10"
-      >
-        <div className="mb-8 text-center">
-          <Image src="/images/Visionsecuretech_logo.png" alt="VisionSecure Smart Technologies" width={190} height={64} priority className="mx-auto mb-5 h-14 w-auto object-contain dark:rounded-md dark:bg-white dark:p-1" />
-          <h1 className="text-3xl font-bold tracking-wide text-foreground">Secure Admin Portal</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Authorized VisionSecure staff only</p>
+    <main className={styles.screen} aria-labelledby="admin-sign-in-heading">
+      <div className={styles.frame}>
+        <div className={styles.identity}>
+          <Link href="/" prefetch={false} className={styles.logo}>
+            <Image
+              src="/images/Visionsecuretech_logo.png"
+              alt="VisionSecure Smart Technologies home"
+              width={849}
+              height={294}
+              sizes="144px"
+              loading="eager"
+            />
+          </Link>
+          <div className={styles.identityCopy}>
+            <p className="font-display text-3xl leading-tight font-extrabold tracking-tight">VisionSecure Workspace</p>
+            <p className="mt-3 max-w-64 text-sm leading-6 text-blue-100">
+              Manage enquiries, follow-ups, and installations from one place.
+            </p>
+          </div>
         </div>
 
-        <div className="space-y-5">
-          <label className="block">
-            <span className="sr-only">Username or email address</span>
-            <div className="flex h-[52px] items-center rounded-full border border-border bg-background/20 px-4 shadow-sm transition focus-within:border-highlight focus-within:ring-2 focus-within:ring-highlight/20">
-              <UserRound aria-hidden="true" className="mr-3 h-5 w-5 shrink-0 text-highlight-ink" />
-              <input
-                type="email"
-                placeholder="username / email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="h-full w-full bg-transparent text-foreground outline-none placeholder:text-muted-foreground"
-                autoComplete="username"
-                required
-              />
+        <div className={styles.signIn}>
+          <div className="mb-7">
+            <span className={styles.shield} aria-hidden="true"><ShieldCheck size={23} /></span>
+            <h1 id="admin-sign-in-heading" className="font-display mt-4 text-[clamp(2rem,5vw,2.6rem)] leading-tight font-extrabold tracking-tight">Sign in</h1>
+            <p className={`${styles.muted} mt-2 text-sm leading-6`}>Use your VisionSecure staff account.</p>
+          </div>
+
+          <form onSubmit={handleLogin} aria-busy={loading} className="grid grid-cols-1 gap-5">
+            <div>
+              <label htmlFor="admin-email" className="mb-2 block text-sm font-semibold">Email address</label>
+              <div className={styles.field}>
+                <Mail aria-hidden="true" />
+                <input
+                  id="admin-email"
+                  name="email"
+                  type="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  required
+                />
+              </div>
             </div>
-          </label>
 
-          <label className="block">
-            <span className="sr-only">Password</span>
-            <div className="flex h-[52px] items-center rounded-full border border-border bg-background/20 px-4 shadow-sm transition focus-within:border-highlight focus-within:ring-2 focus-within:ring-highlight/20">
-              <LockKeyhole aria-hidden="true" className="mr-3 h-5 w-5 shrink-0 text-highlight-ink" />
-              <input
-                type={showPassword ? "text" : "password"}
-                placeholder="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="h-full w-full bg-transparent text-foreground outline-none placeholder:text-muted-foreground"
-                autoComplete="current-password"
-                required
-              />
-              <button type="button" onClick={() => setShowPassword((visible) => !visible)} className="rounded-md p-2 text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-highlight" aria-label={showPassword ? "Hide password" : "Show password"}>
-                {showPassword ? <EyeOff aria-hidden="true" className="h-5 w-5" /> : <Eye aria-hidden="true" className="h-5 w-5" />}
-              </button>
+            <div>
+              <label htmlFor="admin-password" className="mb-2 block text-sm font-semibold">Password</label>
+              <div className={styles.field}>
+                <LockKeyhole aria-hidden="true" />
+                <input
+                  id="admin-password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  className={styles.visibility}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-controls="admin-password"
+                >
+                  {showPassword ? <EyeOff aria-hidden="true" size={19} /> : <Eye aria-hidden="true" size={19} />}
+                </button>
+              </div>
             </div>
-          </label>
 
-          {error && (
-            <div className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
-              {error}
-            </div>
-          )}
+            {error && <p role="alert" className={styles.error}>{error}</p>}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="h-12 w-full rounded-full bg-accent font-bold tracking-wide text-accent-foreground transition hover:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {loading
-              ? "Please wait..."
-              : "LOG IN"}
-          </button>
+            <button type="submit" disabled={loading} className={styles.submit}>
+              {loading ? "Signing in…" : "Sign in"}
+              {!loading && <ArrowRight aria-hidden="true" size={18} />}
+            </button>
+          </form>
 
-          <p className="text-center text-xs text-muted-foreground">
-            Need help accessing your account? Contact an administrator.
-          </p>
+          <div className={styles.help}>
+            <p className={`${styles.muted} text-sm leading-6`}>Need help accessing your account? Contact an administrator.</p>
+            <Link href="/" prefetch={false} className={styles.back}>
+              <ArrowLeft aria-hidden="true" size={16} />
+              Back to website
+            </Link>
+          </div>
         </div>
-      </form>
+      </div>
     </main>
   )
 }

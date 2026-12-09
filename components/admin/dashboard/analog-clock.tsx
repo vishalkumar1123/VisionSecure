@@ -22,7 +22,7 @@ export function AnalogClock({ now }: { now: Date | null }) {
   return <div className="flex w-full flex-col items-center gap-2 sm:w-auto" data-testid="dashboard-clock">
     <svg viewBox="0 0 240 240" role="img" aria-label={`VisionSecure analog clock, ${time}`} className="h-44 w-44 shrink-0 drop-shadow-sm sm:h-40 sm:w-40">
       <circle cx="120" cy="120" r="116" className="fill-accent/15 stroke-accent/30" strokeWidth="2" />
-      <circle cx="120" cy="120" r="105" className="fill-[#FFF9EE] stroke-border dark:fill-card" strokeWidth="1" />
+      <circle cx="120" cy="120" r="105" className="fill-card stroke-border" strokeWidth="1" />
       {Array.from({ length: 60 }, (_, index) => <line key={index} x1="120" y1={index % 5 === 0 ? 20 : 23} x2="120" y2={index % 5 === 0 ? 28 : 26} transform={`rotate(${index * 6} 120 120)`} className={index % 5 === 0 ? "stroke-brand-green" : "stroke-muted-foreground/40"} strokeWidth={index % 5 === 0 ? 2 : 1} strokeLinecap="round" />)}
       {Array.from({ length: 12 }, (_, index) => {
         const hour = index + 1

@@ -23,6 +23,11 @@ for(const width of [320,375,430,768,1024,1280,1440,1920])for(const theme of ["li
  await page.setViewportSize({width,height:1000});const errors=[];page.on("pageerror",e=>errors.push(e.message));await mount(page,fixture,theme)
  await expect(page.locator("html")).toHaveClass(new RegExp(theme));await expect(page.getByRole("heading",{name:"5 recent leads"})).toBeVisible();await expect(page.getByRole("heading",{name:"Recent activity"})).toBeVisible();await expect(page.getByText("Fixture Actor",{exact:false})).toBeVisible()
  await expect(page.locator("tbody tr")).toHaveCount(5);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+ if(width>=1440){
+  const kpiRows=await page.getByLabel("Business KPIs").getByRole("link").evaluateAll(links=>links.map(link=>Math.round(link.getBoundingClientRect().top)))
+  expect(kpiRows).toHaveLength(6)
+  expect(new Set(kpiRows).size).toBe(1)
+ }
  await page.getByRole("button",{name:"Notifications",exact:true}).click();await expect(page.getByRole("dialog",{name:"Notifications",exact:true})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);await page.getByRole("button",{name:"Close notifications"}).click();
  if(width<1024){await page.getByRole("button",{name:"Open admin navigation"}).click();await expect(page.getByRole("dialog",{name:"Admin navigation"})).toBeVisible();await page.keyboard.press("Escape");await expect(page.getByRole("dialog",{name:"Admin navigation"})).not.toBeVisible()}
  await page.evaluate(()=>window.scrollTo(0,0));
