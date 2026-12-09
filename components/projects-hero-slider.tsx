@@ -7,65 +7,30 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 
-import {
-  ChevronLeft,
-  ChevronRight,
-  ShieldCheck,
-  CheckCircle2,
-} from "lucide-react"
+import { ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react"
 
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 
 import { Button } from "@/components/ui/button"
 
 const slides = [
   {
-    title: "Corporate Office Security Projects",
-    subtitle:
-      "Professional CCTV surveillance, biometric attendance, and access control installations for corporate offices and enterprises.",
-    image: "/images/project-1.jpg",
+    title: "CCTV equipment",
+    image: "/images/cctv-cameras-and-recorder.webp",
   },
-
   {
-    title: "Hospital & Healthcare Security",
-    subtitle:
-      "Advanced monitoring solutions for hospitals, clinics, emergency wards, and healthcare facilities with 24/7 protection.",
-    image: "/images/project-2.jpg",
-  },
-
-  {
-    title: "School & Campus Surveillance",
-    subtitle:
-      "Smart security systems for schools, colleges, coaching institutes, and educational campuses.",
-    image: "/images/project-3.jpg",
-  },
-
-  {
-    title: "Retail & Shopping Mall Security",
-    subtitle:
-      "Complete retail security infrastructure with AI surveillance, crowd monitoring, and fire safety systems.",
-    image: "/images/project-4.jpg",
-  },
-
-  {
-    title: "Industrial & Factory Security",
-    subtitle:
-      "Industrial surveillance systems, worker safety monitoring, and access management solutions for factories.",
-    image: "/images/service-networking.jpg",
-  },
-
-  {
-    title: "Luxury Home Automation Projects",
-    subtitle:
-      "Modern smart home automation with CCTV, lighting control, smart locks, and video door phone systems.",
-    image: "/images/service-automation.jpg",
+    title: "Network rack and cabling",
+    image: "/images/network-rack-and-lan-cabling.webp",
   },
 ]
 
 export function ProjectsHeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
+    if (reduceMotion) return
+
     const interval = setInterval(() => {
       setCurrentSlide((prev) =>
         prev === slides.length - 1 ? 0 : prev + 1
@@ -73,7 +38,7 @@ export function ProjectsHeroSlider() {
     }, 5000)
 
     return () => clearInterval(interval)
-  }, [])
+  }, [reduceMotion])
 
   const nextSlide = () => {
     setCurrentSlide((prev) =>
@@ -95,15 +60,15 @@ export function ProjectsHeroSlider() {
 
         <motion.div
           key={currentSlide}
-          initial={currentSlide === 0 ? false : { opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={currentSlide === 0 || reduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: reduceMotion ? 0 : 0.4 }}
           className="absolute inset-0"
         >
           <Image
             src={slides[currentSlide].image}
-            alt={slides[currentSlide].title}
+            alt=""
             fill
             sizes="100vw"
             loading="eager"
@@ -122,13 +87,7 @@ export function ProjectsHeroSlider() {
 
         <div className="container mx-auto px-4 lg:px-8">
 
-          <motion.div
-            key={currentSlide}
-            initial={currentSlide === 0 ? false : { opacity: 0, y: 70 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl"
-          >
+          <div className="max-w-3xl">
 
             {/* BADGE */}
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-5 py-2 text-sm font-medium text-brand-ink backdrop-blur-md">
@@ -149,7 +108,7 @@ export function ProjectsHeroSlider() {
             {/* SUBTITLE */}
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground lg:text-xl">
 
-              {slides[currentSlide].subtitle}
+              Explore what to consider for a security or networking installation in Lucknow, from planning the site to checking the system at handover.
 
             </p>
 
@@ -185,60 +144,7 @@ export function ProjectsHeroSlider() {
 
             </div>
 
-            {/* STATS */}
-            <div className="mt-12 grid grid-cols-2 gap-4 text-sm text-muted-foreground lg:grid-cols-4">
-
-              <div className="rounded-2xl border border-border bg-card/5 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-card/10">
-
-                <div className="flex items-center gap-2">
-
-                  <CheckCircle2 className="h-4 w-4 text-brand-green" />
-
-                  500+ Projects
-
-                </div>
-
-              </div>
-
-              <div className="rounded-2xl border border-border bg-card/5 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-card/10">
-
-                <div className="flex items-center gap-2">
-
-                  <CheckCircle2 className="h-4 w-4 text-brand-green" />
-
-                  10,000+ Cameras
-
-                </div>
-
-              </div>
-
-              <div className="rounded-2xl border border-border bg-card/5 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-card/10">
-
-                <div className="flex items-center gap-2">
-
-                  <CheckCircle2 className="h-4 w-4 text-brand-green" />
-
-                  Expert Engineers
-
-                </div>
-
-              </div>
-
-              <div className="rounded-2xl border border-border bg-card/5 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-card/10">
-
-                <div className="flex items-center gap-2">
-
-                  <CheckCircle2 className="h-4 w-4 text-brand-green" />
-
-                  PAN India Support
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </motion.div>
+          </div>
 
         </div>
 
@@ -246,16 +152,20 @@ export function ProjectsHeroSlider() {
 
       {/* LEFT BUTTON */}
       <button
+        type="button"
+        aria-label="Previous project illustration"
         onClick={prevSlide}
-        className="absolute left-5 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/40 text-foreground backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-primary-foreground"
+        className="absolute bottom-5 left-4 z-30 flex size-11 items-center justify-center rounded-full border border-border bg-background/60 text-foreground transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <ChevronLeft className="h-6 w-6" />
       </button>
 
       {/* RIGHT BUTTON */}
       <button
+        type="button"
+        aria-label="Next project illustration"
         onClick={nextSlide}
-        className="absolute right-5 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/40 text-foreground backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-primary-foreground"
+        className="absolute bottom-5 right-4 z-30 flex size-11 items-center justify-center rounded-full border border-border bg-background/60 text-foreground transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <ChevronRight className="h-6 w-6" />
       </button>
@@ -263,16 +173,17 @@ export function ProjectsHeroSlider() {
       {/* DOTS */}
       <div className="absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 gap-3">
 
-        {slides.map((_, index) => (
+        {slides.map(({ title }, index) => (
           <button
-            key={index}
+            key={title}
+            type="button"
+            aria-label={`Show illustration: ${title}`}
+            aria-pressed={currentSlide === index}
             onClick={() => setCurrentSlide(index)}
-            className={`transition-all duration-300 ${
-              currentSlide === index
-                ? "h-3 w-10 rounded-full bg-primary"
-                : "h-3 w-3 rounded-full bg-card/40 hover:bg-card"
-            }`}
-          />
+            className="flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span className={currentSlide === index ? "h-2 w-7 rounded-full bg-primary" : "size-2 rounded-full bg-foreground/60"} />
+          </button>
         ))}
 
       </div>

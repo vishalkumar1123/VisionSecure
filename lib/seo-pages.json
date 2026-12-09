@@ -104,10 +104,10 @@
   },
   {
     "path": "/services/networking-solutions",
-    "title": "LAN networking and structured cabling in Lucknow",
-    "description": "LAN networking and structured cabling in Lucknow. Discuss office network setup, cable routes, network points, labelling and handover checks.",
+    "title": "LAN Networking & Structured Cabling in Lucknow | VisionSecure",
+    "description": "Plan office LAN networking and structured cabling in Lucknow. Discuss cable routes, network points, labelling and the tests included at handover.",
     "keywords": ["LAN Networking and Structured Cabling in Lucknow", "Networking Solutions in Lucknow", "LAN Networking Services Lucknow", "Structured Cabling Services Lucknow", "Office Network Setup in Lucknow"],
-    "heading": "LAN networking and structured cabling in Lucknow",
+    "heading": "LAN Networking & Structured Cabling in Lucknow",
     "type": "service",
     "source": "lib/services.ts",
     "intent": "LAN networking and structured cabling in Lucknow"

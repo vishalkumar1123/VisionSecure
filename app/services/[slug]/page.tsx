@@ -226,7 +226,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <Link href={quoteHref} className="mt-6 inline-flex items-center gap-2 font-semibold text-brand-green underline underline-offset-4">Discuss your {service.title.toLowerCase()} requirements <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </section>
       )}
-      <ServiceTechnologyVisual category={service.category} title={service.title} />
+      <ServiceTechnologyVisual service={service} />
 
       <section className="page-container section-space">
         <div className="grid gap-12 lg:grid-cols-2">

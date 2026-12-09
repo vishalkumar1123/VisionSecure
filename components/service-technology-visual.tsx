@@ -1,9 +1,5 @@
-import { Camera, House, Network, Radio, Server, ShieldCheck, Smartphone, Wifi } from "lucide-react"
-
-type ServiceTechnologyVisualProps = {
-  category: "Security & Surveillance" | "Networking & IT" | "Smart Technology" | "Alarm & Safety"
-  title: string
-}
+import { Camera, House, Mic, Network, Radio, Server, ShieldCheck, SlidersHorizontal, Smartphone, Speaker, Wifi } from "lucide-react"
+import type { Service } from "@/lib/services"
 
 const visualByCategory = {
   "Security & Surveillance": {
@@ -44,8 +40,19 @@ const visualByCategory = {
   },
 } as const
 
-export function ServiceTechnologyVisual({ category, title }: ServiceTechnologyVisualProps) {
-  const visual = visualByCategory[category]
+const speakerVisual = {
+  Icon: Speaker,
+  label: "PA & speaker system",
+  nodes: [
+    { Icon: Mic, label: "Microphone or audio source" },
+    { Icon: SlidersHorizontal, label: "Mixer or amplifier" },
+    { Icon: Speaker, label: "Cabling and speaker zones" },
+  ],
+} as const
+
+export function ServiceTechnologyVisual({ service }: { service: Pick<Service, "category" | "slug" | "title"> }) {
+  const isSpeakerService = service.slug === "speaker-solutions"
+  const visual = isSpeakerService ? speakerVisual : visualByCategory[service.category]
   const MainIcon = visual.Icon
 
   return (
@@ -54,10 +61,12 @@ export function ServiceTechnologyVisual({ category, title }: ServiceTechnologyVi
         <div>
           <p className="text-sm font-bold uppercase tracking-[.18em] text-brand-ink">How the technology connects</p>
           <h2 id="technology-visual-heading" className="mt-3 font-display text-3xl font-bold text-foreground sm:text-4xl">
-            One coordinated {title.toLowerCase()} system.
+            {isSpeakerService ? "How a PA System Connects" : `Equipment Layout for ${service.title}`}
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
-            Equipment, connectivity and user access are planned together. This simplified illustration explains the system flow; final placement and coverage depend on the site survey.
+            {isSpeakerService
+              ? "The microphone or audio player feeds the mixer or amplifier, which sends sound to the speakers. Share where you need announcements or music so speaker positions and cable routes can be planned."
+              : "Equipment, connectivity and user access are planned together. This simplified illustration shows how the components connect. Final placement and coverage depend on the site survey."}
           </p>
         </div>
 
