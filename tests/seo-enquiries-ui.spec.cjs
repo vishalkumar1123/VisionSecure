@@ -18,14 +18,14 @@ test('service handoff, optional email, full address, failure retention, saved ev
  expect(payload.address).toBe('House 9, Fixture Road, Lucknow 226001');expect(payload.email).toBe('')
  expect((await page.evaluate(()=>[...(window.__events||[]),...(window.dataLayer||[]).map(x=>Array.from(x))])).filter(x=>x[1]==='enquiry_saved')).toHaveLength(1)
 })
-test('mobile menu, headings, no horizontal overflow, Hindi heading',async({page})=>{
+test('mobile menu, headings and no horizontal overflow',async({page})=>{
  await page.setViewportSize({width:375,height:812});await page.goto(base+'/contact')
  await expect(page.locator('h1')).toHaveText('Contact VisionSecure in Lucknow')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
  await expect.poll(()=>page.locator('h1').evaluate(el=>{for(let node=el;node;node=node.parentElement){if(Number(getComputedStyle(node).opacity)<0.99)return false}return true})).toBe(true)
  await page.screenshot({path:'test-results/seo-contact-mobile.png',animations:'disabled'})
  await page.getByRole('button',{name:'Open menu',exact:true}).click();await expect(page.getByRole('button',{name:'Close menu',exact:true})).toHaveAttribute('aria-expanded','true');await page.getByRole('button',{name:'Close menu',exact:true}).click()
- await page.goto(base+'/');await page.getByRole('button',{name:'Choose language: English or Hindi'}).click();await page.getByRole('menuitem',{name:'हिन्दी'}).click();await expect(page.locator('h1')).toContainText(/[\u0900-\u097f]/)
+ await page.goto(base+'/');await expect(page.locator('h1')).toHaveText('Security, Networking & Smart Solutions in Lucknow')
 })
 test('home callback succeeds without email or popup, analytics failure isolated',async({page})=>{
  await page.route('**/api/leads',route=>route.fulfill({status:200,contentType:'application/json',body:'{"success":true,"leadId":"fixture"}'}))

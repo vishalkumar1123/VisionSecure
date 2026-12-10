@@ -61,39 +61,44 @@
 }
 .dark {
   color-scheme: dark;
-  --vs-navy: #C9AB78;
-  --vs-navy-dark: #191916;
-  --vs-cyan: #D4B483;
-  --background: #171816;
-  --foreground: #F5F2EB;
-  --card: #21231F;
-  --card-foreground: #F5F2EB;
-  --popover: #292B26;
-  --popover-foreground: #F5F2EB;
-  --primary: #D4B483;
-  --primary-foreground: #191916;
-  --secondary: #252722;
-  --secondary-foreground: #F5F2EB;
-  --muted: #30332C;
-  --muted-foreground: #BBBDB3;
-  --brand-ink: #E1C79E;
+  --background: #101722;
+  --foreground: #EDF2F8;
+  --card: #1B2635;
+  --card-foreground: var(--foreground);
+  --popover: #233147;
+  --popover-foreground: var(--foreground);
+  --primary: #9FC9FF;
+  --primary-foreground: #0C203B;
+  --secondary: #182231;
+  --secondary-foreground: var(--foreground);
+  --muted: #29374A;
+  --muted-foreground: #B4C4D8;
+  --accent: #93D43F;
+  --accent-foreground: #13280B;
+  --brand-ink: #DAE6F7;
   --brand-green: #A9D974;
-  --highlight-ink: #E1C79E;
+  --highlight: #73B8EA;
+  --highlight-foreground: var(--primary-foreground);
+  --highlight-ink: var(--highlight);
   --success: #A5DF6D;
   --warning: #F6C16A;
   --status-purple: #C3A1F0;
   --status-pink: #F29CCE;
   --destructive: #FA8A8A;
-  --destructive-foreground: #191916;
-  --border: #3C4036;
-  --input: #505548;
-  --chart-1: #D4B483;
+  --destructive-foreground: var(--background);
+  --border: #3A4A61;
+  --input: #536580;
+  --ring: var(--primary);
+  --chart-1: var(--primary);
   --chart-5: #C3A1F0;
-  --sidebar: #1D1F1B;
-  --sidebar-foreground: #F5F2EB;
-  --sidebar-accent: #30332C;
-  --sidebar-accent-foreground: #F5F2EB;
-  --sidebar-border: #3C4036;
+  --sidebar: #162131;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--accent);
+  --sidebar-primary-foreground: var(--accent-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 @theme inline {
@@ -167,6 +172,27 @@
 }
 
 @layer components {
+  .home-wave {
+    --wave-dot: #3C6B9C;
+    --wave-crest: #628B37;
+    --wave-grid: rgb(56 102 154 / 16%);
+    inset: 0 0 auto;
+    width: 100%;
+    height: min(38rem, 100%);
+    mask-image: linear-gradient(transparent, black 22%, black 66%, transparent);
+  }
+
+  .dark .home-wave {
+    --wave-dot: #8FB9E6;
+    --wave-crest: #A9D974;
+    --wave-grid: rgb(143 185 230 / 14%);
+  }
+
+  .home-wave:not([data-rendered]) {
+    background-image: radial-gradient(circle, var(--wave-grid) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+
   .public-hero {
     --background: #061b32;
     --foreground: #ffffff;
@@ -338,7 +364,7 @@
 .recharts-default-tooltip { background: var(--popover) !important; color: var(--popover-foreground) !important; border-color: var(--border) !important; }
 .theme-toggle { min-width: 44px; min-height: 44px; }
 
-.dark body { background-image: radial-gradient(circle at 80% 0%, #d4b4830d, transparent 33%); }
+.dark body { background-image: none; }
 .swal2-container { z-index: 10000; }
 .swal2-confirm { background: var(--primary) !important; color: var(--primary-foreground) !important; }
 .swal2-cancel { background: var(--muted) !important; color: var(--foreground) !important; }

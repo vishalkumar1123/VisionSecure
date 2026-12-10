@@ -15,7 +15,7 @@ const stats = [
 
 export function TrustSection() {
   return <section className="relative overflow-hidden py-20 lg:py-24">
-    <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/30 to-background" />
+    <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/30 to-background dark:bg-none" />
     <div className="container relative z-10 mx-auto px-4 lg:px-8">
       <div className="grid grid-cols-2 gap-6 lg:grid-cols-4 lg:gap-8">
         {stats.map(stat => { const Icon = stat.icon; return <article key={stat.label} className="group relative rounded-2xl border border-border/50 bg-card p-6 text-center shadow-sm transition hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg lg:p-8">

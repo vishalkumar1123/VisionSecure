@@ -17,7 +17,7 @@ export function BrandsSection() {
   return (
     <section className="relative py-16 lg:py-24 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-background to-secondary/30" />
+      <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-background to-secondary/30 dark:bg-none" />
       
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
         {/* Section Header */}

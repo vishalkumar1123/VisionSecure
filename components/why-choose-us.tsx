@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Award, CheckCircle2, Clock3, Headphones, ShieldCheck, Target, Users } from "lucide-react"
+import { WaveMesh } from "@/components/wave-mesh"
 
 const features = [
   { icon: ShieldCheck, title: "Premium Quality Products", href: "/services", description: "We compare equipment based on the features you need, site conditions, compatibility and budget." },
@@ -18,8 +19,8 @@ const trustPoints = [
 ] as const
 
 export function WhyChooseUs() {
-  return <section aria-labelledby="why-choose-us-heading" className="relative isolate overflow-hidden border-y border-border bg-muted py-20 sm:py-24 lg:py-28">
-    <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-32 h-[420px] w-[420px] rounded-full bg-primary/[0.07] blur-[120px]" />
+  return <section aria-labelledby="why-choose-us-heading" className="relative isolate overflow-hidden border-y border-border bg-muted py-20 sm:py-24 lg:py-28 dark:border-transparent dark:bg-background">
+    <WaveMesh />
     <div className="page-container relative z-10">
       <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-16">
         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/[0.06] px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-ink"><ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />Why Choose VisionSecure</div>

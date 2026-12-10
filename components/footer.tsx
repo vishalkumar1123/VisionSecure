@@ -13,7 +13,7 @@ const linkClass = "inline-flex min-h-10 items-center rounded py-2 text-sm leadin
 const contextLinkClass = "rounded underline underline-offset-4 transition hover:text-brand-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 
 export function Footer({ quoteHref }: { quoteHref?: string }) {
-  return <footer className="border-t border-border bg-secondary text-muted-foreground">
+  return <footer className="border-t border-border bg-secondary text-muted-foreground dark:bg-background">
     <div className="page-container py-10 lg:py-12">
       <div className="grid gap-6 border-b border-border pb-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
         <div className="min-w-0">

@@ -121,6 +121,41 @@ test("service slider advances automatically without playback controls", async ({
   await expect(panel.getByRole("heading", { name: "Office Networking & Wi-Fi Solutions in Lucknow", exact: true })).toBeVisible({ timeout: 7500 })
 })
 
+test("dark homepage sections share the dashboard navy canvas and the wave paints in view", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(base)
+  const nav = page.getByRole("navigation", { name: "Primary navigation" })
+  await nav.getByRole("button", { name: "Switch to dark mode" }).click()
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/)
+  const whyChoose = page.getByRole("region", { name: /Security and Networking Planned Around/ })
+  const canvas = whyChoose.locator("canvas.home-wave")
+  await expect(page.locator("main")).toHaveCSS("background-color", "rgb(16, 23, 34)")
+  await expect(whyChoose).toHaveCSS("background-color", "rgb(16, 23, 34)")
+  await expect(whyChoose).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)")
+  await expect(page.locator("footer")).toHaveCSS("background-color", "rgb(16, 23, 34)")
+  await expect(canvas).toHaveAttribute("aria-hidden", "true")
+  await expect(canvas).toHaveCSS("pointer-events", "none")
+  expect(await canvas.getAttribute("data-rendered")).toBeNull()
+
+  await canvas.scrollIntoViewIfNeeded()
+  await expect(canvas).toHaveAttribute("data-rendered", "true")
+  const firstFrame = await canvas.evaluate(element => element.toDataURL())
+  await expect.poll(() => canvas.evaluate(element => element.toDataURL())).not.toBe(firstFrame)
+  await expect(whyChoose.getByRole("link", { name: "Professional Technical Support" })).toHaveAttribute("href", "/services/it-support-amc")
+})
+
+for (const mode of ["mobile", "reduced motion"]) {
+  test(`the wave uses its static backdrop with ${mode}`, async ({ page }) => {
+    await page.setViewportSize({ width: mode === "mobile" ? 390 : 1440, height: 900 })
+    if (mode === "reduced motion") await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.goto(base)
+    const canvas = page.locator("canvas.home-wave")
+    await canvas.scrollIntoViewIfNeeded()
+    expect(await canvas.getAttribute("data-rendered")).toBeNull()
+    await expect(canvas).toHaveCSS("background-size", "24px 24px")
+  })
+}
+
 test("desktop consultation motion loads on scroll and supports pausing", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   const videoRequests = []

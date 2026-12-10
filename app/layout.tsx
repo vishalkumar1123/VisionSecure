@@ -8,7 +8,6 @@ import GoogleAnalytics from "@/components/google-analytics"
 import ClarityProvider from "@/components/clarity"
 import Schema from "@/components/schema"
 import { FloatingSupport } from "@/components/floating-support"
-import { SiteLanguage } from "@/components/site-language"
 
 import "./globals.css"
 
@@ -66,7 +65,6 @@ export default function RootLayout({
       <ClarityProvider />
        <Schema />
          <Providers>
-          <SiteLanguage />
           {children}
           <FloatingSupport />
           <Toaster richColors position="top-right" />

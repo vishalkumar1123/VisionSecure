@@ -55,7 +55,7 @@ export function TestimonialsSection() {
   return (
     <section id="testimonials" className="relative py-24 lg:py-32 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5 dark:bg-none" />
       
       <div className="container mx-auto px-4 lg:px-8 relative z-10">
         {/* Section Header */}

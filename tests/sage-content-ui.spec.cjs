@@ -19,9 +19,3 @@ for(const width of [390,1440])test(`new answers and contextual blog handoff at $
  await page.getByRole('link',{name:'Discuss related requirements',exact:true}).click();await expect(page.locator('#contact-service')).toContainText('Networking Solutions')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
 })
-test('Hindi and English restore across carousel mutations',async({page})=>{
- await page.goto(base)
- await page.getByRole('button',{name:'Choose language: English or Hindi'}).click();await page.getByRole('menuitem',{name:/[\u0900-\u097f]/}).click();await expect(page.locator('html')).toHaveAttribute('lang','hi')
- await page.locator('#home').getByRole('button',{name:'Go to slide 2',exact:true}).click();await expect(page.locator('#home h1')).toContainText(/[\u0900-\u097f]/)
- await page.getByRole('button',{name:'Choose language: English or Hindi'}).click();await page.getByRole('menuitem',{name:'English',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','en');await expect(page.locator('#home h1')).toContainText('Security and networking')
-})
