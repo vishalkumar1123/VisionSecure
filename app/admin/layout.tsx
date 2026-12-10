@@ -96,7 +96,7 @@ export default function AdminLayout({
   return (
     <div className="admin-shell">
       <div className="mx-auto flex min-h-svh max-w-[1840px] gap-4 px-3 sm:px-5 lg:gap-5">
-        <div className="sticky top-4 mt-4 hidden h-[calc(100svh-2rem)] w-56 shrink-0 lg:block xl:w-60"><AdminSidebar /></div>
+        <div className="sticky top-4 mt-4 hidden h-[calc(100svh-2rem)] w-[4.5rem] shrink-0 lg:block"><AdminSidebar compact /></div>
         <main className="admin-main min-w-0 flex-1 py-3 sm:py-4">
           <div className="admin-toolbar mb-4 flex flex-wrap items-center gap-2 p-2 sm:gap-3 sm:px-3">
             <Sheet open={drawer} onOpenChange={setDrawer}>

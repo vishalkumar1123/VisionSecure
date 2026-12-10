@@ -6,7 +6,7 @@ const bundle=buildSync({stdin:{contents:'import React from "react";import {creat
 const lead={_id:"aabbcc",name:"Fixture Customer",phone:"9999999999",service:"CCTV",source:"Website",status:"New",createdAt:"2026-09-17T10:00:00Z",followUpDate:"2026-09-18T10:00:00Z",assignedTo:{name:"Fixture Sales"}}
 const fixture={displayName:"Test Admin",updatedAt:"2026-09-18T05:00:00Z",timezone:"Asia/Kolkata",days:30,errors:[],metrics:{total:12,converted:3,active:8,today:2,yesterday:0,due:1,overdue:2,attention:5,new:3,quotations:1,installations:1,conversionRate:25,pipeline:[{_id:"New",total:3}],services:[{_id:"CCTV",total:12}]},leads:Array.from({length:5},(_,i)=>({...lead,_id:String(i),name:`Customer ${i+1}`})),schedule:[lead],trend:{rows:[{date:"2026-09-18",label:"18 Sep",total:8}],current:8,previous:0,change:null},users:{total:4,active:3,roles:[{role:"admin",total:1},{role:"sales_executive",total:3}]},activity:[{_id:"a1",action:"LEAD_CREATED",status:"success",resourceType:"Lead",resourceId:"aabbcc",createdAt:"2026-09-18T05:00:00Z",userId:{name:"Fixture Actor"}}]}
 async function mount(page,data=fixture,theme="light"){
- await page.route("**/*",route=>{const url=new URL(route.request().url());if(url.pathname==="/api/admin/dashboard")return route.fulfill({json:data});if(url.pathname==="/api/admin/notifications")return route.fulfill({json:{items:[],unreadCount:0}});if(["/images/Visionsecuretech_logo.png","/images/logo.png"].includes(url.pathname))return route.fulfill({contentType:"image/png",body:fs.readFileSync("public"+url.pathname)});return route.fulfill({contentType:"text/html",body:'<html><body><div id="root"></div></body></html>'})})
+ await page.route("**/*",route=>{const url=new URL(route.request().url());if(url.pathname==="/api/admin/dashboard")return route.fulfill({json:data});if(url.pathname==="/api/admin/notifications")return route.fulfill({json:{items:[],unreadCount:0}});if(["/favicon.png","/images/Visionsecuretech_logo.png","/images/logo.png"].includes(url.pathname))return route.fulfill({contentType:"image/png",body:fs.readFileSync("public"+url.pathname)});return route.fulfill({contentType:"text/html",body:'<html><body><div id="root"></div></body></html>'})})
  await page.goto("http://dashboard.test");await page.evaluate(value=>localStorage.setItem("visionsecure-theme",value),theme)
  for(const file of fs.readdirSync(process.env.ADMIN_TEST_CSS_DIR||".next/static/chunks").filter(name=>name.endsWith(".css")))await page.addStyleTag({content:fs.readFileSync(path.join(process.env.ADMIN_TEST_CSS_DIR||".next/static/chunks",file),"utf8")})
  await page.addStyleTag({content:fs.readFileSync("app/admin/admin-glass.css","utf8")}); await page.addScriptTag({content:bundle});await expect(page.getByRole("heading",{name:/Test Admin/})).toBeVisible()
@@ -74,9 +74,36 @@ for(const width of [360,390])test(`mobile focus and navigation ${width}`,async({
  await page.keyboard.press("Escape");await expect(drawer).not.toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  await page.keyboard.press("Control+k");await expect(page.getByRole("textbox",{name:"Search leads"})).toBeFocused();await page.getByRole("textbox",{name:"Search leads"}).fill("CCTV & Office");await page.getByRole("button",{name:"Submit lead search"}).click();expect(page.url()).toContain("q=CCTV%20%26%20Office");
+ await page.getByRole("button",{name:"Open admin navigation"}).click();await drawer.getByRole("button",{name:"Close",exact:true}).click();await expect(drawer).not.toBeVisible();
  await page.getByRole("button",{name:"Open admin navigation"}).click();await drawer.getByRole("link",{name:"Leads",exact:true}).click();await expect(drawer).not.toBeVisible();
 
 });
+
+test("desktop icon rail opens grouped links and restores keyboard focus", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await mount(page)
+  const nav = page.getByRole("navigation", { name: "Management navigation" })
+  const dashboard = nav.getByRole("link", { name: "Dashboard", exact: true })
+  await expect(dashboard).toHaveAttribute("aria-current", "page")
+  await dashboard.hover()
+  await expect(page.getByRole("tooltip", { name: "Dashboard", exact: true })).toBeVisible()
+  await expect(nav.getByRole("link", { name: "Leads", exact: true })).toHaveAttribute("href", "/admin/leads")
+
+  const marketing = nav.getByRole("button", { name: "Website & Marketing", exact: true })
+  await marketing.focus()
+  await marketing.press("Enter")
+  const marketingMenu = page.getByRole("dialog", { name: "Website & Marketing", exact: true })
+  await expect(marketingMenu.getByRole("link", { name: "Site Performance" })).toHaveAttribute("href", "/admin/website-analytics/performance")
+  await page.keyboard.press("Escape")
+  await expect(marketingMenu).toBeHidden()
+  await expect(marketing).toBeFocused()
+
+  await nav.getByRole("button", { name: "Customer Center", exact: true }).click()
+  const customerMenu = page.getByRole("dialog", { name: "Customer Center", exact: true })
+  await expect(customerMenu.getByRole("link", { name: "Integrations" })).toHaveAttribute("href", "/admin/settings/integrations")
+  await customerMenu.getByRole("link", { name: "Inbox" }).click()
+  await expect(page).toHaveURL(/\/admin\/inbox$/)
+})
 
 
 test("one dashboard poll per interval and no hidden refresh",async({page})=>{
