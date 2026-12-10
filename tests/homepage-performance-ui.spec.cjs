@@ -121,6 +121,61 @@ test("service slider advances automatically without playback controls", async ({
   await expect(panel.getByRole("heading", { name: "Office Networking & Wi-Fi Solutions in Lucknow", exact: true })).toBeVisible({ timeout: 7500 })
 })
 
+test("desktop consultation motion loads on scroll and supports pausing", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const videoRequests = []
+  page.on("request", request => {
+    if (new URL(request.url()).pathname === "/images/consultation-background.mp4") videoRequests.push(request.url())
+  })
+  await page.goto(base)
+  const banner = page.getByRole("region", { name: "Ready to Secure Your Property?" })
+  const video = banner.locator("video")
+  expect(await video.getAttribute("src")).toBeNull()
+  expect(videoRequests).toHaveLength(0)
+  await banner.scrollIntoViewIfNeeded()
+
+  const pause = banner.getByRole("button", { name: "Pause background animation" })
+  const play = banner.getByRole("button", { name: "Play background animation" })
+  await expect(pause).toBeVisible({ timeout: 15_000 })
+  await expect.poll(() => video.evaluate(el => el.currentTime > 0 && el.videoWidth === 1280)).toBe(true)
+  expect(videoRequests.length).toBeGreaterThan(0)
+  await expect(banner.getByRole("link", { name: "Discuss Your Requirements" })).toHaveAttribute("href", "/contact")
+  await expect(banner.getByRole("link", { name: "Call Now" })).toHaveAttribute("href", "tel:+919872133840")
+  await expect(banner.getByRole("button", { name: "Open Consultation Form" })).toBeEnabled()
+
+  await pause.click()
+  await expect(play).toBeVisible()
+  expect(await video.evaluate(el => el.paused)).toBe(true)
+  await play.press("Enter")
+  await expect(pause).toBeVisible()
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }))
+  await expect.poll(() => video.evaluate(el => el.paused)).toBe(true)
+})
+
+for (const mode of ["mobile", "reduced motion", "data saver"]) {
+  test(`consultation motion uses only its poster with ${mode}`, async ({ page }) => {
+    await page.setViewportSize({ width: mode === "mobile" ? 390 : 1440, height: 900 })
+    if (mode === "reduced motion") await page.emulateMedia({ reducedMotion: "reduce" })
+    if (mode === "data saver") {
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, "connection", { value: Object.assign(new EventTarget(), { saveData: true }) })
+      })
+    }
+    const videoRequests = []
+    page.on("request", request => {
+      if (new URL(request.url()).pathname === "/images/consultation-background.mp4") videoRequests.push(request.url())
+    })
+    await page.goto(base)
+    const banner = page.getByRole("region", { name: "Ready to Secure Your Property?" })
+    await banner.scrollIntoViewIfNeeded()
+    await expect.poll(() => banner.locator("img").evaluate(img => img.complete && img.naturalWidth === 1280)).toBe(true)
+    expect(await banner.locator("video").getAttribute("src")).toBeNull()
+    expect(videoRequests).toHaveLength(0)
+    await expect(banner.getByRole("button", { name: /background animation/ })).toHaveCount(0)
+  })
+}
+
 test("Connect With Us uses accessible icon-only social links", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 })
   await page.goto(base)
