@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/seo"
+import { pageHeading, pageMetadata } from "@/lib/seo"
 // app/contact/page.tsx
 
 
@@ -20,7 +20,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <Navbar />
 
       {/* HERO SLIDER */}
-      <ContactHeroSlider />
+      <ContactHeroSlider heading={pageHeading("/contact") ?? "Contact VisionSecure"} />
 
       {/* CONTACT CONTENT */}
       <ContactPageContent initialService={initialService} />

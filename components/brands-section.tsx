@@ -47,7 +47,7 @@ export function BrandsSection() {
                   <div className="relative w-full h-full opacity-60 group-hover:opacity-100 grayscale group-hover:grayscale-0 transition-all duration-300">
                     <Image
                       src={brand.logoPath}
-                      alt={index < brands.length ? `${brand.name} logo` : ""}
+                      alt={index < brands.length ? `${brand.name} Logo` : ""}
                       fill
                       className="object-contain"
                       sizes="(max-width: 1024px) 144px, 176px"

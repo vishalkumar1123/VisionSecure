@@ -32,9 +32,10 @@ export function ServicesSection() {
             {services.filter(service => service.category === category).map(service => {
               const Icon = service.icon
               const [description, label] = copy[service.slug]
-              return <Link key={service.slug} href={`/services/${service.slug}`} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:-translate-y-1 hover:border-primary/70 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                <div className="relative h-40 overflow-hidden"><Image src={service.image} alt={`${service.title} illustration`} fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" className="object-cover transition group-hover:scale-[1.03]" /></div>
-                <div className="flex flex-1 flex-col p-5"><Icon className="mb-3 h-6 w-6 text-brand-green" aria-hidden="true" /><h4 className="font-display text-lg font-bold text-foreground">{service.title}</h4><p className="mb-5 mt-3 text-sm leading-6 text-muted-foreground">{description}</p><span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-brand-ink">{label}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></span></div>
+              const labelId = `home-service-link-${service.slug}`
+              return <Link key={service.slug} href={`/services/${service.slug}`} aria-labelledby={labelId} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:-translate-y-1 hover:border-primary/70 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                <div className="relative h-40 overflow-hidden"><Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" className="object-cover transition group-hover:scale-[1.03]" /></div>
+                <div className="flex flex-1 flex-col p-5"><Icon className="mb-3 h-6 w-6 text-brand-green" aria-hidden="true" /><h4 className="font-display text-lg font-bold text-foreground">{service.title}</h4><p className="mb-5 mt-3 text-sm leading-6 text-muted-foreground">{description}</p><span id={labelId} className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-brand-ink">{label}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></span></div>
               </Link>
             })}
           </div>

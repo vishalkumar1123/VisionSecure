@@ -8,7 +8,7 @@ test.beforeEach(async({page})=>{
 test('service handoff, optional email, full address, failure retention, saved event only after success',async({page})=>{
  let payload;let fail=true
  await page.route('**/api/leads',async route=>{payload=route.request().postDataJSON();await route.fulfill({status:fail?429:200,contentType:'application/json',body:JSON.stringify(fail?{success:false,error:'Please retry shortly'}:{success:true,leadId:'fixture'})})})
- await page.goto(base+'/services/cctv-surveillance');await expect(page.locator('h1')).toHaveText('CCTV camera installation in Lucknow')
+ await page.goto(base+'/services/cctv-surveillance');await expect(page.locator('h1')).toHaveText('CCTV Camera Installation In Lucknow')
  await page.locator('a[href^="/contact?service="]').first().click()
  await expect(page.locator('#contact-service')).toContainText('CCTV Surveillance');await expect(page.locator('#contact-budget')).toHaveCount(0);await expect(page.locator('#contact-locality')).toHaveCount(0)
  await page.locator('#contact-name').fill('Browser fixture');await page.locator('#contact-phone').fill('9876543210');await page.locator('#contact-address').fill('House 9, Fixture Road, Lucknow 226001')
@@ -20,12 +20,12 @@ test('service handoff, optional email, full address, failure retention, saved ev
 })
 test('mobile menu, headings and no horizontal overflow',async({page})=>{
  await page.setViewportSize({width:375,height:812});await page.goto(base+'/contact')
- await expect(page.locator('h1')).toHaveText('Contact VisionSecure in Lucknow')
+ await expect(page.locator('h1')).toHaveText('Contact VisionSecure In Lucknow')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
  await expect.poll(()=>page.locator('h1').evaluate(el=>{for(let node=el;node;node=node.parentElement){if(Number(getComputedStyle(node).opacity)<0.99)return false}return true})).toBe(true)
  await page.screenshot({path:'test-results/seo-contact-mobile.png',animations:'disabled'})
  await page.getByRole('button',{name:'Open menu',exact:true}).click();await expect(page.getByRole('button',{name:'Close menu',exact:true})).toHaveAttribute('aria-expanded','true');await page.getByRole('button',{name:'Close menu',exact:true}).click()
- await page.goto(base+'/');await expect(page.locator('h1')).toHaveText('Security, Networking & Smart Solutions in Lucknow')
+ await page.goto(base+'/');await expect(page.locator('h1')).toHaveText('Security, Networking & Smart Solutions In Lucknow')
 })
 test('home callback succeeds without email or popup, analytics failure isolated',async({page})=>{
  await page.route('**/api/leads',route=>route.fulfill({status:200,contentType:'application/json',body:'{"success":true,"leadId":"fixture"}'}))

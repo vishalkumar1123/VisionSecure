@@ -25,28 +25,32 @@ const slides = [
     subtitle:
       "Contact us about CCTV installation, biometric attendance, networking or the smart security system you need in Lucknow.",
     image: "/images/Essl_Biom.png",
+    imageAlt: "",
   },
   {
     title: "Discuss Your Installation",
     subtitle:
       "Share your property type, site address and what you want to monitor so we can discuss the installation and whether an assessment is needed.",
     image: "/images/cctv-cameras-and-recorder.webp",
+    imageAlt: "Indoor & Outdoor CCTV Camera Models",
   },
   {
     title: "Maintenance & Support Enquiries",
     subtitle:
       "Tell us which equipment needs attention and what problem you’re seeing. We can discuss troubleshooting, upgrades or a maintenance plan.",
     image: "/images/AMC.png",
+    imageAlt: "CCTV Maintenance Graphic With A Technician & Security Camera",
   },
   {
     title: "Advanced Smart Security Systems",
     subtitle:
       "Tell us which doors or devices you want to manage and what you already have so we can discuss compatible options.",
     image: "/images/service-automation.jpg",
+    imageAlt: "Person Using A Tablet Beside A Wall-Mounted Smart Home Control Panel",
   },
 ]
 
-export function ContactHeroSlider() {
+export function ContactHeroSlider({ heading }: { heading: string }) {
   const [currentSlide, setCurrentSlide] = useState(0)
 
   useEffect(() => {
@@ -84,7 +88,7 @@ export function ContactHeroSlider() {
         >
           <Image
             src={slides[currentSlide].image}
-            alt={slides[currentSlide].title}
+            alt={slides[currentSlide].imageAlt ?? slides[currentSlide].title}
             fill
             sizes="100vw"
             loading="eager"
@@ -116,7 +120,7 @@ export function ContactHeroSlider() {
 
               {/* HEADING */}
               <h1 className="text-4xl font-black tracking-tight text-foreground sm:text-5xl lg:text-7xl leading-[1.1] text-balance">
-                Contact VisionSecure in Lucknow
+                {heading}
               </h1>
 
               {/* SUBTITLE */}

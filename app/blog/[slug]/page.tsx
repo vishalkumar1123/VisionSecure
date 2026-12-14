@@ -98,16 +98,21 @@ export default async function BlogDetail({ params }: Props) {
       <div className="container mx-auto px-4 max-w-4xl">
         
         {/* BIG HERO IMAGE: Placed outside the split column to take full elegant layout width */}
-        <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden shadow-2xl border border-border/40 mb-12 bg-muted">
-          <Image 
-            src={blog.image || "/placeholder.svg"} 
-            alt={blog.title} 
-            fill 
-            priority
-            sizes="(max-width: 960px) 100vw, 960px"
-            className="object-cover transition-transform duration-500 hover:scale-[1.01]" 
-          />
-        </div>
+        <figure className="mb-12">
+          <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden shadow-2xl border border-border/40 bg-muted">
+            <Image
+              src={blog.image || "/placeholder.svg"}
+              alt={blog.imageAlt}
+              fill
+              priority
+              sizes="(max-width: 960px) 100vw, 960px"
+              className="object-cover transition-transform duration-500 hover:scale-[1.01]"
+            />
+          </div>
+          {blog.imageCaption && (
+            <figcaption className="mt-4 text-sm text-muted-foreground">{blog.imageCaption}</figcaption>
+          )}
+        </figure>
 
         {/* Split Grid for Content and Sticky Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">

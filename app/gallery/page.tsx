@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/seo"
+import { pageHeading, pageMetadata } from "@/lib/seo"
 // app/gallery/page.tsx
 
 
@@ -18,7 +18,7 @@ export default function GalleryPage() {
       <Navbar />
 
       {/* HERO SLIDER */}
-      <GalleryHeroSlider />
+      <GalleryHeroSlider heading={pageHeading("/gallery") ?? "Gallery"} />
 
       {/* GALLERY CONTENT */}
       <GalleryPageContent />

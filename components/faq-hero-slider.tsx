@@ -27,6 +27,7 @@ const slides = [
       "Get answers to common questions about CCTV installation, biometric attendance, networking, quotations and AMC services.",
 
     image: "/images/hero-faq.jpg",
+    imageAlt: "",
   },
 
   {
@@ -54,7 +55,7 @@ const slides = [
   },
 ]
 
-export function FAQHeroSlider() {
+export function FAQHeroSlider({ heading }: { heading: string }) {
   const [currentSlide, setCurrentSlide] = useState(0)
 
   useEffect(() => {
@@ -94,7 +95,7 @@ export function FAQHeroSlider() {
 
           <Image
             src={slides[currentSlide].image}
-            alt={slides[currentSlide].title}
+            alt={slides[currentSlide].imageAlt ?? slides[currentSlide].title}
             fill
             sizes="100vw"
             loading="eager"
@@ -133,7 +134,7 @@ export function FAQHeroSlider() {
             {/* HEADING */}
             <h1 className="text-4xl font-extrabold leading-tight text-foreground sm:text-5xl lg:text-7xl">
 
-              Security installation and maintenance FAQs
+              {heading}
 
             </h1>
 
@@ -237,6 +238,8 @@ export function FAQHeroSlider() {
 
       {/* LEFT BUTTON */}
       <button
+        type="button"
+        aria-label="Previous Slide"
         onClick={prevSlide}
         className="absolute left-5 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/40 text-foreground backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-primary-foreground"
       >
@@ -245,6 +248,8 @@ export function FAQHeroSlider() {
 
       {/* RIGHT BUTTON */}
       <button
+        type="button"
+        aria-label="Next Slide"
         onClick={nextSlide}
         className="absolute right-5 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/40 text-foreground backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-primary-foreground"
       >
@@ -257,6 +262,9 @@ export function FAQHeroSlider() {
         {slides.map((_, index) => (
           <button
             key={index}
+            type="button"
+            aria-label={`Go to slide ${index + 1}`}
+            aria-current={currentSlide === index ? "true" : undefined}
             onClick={() => setCurrentSlide(index)}
             className={`transition-all duration-300 ${
               currentSlide === index

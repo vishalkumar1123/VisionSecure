@@ -4,6 +4,8 @@ export interface BlogPost {
   title: string
   excerpt: string
   image: string
+  imageAlt: string
+  imageCaption?: string
   category: string
   date: string
   readTime: string
@@ -20,6 +22,7 @@ export const blogPosts: BlogPost[] = [
     title: "How to Choose the Right CCTV Camera for Your Home",
     excerpt: "Choose CCTV cameras around coverage, lighting, recording storage, power and secure remote access for your home or office.",
     image: "/images/cctv-cameras-and-recorder.webp",
+    imageAlt: "Indoor & Outdoor CCTV Camera Models",
     category: "CCTV",
     date: "March 15, 2024",
     readTime: "7 min read",
@@ -82,6 +85,7 @@ The [Axis image-usability guidance](https://whitepapers.axis.com/en-us/quality-w
     title: "Biometric Attendance vs Manual Attendance: Which is Better?",
     excerpt: "Compare the pros and cons of biometric and manual attendance systems for your office or school.",
     image: "/images/EsslBio.png",
+    imageAlt: "Two Biometric Attendance Terminals With Display Screens",
     category: "Biometric",
     date: "March 10, 2024",
     readTime: "6 min read",
@@ -142,6 +146,7 @@ If you are planning an installation, share your staff count, shifts and reportin
     title: "Practical Home Automation Features for Your Home",
     excerpt: "Compare smart lighting, door locks and video door phones. Check wiring, device compatibility and backup access before choosing controls.",
     image: "/images/service-automation.jpg",
+    imageAlt: "Person Using A Tablet Beside A Wall-Mounted Smart Home Control Panel",
     category: "Automation",
     date: "March 5, 2024",
     readTime: "6 min read",
@@ -172,6 +177,7 @@ For an existing home, share the switches, wiring and devices you want to keep. F
     title: "Understanding IP vs Analog CCTV Systems",
     excerpt: "Learn the key differences between IP and analog cameras to make an informed decision for your security setup.",
     image: "/images/IP_Camera_blog.png",
+    imageAlt: "Outdoor Security Camera Mounted On A Fence Post",
     category: "CCTV",
     date: "February 28, 2024",
     readTime: "7 min read",
@@ -214,6 +220,8 @@ For an upgrade, list your existing cameras, recorder model and cable types. Our 
     title: "Fire Safety Tips for Commercial Buildings",
     excerpt: "Essential fire safety measures, monitoring architectures, and emergency equipment every commercial facility should deploy.",
     image: "/images/fire_smoke_blog.png",
+    imageAlt: "Ceiling-Mounted Detector With Visible Smoke",
+    imageCaption: "Illustration of smoke near a ceiling-mounted detector.",
     category: "Fire Safety",
     date: "February 20, 2024",
     readTime: "5 min read",
@@ -249,6 +257,7 @@ For general workplace notifications, review our [Emergency Alarm Systems](/servi
     title: "Benefits of Access Control Systems for Offices",
     excerpt: "Why modern offices are switching from traditional physical locks to smart electronic access control hardware layouts.",
     image: "/images/EsslDoor_Lock.png",
+    imageAlt: "Black Keypad Door Lock",
     category: "Access Control",
     date: "February 15, 2024",
     readTime: "5 min read",
@@ -290,6 +299,7 @@ When comparing an [Access Control System](/services/access-control-system) for y
     title: "The Complete Guide to Structured Network Cabling and Server Room Setup",
     excerpt: "Plan office LAN points, cable routes, rack capacity, power and ventilation, with agreed testing and handover requirements.",
     image: "/images/service-networking.jpg", // Make sure to place your asset image here
+    imageAlt: "Server Rack With Blue & Yellow Network Cables",
     category: "Networking",
     date: "March 1, 2024",
     readTime: "8 min read",

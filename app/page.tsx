@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { pageMetadata } from "@/lib/seo"
+import { pageHeading, pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata("/")
 import { Navbar } from "@/components/navbar"
 import { HeroSlider } from "@/components/hero-slider"
@@ -20,7 +20,7 @@ export default function Home() {
     <main className="min-h-screen bg-background">
       <a href="#home" className="sr-only fixed left-4 top-4 z-[10000] rounded-lg bg-background p-3 text-foreground focus:not-sr-only">Skip to main content</a>
       <Navbar />
-      <HeroSlider />
+      <HeroSlider heading={pageHeading("/") ?? "VisionSecure Smart Technologies"} />
       <TrustSection />
       <ServicesSection />
       <section className="page-container pb-16 text-center [&>p]:mx-auto [&>p]:max-w-4xl" aria-labelledby="planning-heading">

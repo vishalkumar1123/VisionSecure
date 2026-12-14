@@ -58,7 +58,7 @@ const slides = [
   },
 ]
 
-export function BlogHeroSlider() {
+export function BlogHeroSlider({ heading }: { heading: string }) {
   const [currentSlide, setCurrentSlide] = useState(0)
 
   useEffect(() => {
@@ -98,7 +98,7 @@ export function BlogHeroSlider() {
 
           <Image
             src={slides[currentSlide].image}
-            alt={slides[currentSlide].title}
+            alt={currentSlide === 0 ? "" : slides[currentSlide].title}
             fill
             sizes="100vw"
             loading="eager"
@@ -137,7 +137,7 @@ export function BlogHeroSlider() {
             {/* TITLE */}
             <h1 className="text-4xl font-extrabold leading-tight text-foreground sm:text-5xl lg:text-7xl">
 
-              Security and networking guides
+              {heading}
 
             </h1>
 
@@ -241,6 +241,8 @@ export function BlogHeroSlider() {
 
       {/* LEFT BUTTON */}
       <button
+        type="button"
+        aria-label="Previous slide"
         onClick={prevSlide}
         className="absolute left-5 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/40 text-foreground backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-primary-foreground"
       >
@@ -249,6 +251,8 @@ export function BlogHeroSlider() {
 
       {/* RIGHT BUTTON */}
       <button
+        type="button"
+        aria-label="Next slide"
         onClick={nextSlide}
         className="absolute right-5 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/40 text-foreground backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-primary-foreground"
       >
@@ -258,9 +262,12 @@ export function BlogHeroSlider() {
       {/* DOTS */}
       <div className="absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 gap-3">
 
-        {slides.map((_, index) => (
+        {slides.map((slide, index) => (
           <button
-            key={index}
+            key={slide.title}
+            type="button"
+            aria-label={`Show slide: ${slide.title}`}
+            aria-current={currentSlide === index ? "true" : undefined}
             onClick={() => setCurrentSlide(index)}
             className={`transition-all duration-300 ${
               currentSlide === index

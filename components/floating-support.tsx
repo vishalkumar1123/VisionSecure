@@ -226,7 +226,7 @@ export function FloatingSupport() {
 
     <div className="flex flex-col items-center gap-3">
       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg shadow-green-500/30 transition hover:scale-105 hover:bg-accent motion-reduce:transition-none"><FaWhatsapp className="h-7 w-7" /></a>
-      <button type="button" onClick={() => setOpen(value => !value)} aria-label={open ? "Close VisionSecure AI" : "Ask VisionSecure AI"} title="Ask VisionSecure AI" aria-expanded={open} className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 transition hover:scale-105 hover:bg-primary/90 motion-reduce:transition-none"><Image src="/images/Vision.png" alt="VisionSecure" width={44} height={44} className="h-11 w-11 rounded-full bg-white object-contain p-1" /></button>
+      <button type="button" onClick={() => setOpen(value => !value)} aria-label={open ? "Close VisionSecure AI" : "Ask VisionSecure AI"} title="Ask VisionSecure AI" aria-expanded={open} className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 transition hover:scale-105 hover:bg-primary/90 motion-reduce:transition-none"><Image src="/images/Vision.png" alt="" width={44} height={44} className="h-11 w-11 rounded-full bg-white object-contain p-1" /></button>
     </div>
   </div>
 }

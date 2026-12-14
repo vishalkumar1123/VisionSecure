@@ -73,7 +73,7 @@ export function ServicesPageContent() {
                       <div className="relative aspect-[16/9] overflow-hidden">
                         <Image
                           src={service.image}
-                          alt={`${service.title} installation and technology solution`}
+                          alt={service.imageAlt}
                           fill
                           sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
                           className="object-cover transition duration-500 group-hover:scale-105"

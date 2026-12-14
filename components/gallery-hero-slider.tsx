@@ -25,8 +25,9 @@ const slides = [
   {
     title: "Our Security Installation Gallery",
     subtitle:
-      "Explore our premium CCTV, biometric, networking, fire alarm, and smart automation projects installed across homes, offices, schools, hospitals, and industries.",
+      "Explore CCTV, biometric, networking, alarm, and smart automation systems for homes and workplaces.",
     image: "/images/project-1.jpg",
+    imageAlt: "Glass Office Building With Security Cameras Near The Roof",
   },
 
   {
@@ -58,7 +59,7 @@ const slides = [
     },
 ]
 
-export function GalleryHeroSlider() {
+export function GalleryHeroSlider({ heading }: { heading: string }) {
   const [currentSlide, setCurrentSlide] = useState(0)
 
   useEffect(() => {
@@ -97,7 +98,7 @@ export function GalleryHeroSlider() {
         >
           <Image
             src={slides[currentSlide].image}
-            alt={slides[currentSlide].title}
+            alt={slides[currentSlide].imageAlt ?? slides[currentSlide].title}
             fill
             sizes="100vw"
             loading="eager"
@@ -136,7 +137,7 @@ export function GalleryHeroSlider() {
             {/* TITLE */}
             <h1 className="text-4xl font-extrabold leading-tight text-foreground sm:text-5xl lg:text-7xl">
 
-              Security and technology gallery
+              {heading}
 
             </h1>
 
@@ -212,7 +213,7 @@ export function GalleryHeroSlider() {
 
                   <ImageIcon className="h-4 w-4 text-status-pink" />
 
-                  Real Project Gallery
+                  Photos & Videos
 
                 </div>
 
@@ -240,6 +241,8 @@ export function GalleryHeroSlider() {
 
       {/* LEFT BUTTON */}
       <button
+        type="button"
+        aria-label="Previous gallery slide"
         onClick={prevSlide}
         className="absolute left-5 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/40 text-foreground backdrop-blur-md transition-all duration-300 hover:bg-primary"
       >
@@ -248,6 +251,8 @@ export function GalleryHeroSlider() {
 
       {/* RIGHT BUTTON */}
       <button
+        type="button"
+        aria-label="Next gallery slide"
         onClick={nextSlide}
         className="absolute right-5 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/40 text-foreground backdrop-blur-md transition-all duration-300 hover:bg-primary"
       >
@@ -260,6 +265,9 @@ export function GalleryHeroSlider() {
         {slides.map((_, index) => (
           <button
             key={index}
+            type="button"
+            aria-label={`Show gallery slide ${index + 1}`}
+            aria-current={currentSlide === index ? "true" : undefined}
             onClick={() => setCurrentSlide(index)}
             className={`transition-all duration-300 ${
               currentSlide === index

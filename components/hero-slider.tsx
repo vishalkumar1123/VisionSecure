@@ -13,7 +13,7 @@ import {
 } from "@/lib/hero-styles"
 import { cn } from "@/lib/utils"
 
-export function HeroSlider() {
+export function HeroSlider({ heading }: { heading: string }) {
   const [current, setCurrent] = useState(0)
   const [ready, setReady] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
@@ -40,7 +40,7 @@ export function HeroSlider() {
 
   return (
     <section id="home" onPointerDownCapture={() => setKeyboardFocused(false)} onFocusCapture={event => setKeyboardFocused((event.target as HTMLElement).matches(":focus-visible"))} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setKeyboardFocused(false) }} tabIndex={-1} aria-labelledby="home-heading" className="relative isolate overflow-hidden bg-[#061b32] pt-[72px] text-white">
-      <h1 id="home-heading" className="relative z-10 border-y border-white/20 bg-[#061b32] px-4 py-4 text-center font-display text-lg font-bold sm:text-xl lg:text-2xl">Security, Networking &amp; Smart Solutions in Lucknow</h1>
+      <h1 id="home-heading" className="relative z-10 border-y border-white/20 bg-[#061b32] px-4 py-4 text-center font-display text-lg font-bold sm:text-xl lg:text-2xl">{heading}</h1>
       <div className="relative min-h-[650px]">
         {homeSlides.map((item, index) => (
           <div key={item.slug} aria-hidden={background !== index} className={cn("absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none", background === index ? "z-[1] opacity-100" : "pointer-events-none opacity-0")}>

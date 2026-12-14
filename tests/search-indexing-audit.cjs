@@ -82,7 +82,7 @@ async function main() {
     assert.equal(info.h1.length, 1, route)
     if (route === "/") {
       assert.equal(info.title?.replaceAll("&amp;", "&"), "Security & Networking in Lucknow | VisionSecure")
-      assert.deepEqual(info.h1, ["Security, Networking & Smart Solutions in Lucknow"])
+      assert.deepEqual(info.h1, ["Security, Networking & Smart Solutions In Lucknow"])
     }
     publicPages.push({ route, status, ...info, xRobots, sitemap: true, googleIndexStatus: "Not verified" })
   }

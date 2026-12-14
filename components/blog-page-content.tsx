@@ -123,7 +123,7 @@ export default function BlogPageContent() {
               <div className="relative aspect-[4/3] lg:aspect-auto overflow-hidden">
                 <Image
                   src={featuredPost.image || "/placeholder.svg"}
-                  alt={featuredPost.title}
+                  alt=""
                   fill
                   sizes="(min-width: 96rem) 719px, (min-width: 80rem) 591px, (min-width: 64rem) 463px, (min-width: 48rem) 734px, (min-width: 40rem) 606px, calc(100vw - 34px)"
                   priority
@@ -181,7 +181,7 @@ export default function BlogPageContent() {
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
                   src={post.image || "/placeholder.svg"}
-                  alt={post.title}
+                  alt=""
                   fill
                   sizes="(min-width: 96rem) 468px, (min-width: 80rem) 382px, (min-width: 64rem) 297px, (min-width: 48rem) 350px, (min-width: 40rem) 606px, calc(100vw - 34px)"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

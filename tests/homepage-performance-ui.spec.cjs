@@ -81,7 +81,7 @@ test("homepage planning and footer use distinct labels and clean service URLs", 
 
 test("four service slides retain matching content and destinations", async ({ page }) => {
   await page.goto(base)
-  for (const [label, headline, slug] of [["CCTV", "CCTV Camera Installation in Lucknow", "cctv-surveillance"], ["Networking", "Office Networking & Wi-Fi Solutions in Lucknow", "networking-solutions"], ["Home Automation", "Home Automation Installation in Lucknow", "home-automation"], ["Attendance", "Biometric Attendance System Installation in Lucknow", "biometric-attendance"]]) {
+  for (const [label, headline, slug] of [["CCTV", "CCTV Camera Installation In Lucknow", "cctv-surveillance"], ["Networking", "Office Networking & Wi-Fi Solutions In Lucknow", "networking-solutions"], ["Home Automation", "Home Automation Installation In Lucknow", "home-automation"], ["Attendance", "Biometric Attendance System Installation In Lucknow", "biometric-attendance"]]) {
     await page.getByRole("button", { name: label, exact: true }).click()
     const panel = page.locator("#home-service-panel")
     await expect(panel.getByRole("heading", { name: headline, exact: true })).toBeVisible()
@@ -116,9 +116,9 @@ test("first hero is eager and unselected backgrounds wait for their slide", asyn
 test("service slider advances automatically without playback controls", async ({ page }) => {
   await page.goto(base)
   const panel = page.locator("#home-service-panel")
-  await expect(panel.getByRole("heading", { name: "CCTV Camera Installation in Lucknow", exact: true })).toBeVisible()
+  await expect(panel.getByRole("heading", { name: "CCTV Camera Installation In Lucknow", exact: true })).toBeVisible()
   await expect(page.locator("#home").getByRole("button", { name: /previous|next|play|pause/i })).toHaveCount(0)
-  await expect(panel.getByRole("heading", { name: "Office Networking & Wi-Fi Solutions in Lucknow", exact: true })).toBeVisible({ timeout: 7500 })
+  await expect(panel.getByRole("heading", { name: "Office Networking & Wi-Fi Solutions In Lucknow", exact: true })).toBeVisible({ timeout: 7500 })
 })
 
 test("dark homepage sections share the dashboard navy canvas and the wave paints in view", async ({ page }) => {

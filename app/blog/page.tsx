@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/seo"
+import { pageHeading, pageMetadata } from "@/lib/seo"
 // app/blog/page.tsx
 
 
@@ -18,7 +18,7 @@ export default function BlogPage() {
       <Navbar />
 
       {/* HERO SLIDER */}
-      <BlogHeroSlider />
+      <BlogHeroSlider heading={pageHeading("/blog") ?? "Blog"} />
 
       {/* BLOG CONTENT */}
       <BlogPageContent />

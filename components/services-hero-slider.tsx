@@ -21,6 +21,7 @@ const slides = [
     subtitle:
       "Protect your home, office, warehouse, school, and commercial property with smart AI-powered CCTV surveillance systems and remote monitoring solutions.",
     image: "/images/cctv-camera-system.webp",
+    imageAlt: "",
   },
 
   {
@@ -35,6 +36,7 @@ const slides = [
     subtitle:
       "Plan door readers, locks and entry permissions around the people who need access.",
     image: "/images/service-access.jpg",
+    imageAlt: "Person Holding An Access Card To A Door Reader",
   },
 
   {
@@ -49,6 +51,7 @@ const slides = [
     subtitle:
       "Control lighting, curtains, climate, appliances, and security systems with advanced smart home automation.",
     image: "/images/Smart_home.png",
+    imageAlt: "Smart Home Diagram With Lighting, Security & Temperature Controls",
   },
 
   {
@@ -56,6 +59,7 @@ const slides = [
     subtitle:
       "HD video door phones with mobile connectivity, two-way communication, and smart entrance security.",
     image: "/images/VideoDoor_Bell.png",
+    imageAlt: "Video Doorbell & Indoor Monitor Showing A Visitor",
   },
 
   {
@@ -63,6 +67,7 @@ const slides = [
     subtitle:
       "Identify who needs to trigger an alert, where it should be heard or seen, and how it will be tested.",
     image: "/images/EmergencyAlarm.jpeg",
+    imageAlt: "Red Panic Alarm Button Beside An Alarm Sounder",
   },
 
   {
@@ -70,6 +75,7 @@ const slides = [
     subtitle:
       "Discuss the CCTV or IT equipment that needs maintenance and the checks to include in the agreed scope.",
     image: "/images/AMC.png",
+    imageAlt: "CCTV Maintenance Graphic With A Technician & Security Camera",
   },
 ]
 
@@ -114,7 +120,7 @@ export function ServicesHeroSlider() {
         >
           <Image
             src={slides[currentSlide].image}
-            alt={slides[currentSlide].title}
+            alt={slides[currentSlide].imageAlt ?? slides[currentSlide].title}
             fill
             sizes="100vw"
             loading="eager"
@@ -257,6 +263,8 @@ export function ServicesHeroSlider() {
 
       {/* Left Arrow */}
       <button
+        type="button"
+        aria-label="Previous Slide"
         onClick={prevSlide}
         className="absolute left-5 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/40 text-foreground backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-primary-foreground"
       >
@@ -265,6 +273,8 @@ export function ServicesHeroSlider() {
 
       {/* Right Arrow */}
       <button
+        type="button"
+        aria-label="Next Slide"
         onClick={nextSlide}
         className="absolute right-5 top-1/2 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/40 text-foreground backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-primary-foreground"
       >
@@ -277,6 +287,9 @@ export function ServicesHeroSlider() {
         {slides.map((_, index) => (
           <button
             key={index}
+            type="button"
+            aria-label={`Go to slide ${index + 1}`}
+            aria-current={currentSlide === index ? "true" : undefined}
             onClick={() => setCurrentSlide(index)}
             className={`transition-all duration-300 ${
               currentSlide === index

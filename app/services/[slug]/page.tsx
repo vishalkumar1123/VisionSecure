@@ -123,6 +123,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         heading={pageHeading(servicePath) ?? service.title}
         description={hero.description}
         image={service.image}
+        imageAlt={service.imageAlt}
         quoteHref={quoteHref}
         quoteLabel={hero.action}
       />
