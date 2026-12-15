@@ -19,7 +19,7 @@ type FaqCategory = {
   faqs: {
     question: string
     answer: string
-    link?: { href: string; label: string }
+    link?: { href: string; label: string; native?: boolean }
   }[]
 }
 
@@ -119,6 +119,7 @@ const faqCategories: FaqCategory[] = [
       {
         question: "How much does a 4-camera CCTV setup cost in Lucknow?",
         answer: "A 4-camera quote depends on the camera models, recording storage, cable routes and mounting conditions. Ask us to itemise the four cameras, a compatible DVR or NVR, storage, power, cables, connectors and installation. Share your property type, site location and proposed camera positions so we can confirm what the quote covers.",
+        link: { href: "/services/cctv-surveillance#cctv-quote-checklist", label: "See What’s Included in a Four-Camera Quote", native: true },
       },
       {
         question: "What is a good budget CCTV setup for a home or shop?",
@@ -255,22 +256,26 @@ export function FAQPageContent() {
                   {category.title}
                 </h2>
                 <div className="space-y-4">
-                  {category.faqs.map((faq) => (
-                    <details key={faq.question} name={`faq-${category.id}`} className="group rounded-2xl bg-card border border-border/50 open:border-accent/50">
-                      <summary className="cursor-pointer list-none rounded-2xl p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:p-6 [&::-webkit-details-marker]:hidden">
-                        <h3 className="flex items-center justify-between gap-4 font-medium text-foreground">
-                          {faq.question}
-                          <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-muted-foreground group-open:rotate-180 group-open:text-brand-green" />
-                        </h3>
-                      </summary>
-                      <p className="px-5 pb-5 text-muted-foreground leading-relaxed sm:px-6 sm:pb-6">
-                        {faq.answer}
-                        {faq.link && (
-                          <> <Link href={faq.link.href} className="font-semibold text-brand-green underline underline-offset-4">{faq.link.label}</Link>.</>
-                        )}
-                      </p>
-                    </details>
-                  ))}
+                  {category.faqs.map((faq) => {
+                    // The new checklist link uses native fragment navigation to move keyboard focus.
+                    const AnswerLink = faq.link?.native ? "a" : Link
+                    return (
+                      <details key={faq.question} name={`faq-${category.id}`} className="group rounded-2xl bg-card border border-border/50 open:border-accent/50">
+                        <summary className="cursor-pointer list-none rounded-2xl p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:p-6 [&::-webkit-details-marker]:hidden">
+                          <h3 className="flex items-center justify-between gap-4 font-medium text-foreground">
+                            {faq.question}
+                            <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-muted-foreground group-open:rotate-180 group-open:text-brand-green" />
+                          </h3>
+                        </summary>
+                        <p className="px-5 pb-5 text-muted-foreground leading-relaxed sm:px-6 sm:pb-6">
+                          {faq.answer}
+                          {faq.link && (
+                            <> <AnswerLink href={faq.link.href} className="font-semibold text-brand-green underline underline-offset-4">{faq.link.label}</AnswerLink>.</>
+                          )}
+                        </p>
+                      </details>
+                    )
+                  })}
                 </div>
               </section>
             ))}

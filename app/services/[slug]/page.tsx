@@ -21,7 +21,7 @@ const priorityScopes: Partial<Record<string, { heading: string; introduction: st
   "cctv-surveillance": {
     heading: "What’s included in a CCTV installation?",
     introduction: "For a Lucknow home, shop or office, the written quote confirms the camera positions, cable routes, recording storage and any supported mobile viewing setup.",
-    quoteInputs: "For a quote, share your locality, property type, areas you want to cover and how long you need recordings kept. Include the model of any recorder you want to keep.",
+    quoteInputs: "Share your Lucknow locality, property type, areas to monitor and how long you need to keep recordings. Include the models of any cameras or recorder you want to keep.",
   },
   "networking-solutions": {
     heading: "What You Get With an Office LAN Installation",
@@ -61,8 +61,8 @@ const selectionHeadings: Partial<Record<string, string>> = {
 const quoteGuides: Partial<Record<string, { heading: string; factors: string; checks: string }>> = {
   "cctv-surveillance": {
     heading: "What Affects CCTV Installation Cost in Lucknow?",
-    factors: "The quote depends on the number and type of cameras, the length and route of each cable, and how long you need to keep recordings. Outdoor mounting or working at height can add installation work. Ask whether you can reuse an existing recorder and whether compatible remote viewing setup is included.",
-    checks: "For example, a shop covering its entrance and till may need shorter cable runs and less storage than a site monitoring a yard and several entrances. Ask for an itemised quote so you can compare equipment, installation, recording storage and app setup.",
+    factors: "The quote depends on the cameras you choose, how long you need to keep recordings, cable routes and access to the mounting points. Outdoor mounting or working at height can add installation work.",
+    checks: "A shop covering its entrance and till may need shorter cable runs and less storage than a site monitoring a yard and several entrances.",
   },
   "it-support-amc": {
     heading: "Agreeing your maintenance scope",
@@ -98,6 +98,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const servicePath = `/services/${service.slug}`
   const quoteHref = `/contact?service=${service.slug}`
   const hero = serviceHeroCopy[service.slug]
+  const cctv = service.slug === "cctv-surveillance"
   const attendance = service.slug === "biometric-attendance"
   const details = serviceContent[service.slug]
   const scope = priorityScopes[service.slug]
@@ -146,7 +147,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <div>
           <h2 id="service-scope-heading" className="font-display text-3xl font-bold">{scope?.heading ?? "What’s included"}</h2>
           <p className="mt-4 leading-7 text-muted-foreground">{scope?.introduction ?? service.summary}</p>
-          <p className="mt-3 leading-7 text-muted-foreground">{scope?.quoteInputs ?? `Typical sites: ${service.applications.join(", ").toLowerCase()}.`}</p>
+          {!cctv && <p className="mt-3 leading-7 text-muted-foreground">{scope?.quoteInputs ?? `Typical sites: ${service.applications.join(", ").toLowerCase()}.`}</p>}
           {attendance && <ServicePlanningLinks slug={service.slug} />}
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -212,6 +213,23 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         {!scope && <p className="mt-4 leading-7 text-muted-foreground">Start with {service.solutions.join(", ").toLowerCase()}. For {service.applications.join(", ").toLowerCase()}, confirm the number of devices or points, existing equipment and cable routes before selecting a system.</p>}
         <p className="mt-4 leading-7 text-muted-foreground">{quoteGuide?.factors ?? "Ask for an itemised scope covering equipment, installation, configuration, testing and handover. Cost depends on site size, device capacity, cable lengths, access and compatibility. Confirm civil work, internet subscriptions, software licences, replacement parts and recurring charges separately where applicable."}</p>
         <p className="mt-4 leading-7 text-muted-foreground">{quoteGuide?.checks ?? "Warranty depends on the selected equipment and written quotation. Agree maintenance visits, covered systems, exclusions and support terms before approving an AMC; no response time or replacement cover is assumed."}</p>
+        {cctv && (
+          <div className="mt-8 rounded-xl border border-border bg-card p-5 sm:p-6">
+            <h3 id="cctv-quote-checklist" tabIndex={-1} className="scroll-mt-24 text-xl font-semibold">
+              What’s Included in a Four-Camera CCTV Quote?
+            </h3>
+            <p className="mt-3 leading-7 text-muted-foreground">Ask for each item in writing and check which work will be quoted separately.</p>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-muted-foreground">
+              <li><strong>Cameras and recorder</strong> — four camera models and a compatible DVR or NVR, including any equipment you plan to reuse.</li>
+              <li><strong>Recording storage</strong> — drive capacity and estimated recording days at the agreed settings.</li>
+              <li><strong>Cabling and power</strong> — cable lengths, connectors, power supplies and any extra points needed.</li>
+              <li><strong>Mounting, fitting and testing</strong> — camera positions, access for fitting, and checks for each camera view and recorded playback.</li>
+              <li><strong>Mobile viewing</strong> — whether compatible app setup and handover are included or quoted as an option.</li>
+            </ul>
+            <h4 className="mt-6 font-semibold">What to Share for a Quote</h4>
+            <p className="mt-2 leading-7 text-muted-foreground">{scope?.quoteInputs}</p>
+          </div>
+        )}
       </section>
       {serviceBuyerGuides[service.slug] && (
         <section className="page-container section-space" aria-labelledby="buyer-guide-heading">
@@ -248,7 +266,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 </details>
               ))}
             </div>
-            {(attendance || service.slug === "cctv-surveillance") && (
+            {(attendance || cctv) && (
               <Link href="/faq" className="mt-5 inline-flex font-semibold text-brand-green underline underline-offset-4">Read more security and installation FAQs</Link>
             )}
           </div>
