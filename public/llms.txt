@@ -1,0 +1,24 @@
+# VisionSecure Smart Technologies
+
+> VisionSecure Smart Technologies provides CCTV, networking, biometric attendance, access control, and IT support services in Lucknow, Uttar Pradesh, India.
+
+## Services
+
+- [All services](https://visionsecuretech.in/services): Overview of security systems, networking, and smart technology services.
+- [CCTV installation in Lucknow](https://visionsecuretech.in/services/cctv-surveillance): Camera selection, cabling, recording storage, quote factors and handover.
+- [Office LAN and structured cabling](https://visionsecuretech.in/services/networking-solutions): Network cabling and wired office connectivity.
+- [Wi-Fi and mesh networking](https://visionsecuretech.in/services/wifi-mesh-networking): Wi-Fi coverage and wireless network planning.
+- [Biometric attendance systems](https://visionsecuretech.in/services/biometric-attendance): Fingerprint and face recognition attendance, enrolment and reporting.
+- [Access control systems](https://visionsecuretech.in/services/access-control-system): Door access management and equipment selection.
+- [IT support and annual maintenance](https://visionsecuretech.in/services/it-support-amc): CCTV maintenance and IT support scope.
+
+## Business and enquiry information
+
+- [About VisionSecure](https://visionsecuretech.in/about): Business background and service focus.
+- [Frequently asked questions](https://visionsecuretech.in/faq): Installation, equipment, support and quote questions.
+- [Contact and request a quote](https://visionsecuretech.in/contact): Official contact details and enquiry form.
+
+## Optional
+
+- [Site home](https://visionsecuretech.in/): Public overview and service directory links.
+- [Articles and guides](https://visionsecuretech.in/blog): Published security and networking articles.
