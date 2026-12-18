@@ -189,7 +189,7 @@ export function GalleryHeroSlider({ heading }: { heading: string }) {
 
                   <CheckCircle2 className="h-4 w-4 text-brand-green" />
 
-                  150+ Projects
+                  Equipment Examples
 
                 </div>
 
@@ -201,7 +201,7 @@ export function GalleryHeroSlider({ heading }: { heading: string }) {
 
                   <Camera className="h-4 w-4 text-highlight-ink" />
 
-                  HD Installations
+                  CCTV Equipment
 
                 </div>
 

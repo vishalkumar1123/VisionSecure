@@ -73,7 +73,7 @@ Remote viewing requires supported equipment, connectivity and appropriate user p
 
 A site assessment should determine camera count and placement. CCTV can support monitoring and later investigation, but it cannot promise that an incident will be prevented or every event recorded.
 
-Review our [CCTV installation and planning service](/services/cctv-surveillance), then [discuss your CCTV requirements](/contact?service=cctv-surveillance). For an existing system, confirm supported equipment and exclusions in the [maintenance scope](/services/it-support-amc).
+Use the [four-camera CCTV quote checklist](/services/cctv-surveillance#cctv-quote-checklist) to compare equipment, cabling, fitting and recording storage, then [discuss your CCTV requirements](/contact?service=cctv-surveillance). For an existing system, confirm supported equipment and exclusions in the [maintenance scope](/services/it-support-amc).
 
 ## Technical references
 The [Axis image-usability guidance](https://whitepapers.axis.com/en-us/quality-with-a-purpose), [Axis storage guidance](https://www.axis.com/insights/topics/video-surveillance-storage) and the selected manufacturer's product manual help frame these checks. References explain technical considerations; they do not imply a dealership, partnership or availability of a particular model.
@@ -94,48 +94,22 @@ The [Axis image-usability guidance](https://whitepapers.axis.com/en-us/quality-w
     tags: ["Biometric", "Attendance", "Office Automation", "HR Tech"],
     content: `
 ## Introduction
-Modern workplaces demand high efficiency, making attendance tracking automation an absolute necessity. Relying on paper logs, registers, or manual Excel entries often creates significant operational delays, payroll calculation errors, and opens loopholes for time fraud.
+Compare how each method records attendance, handles corrections and produces the records you need for payroll. A small team with a simple schedule may find a supervised register sufficient. More shifts or locations can make consistent reporting harder.
 
 ---
 ## The Reality of Manual Attendance Logging
-Traditional system registers depend entirely on human honesty, which can lead to multiple operational risks.
-• High Vulnerability to Time Theft
-• Manual Human Calculation Errors
-• Massive Time Waste for HR Managers
-• Lost or Altered Physical Paper Assets
+Manual records depend on consistent supervision and reconciliation. Allow time to correct missed entries, check totals and keep the records available for review.
 
 ---
-## Why Biometric Systems Are Transforming Workspaces
-Biometric systems read unique biological data (like fingerprints, iris patterns, or facial geometry) to establish verified identities.
+## Fingerprint or Face Recognition
+Fingerprint readers can work where staff can reliably use a touch reader. If gloves, dusty hands or worn fingerprints make scanning difficult, test the proposed reader in normal working conditions and agree a backup way to clock in.
 
-### Fingerprint Recognition Hubs
-The most common and budget-friendly digital access method used across small offices.
-✔ Cost-effective Maintenance Scale
-✔ Instant Identification Records
-✔ Highly Secure Personal Validation
+Face recognition can support contactless check-in. Test the selected model at the entrance with its normal lighting and any masks or protective equipment staff wear.
 
-### Advanced Facial Recognition Terminals
-Perfect for clean, contact-free verification designed for post-pandemic high-hygiene requirements.
-✔ 100% Touchless High-speed Verification
-✔ Mask-on Identification Compatibility
-✔ Zero physical wear and tear on scanning glass
+## Reporting and Device Placement
+Biometric attendance can reduce opportunities for proxy clock-ins. Staff still need a process for correcting missed or rejected entries. Ask to see a sample shift report and test the payroll export before ordering. Confirm any cloud subscription or door access integration separately.
 
----
-## Key Operational Benefits
-✔ Absolute Elimination of Buddy Punching & Proxy Attendance
-✔ Automatic Real-time Digital Logs and Instant Cloud Dashboard Access
-✔ One-click Error-free Payroll Management Generation
-✔ Seamless Integration with Active Office Automated Door Access Controls
-
----
-## Selection Guide Based on Enterprise Size
-Choose the right management hardware platform based on your direct operational structural requirements:
-### Small Startup (Under 20 Staff)
-1 Fingerprint Scanner Terminal
-### Medium Corporate Office (20-100 Staff)
-1-2 Facial Recognition Devices
-### Large Manufacturing Factory (100+ Staff)
-Multiple Heavy-duty Access Gate Terminals
+Choose the number and placement of terminals around entrance count, shift-change queues, power and connectivity. A single entrance with staggered shifts has different needs from several gates handling a shift change at the same time.
 
 If you are planning an installation, share your staff count, shifts and reporting needs with our [Biometric Attendance service](/services/biometric-attendance). Check the selected device and any required payroll export before ordering.
 `
@@ -218,7 +192,7 @@ For an upgrade, list your existing cameras, recorder model and cable types. Our 
     id: 5,
     slug: "fire-safety-tips-commercial-buildings",
     title: "Fire Safety Tips for Commercial Buildings",
-    excerpt: "Essential fire safety measures, monitoring architectures, and emergency equipment every commercial facility should deploy.",
+    excerpt: "Prepare questions about fire detection, extinguisher maintenance and evacuation arrangements for your commercial building.",
     image: "/images/fire_smoke_blog.png",
     imageAlt: "Ceiling-Mounted Detector With Visible Smoke",
     imageCaption: "Illustration of smoke near a ceiling-mounted detector.",
@@ -230,23 +204,20 @@ For an upgrade, list your existing cameras, recorder model and cable types. Our 
     tags: ["Fire Safety", "Commercial Security", "Alarms", "Compliance"],
     content: `
 ## Introduction
-Protecting human life and commercial enterprise property against unpredictable fire emergencies is an absolute legal, moral, and insurance compliance obligation. Installing high-quality early alarm instrumentation safeguards your office against sudden operational ruin.
+Start with the building's use, occupants and existing fire-safety arrangements. Have a qualified fire-safety professional assess the building and the requirements that apply to it.
 
 ---
-## Critical Components of an Enterprise Fire Architecture
-A standard commercial safety network requires multiple layers of fast detection sensors and automated suppression pipelines working together seamlessly.
-• Automated Conventional Fire Control Display Panels
-• Fast Response Photoelectric Optical Smoke Sensors
-• Rate-of-Rise Heat Detection Elements for Kitchen/Server Zones
-• Physical Manual Break-Glass Pull Alarm Stations
-• Centralized Public Address Audio Broadcasting Channels
+## Detection, Alarms and Evacuation
+Discuss which detectors, manual alarm points and notification systems are appropriate for the building. Confirm how occupants will be warned and who checks that the systems work together.
 
 ---
-## Mandatory Safety Practices for Real Estate Managers
-✔ Maintain clean, clear, unblocked paths toward all labeled emergency fire exit routes.
-✔ Perform routine quarterly testing cycles on all deployed fire extinguisher bottles.
-✔ Conduct organized bi-annual safety drill scenarios for all on-site corporate personnel.
-✔ Connect your fire control grid to emergency backup power grids for 24x7 readiness.
+## Checks for Building Managers
+1. Keep evacuation paths and exits clear.
+2. Arrange extinguisher inspections and servicing with a competent provider. Confirm the inspection, service and test schedules for the equipment on site.
+3. Set drill arrangements and staff responsibilities with the person responsible for the building's evacuation plan.
+4. Ask the fire-safety professional to confirm the standby power and testing required for the building's equipment.
+
+The [Bureau of Indian Standards National Building Code overview](https://www.bis.gov.in/standards/national-building-code/?lang=en) identifies fire and life safety as part of building planning.
 
 For general workplace notifications, review our [Emergency Alarm Systems](/services/emergency-alarm-system). A general emergency alert system is separate from a building's fire detection, alarm and evacuation arrangements. Ask a qualified fire-safety professional to assess those requirements for your site.
 `
@@ -266,7 +237,7 @@ For general workplace notifications, review our [Emergency Alarm Systems](/servi
     tags: ["Access Control", "Office Security", "Smart Locks", "Card Reader"],
     content: `
 ## Introduction
-Physical brass keys are incredibly easy to lose, clone, or manipulate maliciously. Cloud-managed digital entry access control engines give enterprise admin leads total real-time authority over who enters specific server zones, file vaults, or corporate floor environments.
+Lost keys can make entry permissions harder to manage. A supported electronic access system can assign permissions by door or user and keep entry records where the selected controller supports them.
 
 ---
 ## The Disadvantages of Traditional Lock Setups
@@ -284,11 +255,8 @@ The industry-standard choice for quick entry deployment across large multi-depar
 ✔ Thin, Lightweight Cardboard-like Profiles Custom Printed for Corporate ID Use
 ✔ Fast Swiping Clearance Speed
 
-### Electromagnetic Lock Hardware (EM Locks)
-Heavy-duty magnets that physically anchor doors shut with over 600lbs to 1200lbs of continuous holding pressure.
-✔ Failsafe Design Integrates Automatically with Fire Panel Alarms
-✔ Near-zero Moving Parts Ensures Long Lifespan Durability
-✔ Compatible with Glass, Wooden, and Metal Emergency Doors
+### Electromagnetic Locks and Exit Requirements
+Check the selected lock, brackets, door and frame together. Confirm how people can exit during normal use, a power cut or an emergency. Have a qualified professional assess the applicable exit requirements and any fire-alarm connection before approving the installation.
 
 When comparing an [Access Control System](/services/access-control-system) for your office, list the doors, users and entry records you need. Confirm reader and lock compatibility, and have the applicable exit requirements assessed before choosing equipment.
 `

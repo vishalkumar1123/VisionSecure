@@ -9,7 +9,6 @@ export function pageMetadata(path: string): Metadata {
   return {
     title: page.title,
     description: page.description,
-    keywords: page.keywords,
     alternates: { canonical: SITE_ORIGIN + path },
     robots: { index: true, follow: true },
     openGraph: { title: page.title, description: page.description, url: SITE_ORIGIN + path, type: "website", siteName: "VisionSecure Smart Technologies", images: ["/images/Vision.png"] },

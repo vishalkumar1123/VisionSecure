@@ -108,19 +108,19 @@ const socialLinks = [
 const benefits = [
   {
     icon: ShieldCheck,
-    text: "Certified Security Experts",
+    text: "Security System Planning",
   },
   {
     icon: BadgeCheck,
-    text: "Affordable Installation & AMC Plans",
+    text: "Installation & AMC Scope",
   },
   {
     icon: CheckCircle2,
-    text: "Free Site Visit & Consultation",
+    text: "Site Assessment Enquiries",
   },
   {
     icon: Wrench,
-    text: "Same-Day Technical Support Available",
+    text: "Technical Support Options",
   },
 ]
 
