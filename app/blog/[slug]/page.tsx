@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/json-ld"
-import { articleSchema, breadcrumbSchema } from "@/lib/schema"
+import { articleSchema, breadcrumbSchema, localBusinessSchema } from "@/lib/schema"
 import { ArticleContent } from "@/components/article-content"
 import type { Metadata } from "next"
 import { SITE_ORIGIN } from "@/lib/seo"
@@ -141,7 +141,7 @@ export default async function BlogDetail({ params }: Props) {
                   <Link href={quoteHref}>{fireSafetyArticle ? "Discuss emergency alarm requirements" : "Discuss related requirements"}</Link>
                 </Button>
                 <Button variant="outline" className="rounded-full px-6 gap-2 font-medium" asChild>
-                  <a href="tel:+91 9872133840">
+                  <a href={`tel:${localBusinessSchema.telephone}`}>
                     <PhoneCall className="h-4 w-4" /> Call VisionSecure
                   </a>
                 </Button>
