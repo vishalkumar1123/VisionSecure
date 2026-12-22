@@ -17,16 +17,9 @@ export function pageMetadata(path: string): Metadata {
   const { title, description } = page
   const url = SITE_ORIGIN + path
   return {
-<<<<<<< HEAD
     title,
     description,
-    keywords: page.keywords,
     alternates: { canonical: url },
-=======
-    title: page.title,
-    description: page.description,
-    alternates: { canonical: SITE_ORIGIN + path },
->>>>>>> feat/seo-aeo-geo-local-improvements
     robots: { index: true, follow: true },
     openGraph: {
       title,
